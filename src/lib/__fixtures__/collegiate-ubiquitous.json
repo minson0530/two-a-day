@@ -1,0 +1,132 @@
+[
+  {
+    "meta": {
+      "id": "ubiquitous",
+      "uuid": "5cbc7321-0e99-4937-bd8f-f79d6c2a390c",
+      "sort": "250015000",
+      "src": "collegiate",
+      "section": "alpha",
+      "stems": [
+        "ubiquitous",
+        "ubiquitously",
+        "ubiquitousness",
+        "ubiquitousnesses"
+      ],
+      "offensive": false
+    },
+    "hwi": {
+      "hw": "ubiq*ui*tous",
+      "prs": [
+        {
+          "mw": "yü-ˈbi-kwə-təs",
+          "sound": {
+            "audio": "ubiqui03",
+            "ref": "c",
+            "stat": "1"
+          }
+        }
+      ]
+    },
+    "fl": "adjective",
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "dt": [
+                  [
+                    "text",
+                    "{bc}existing or being everywhere at the same time {bc}constantly {d_link|encountered|encounter:1} {bc}{sx|widespread||} "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "a {wi}ubiquitous{/wi} fashion"
+                      },
+                      {
+                        "t": "The company's ads are {wi}ubiquitous{/wi}."
+                      },
+                      {
+                        "t": "From the sky to the water, blue is one of the most {wi}ubiquitous{/wi} colors in nature.",
+                        "aq": {
+                          "auth": "Marissa Hermanson"
+                        }
+                      },
+                      {
+                        "t": "Florals are a {wi}ubiquitous{/wi} trend that comes with the spring and summertime seasons.",
+                        "aq": {
+                          "auth": "Julia Teti"
+                        }
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "uros": [
+      {
+        "ure": "ubiq*ui*tous*ly",
+        "fl": "adverb"
+      },
+      {
+        "ure": "ubiq*ui*tous*ness",
+        "fl": "noun"
+      }
+    ],
+    "quotes": [
+      {
+        "t": "It was before the day of the {qword}ubiquitous{/qword} automobile. Given one of those present adjuncts to farm life, John would have ended his career much earlier. As it was, they found him lying by the roadside at dawn one morning after the horses had trotted into the yard with the wreck of the buggy bumping the road behind them.",
+        "aq": {
+          "auth": "Edna Ferber",
+          "source": "\"Farmer in the Dell\"",
+          "aqdate": "1919",
+          "subsource": {
+            "source": "in {it}One Basket{/it}",
+            "aqdate": "1949"
+          }
+        }
+      },
+      {
+        "t": "Hot dogs are the ideal road trip food—inexpensive, portable, {qword}ubiquitous{/qword}.",
+        "aq": {
+          "auth": "Paul Lucas",
+          "source": "{it}Saveur{/it}",
+          "aqdate": "June/July 2008"
+        }
+      },
+      {
+        "t": "Shawarma is the new street meat. Both a late night favourite and a quick lunch classic, the Middle Eastern dish is now {qword}ubiquitous{/qword} on the streets of Toronto.",
+        "aq": {
+          "auth": "Chris Dart",
+          "source": "{it}Torontoist{/it}",
+          "aqdate": "8 Feb. 2007"
+        }
+      },
+      {
+        "t": "In major league locker rooms, ice packs are {qword}ubiquitous{/qword} appendages for pitchers, who wrap their shoulder or elbow or both, the better to calm muscles, ligaments and tendons that have been stressed by the unnatural act of throwing a baseball.",
+        "aq": {
+          "auth": "Tom Verducci",
+          "source": "{it}Sports Illustrated{/it}",
+          "aqdate": "26 Mar. 2007"
+        }
+      }
+    ],
+    "et": [
+      [
+        "text",
+        "{dx_ety}see {dxt|ubiquity||}{/dx_ety}"
+      ]
+    ],
+    "date": "1772",
+    "shortdef": [
+      "existing or being everywhere at the same time : constantly encountered : widespread"
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "meta": {
+      "id": "ubiquitous",
+      "uuid": "524c9cf7-e78c-4da0-8f2e-3881778a737b",
+      "src": "learners",
+      "section": "alpha",
+      "target": {
+        "tuuid": "5cbc7321-0e99-4937-bd8f-f79d6c2a390c",
+        "tsrc": "collegiate"
+      },
+      "stems": [
+        "ubiquitous",
+        "ubiquitously",
+        "ubiquitousness",
+        "ubiquity"
+      ],
+      "app-shortdef": {
+        "hw": "ubiquitous",
+        "fl": "adjective",
+        "def": [
+          "{bc} seeming to be seen everywhere"
+        ]
+      },
+      "offensive": false
+    },
+    "hwi": {
+      "hw": "ubiq*ui*tous",
+      "prs": [
+        {
+          "ipa": "juˈbɪkwətəs",
+          "sound": {
+            "audio": "ubiqui03"
+          }
+        }
+      ]
+    },
+    "fl": "adjective",
+    "gram": "more ~; most ~",
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "dt": [
+                  [
+                    "text",
+                    "{bc}seeming to be seen everywhere "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "{it}ubiquitous{/it} celebrities"
+                      },
+                      {
+                        "t": "The company's advertisements are {it}ubiquitous{/it}."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "uros": [
+      {
+        "ure": "ubiq*ui*tous*ly",
+        "fl": "adverb"
+      },
+      {
+        "ure": "ubiq*ui*tous*ness",
+        "fl": "noun",
+        "gram": "noncount"
+      },
+      {
+        "ure": "ubiq*ui*ty",
+        "prs": [
+          {
+            "ipa": "juˈbɪkwəti",
+            "sound": {
+              "audio": "ubiqui04"
+            }
+          }
+        ],
+        "fl": "noun",
+        "gram": "noncount",
+        "sls": [
+          "formal"
+        ],
+        "utxt": [
+          [
+            "vis",
+            [
+              {
+                "t": "the {it}ubiquity{/it} of the company's ads"
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "shortdef": [
+      "seeming to be seen everywhere"
+    ]
+  }
+]

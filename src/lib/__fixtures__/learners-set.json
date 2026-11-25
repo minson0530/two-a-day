@@ -1,0 +1,4875 @@
+[
+  {
+    "meta": {
+      "id": "set:1",
+      "uuid": "84890387-9052-4d8a-842c-f87613f9d936",
+      "src": "learners",
+      "section": "alpha",
+      "target": {
+        "tuuid": "e16897ba-8f09-4260-8698-c925af2147e3",
+        "tsrc": "collegiate"
+      },
+      "highlight": "yes",
+      "stems": [
+        "set",
+        "set about",
+        "set apart",
+        "set aside",
+        "set at",
+        "set eyes on",
+        "set foot in",
+        "set foot on",
+        "set forth",
+        "set forward",
+        "set in motion",
+        "set one straight",
+        "set one's hand to",
+        "set her hand to",
+        "set his hand to",
+        "set their hand to",
+        "set one's heart on",
+        "set her heart on",
+        "set his heart on",
+        "set their heart on",
+        "set one's house in order",
+        "set her house in order",
+        "set his house in order",
+        "set their house in order",
+        "set one's sights on",
+        "set her sights on",
+        "set his sights on",
+        "set their sights on",
+        "set one's teeth on edge",
+        "set her teeth on edge",
+        "set his teeth on edge",
+        "set their teeth on edge",
+        "set sail",
+        "set store by",
+        "set store on",
+        "set the stage",
+        "set to music",
+        "set upon",
+        "sets",
+        "setting",
+        "set against",
+        "set back",
+        "set down",
+        "set foot in/on",
+        "set in",
+        "set in stone",
+        "set (someone or something) loose",
+        "set loose",
+        "set someone loose",
+        "set something loose",
+        "set off",
+        "set on",
+        "set out",
+        "set pen to paper",
+        "set the pace",
+        "set the record straight",
+        "set the scene",
+        "set to",
+        "set up",
+        "set up as (something)",
+        "set up as",
+        "set up as something",
+        "set up in (something)",
+        "set up in",
+        "set up in something",
+        "set up house",
+        "set up shop",
+        "set your heart on",
+        "set your mind to",
+        "set your teeth on edge",
+        "is set against",
+        "set priorities",
+        "sets great store by/on",
+        "sets great store by",
+        "sets great store on",
+        "sets a good/bad example",
+        "sets a bad example",
+        "sets a good example",
+        "set a precedent",
+        "set the tone",
+        "on fire",
+        "set fire to",
+        "set your mind at ease",
+        "set him right/straight",
+        "set him right",
+        "set him straight",
+        "set our own house in order",
+        "in motion",
+        "set the wheels in motion",
+        "set to work",
+        "set up camp",
+        "set up in business"
+      ],
+      "app-shortdef": {
+        "hw": "set:1",
+        "fl": "verb",
+        "def": [
+          "{bc} to put (something) in a place or position",
+          "{bc} to put (something) into the surface of something",
+          "{bc} to attach (something, such as a jewel) to a piece of jewelry or other decoration"
+        ]
+      },
+      "offensive": false
+    },
+    "hom": 1,
+    "hwi": {
+      "hw": "set",
+      "prs": [
+        {
+          "ipa": "ˈsɛt",
+          "sound": {
+            "audio": "set00001"
+          }
+        }
+      ]
+    },
+    "fl": "verb",
+    "ins": [
+      {
+        "if": "sets"
+      },
+      {
+        "if": "set"
+      },
+      {
+        "if": "set*ting"
+      }
+    ],
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sen",
+              {
+                "sn": "1",
+                "lbs": [
+                  "always followed by an adverb or preposition"
+                ],
+                "sgram": "+ obj"
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "a",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to put (something) in a place or position "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "{it}Set{/it} your books (down) on the table."
+                      },
+                      {
+                        "t": "We need to {it}set{/it} some extra chairs around the table."
+                      },
+                      {
+                        "t": "He {it}set{/it} the ladder against the wall and walked away."
+                      },
+                      {
+                        "t": "I remember {it}setting{/it} my bag right here."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "b",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to put (something) into the surface of something "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "They {it}set{/it} the bricks along the walkway."
+                      }
+                    ]
+                  ],
+                  [
+                    "uns",
+                    [
+                      [
+                        [
+                          "text",
+                          "often used as {it}(be) set{/it} "
+                        ],
+                        [
+                          "vis",
+                          [
+                            {
+                              "t": "The posts {it}are set{/it} firmly in the ground."
+                            },
+                            {
+                              "t": "The tiles {it}are set{/it} into the wall."
+                            }
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "c",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to attach (something, such as a jewel) to a piece of jewelry or other decoration "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "The jeweler can {it}set{/it} the stone several different ways."
+                      }
+                    ]
+                  ],
+                  [
+                    "uns",
+                    [
+                      [
+                        [
+                          "text",
+                          "often used as {it}(be) set{/it} "
+                        ],
+                        [
+                          "vis",
+                          [
+                            {
+                              "t": "Her wedding ring {it}is set{/it} [={it}is inlaid{/it}] with seven diamonds."
+                            },
+                            {
+                              "t": "a diamond {it}set{/it} in a simple gold band"
+                            }
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "2",
+                "lbs": [
+                  "always followed by an adverb or preposition"
+                ],
+                "sgram": "+ obj",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to cause the action of (a film, story, etc.) to happen in a certain place or during a certain time"
+                  ],
+                  [
+                    "uns",
+                    [
+                      [
+                        [
+                          "text",
+                          "often used as {it}(be) set{/it} "
+                        ],
+                        [
+                          "vis",
+                          [
+                            {
+                              "t": "The play {it}is set{/it} in Verona, Italy. [=the action of the play takes place in Verona]"
+                            },
+                            {
+                              "t": "The novel {it}is set{/it} in 1943."
+                            },
+                            {
+                              "t": "a novel {it}set{/it} during World War II"
+                            },
+                            {
+                              "t": "The story {phrase}is set against{/phrase} (the backdrop of) the Second World War. [=the story takes place during the Second World War]"
+                            }
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sen",
+              {
+                "sn": "3",
+                "sgram": "+ obj"
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "a",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to make (something) ready to be used {bc}to put (something) in a position to be used "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He turned off the car and {it}set{/it} the parking brake."
+                      },
+                      {
+                        "t": "Rangers will {it}set{/it} a trap to catch the bear."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "b",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to put plates, forks, spoons, knives, etc., on a table before serving a meal "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "Would you please {it}set{/it} [=({it}Brit{/it}) {it}lay{/it}] the table?"
+                      },
+                      {
+                        "t": "We {it}set{/it} an extra place at the table for our guest."
+                      },
+                      {
+                        "t": "The table was {it}set{/it} for two. [=it had two place settings]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "4",
+                "sgram": "+ obj",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to cause (a clock) to show a particular time "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "We {it}set{/it} the clocks ahead one hour for daylight saving time."
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{bc}to cause the controls of (a clock or other device) to be in a particular position "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "The alarm was {it}set{/it} for 7:00 a.m. = The alarm was {it}set{/it} to go off at 7:00 a.m."
+                      },
+                      {
+                        "t": "I {it}set{/it} the timer for/to twenty minutes."
+                      },
+                      {
+                        "t": "{it}Set{/it} the oven to 350 degrees."
+                      },
+                      {
+                        "t": "In the winter, she {it}sets{/it} the thermostat at/to 68 degrees."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "5",
+                "sgram": "+ obj",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to decide on or choose (something) "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "I {it}set{/it} a goal (for myself) to lose 15 pounds by the end of the year."
+                      },
+                      {
+                        "t": "The company must meet certain conditions {it}set{/it} by the government in order to stay in business."
+                      },
+                      {
+                        "t": "She will be {it}setting{/it} the agenda for this afternoon's meeting."
+                      },
+                      {
+                        "t": "{it}setting{/it} boundaries/limits/rules"
+                      },
+                      {
+                        "t": "NASA has not yet {it}set{/it} [={it}named{/it}] the date for the shuttle launch."
+                      },
+                      {
+                        "t": "He has {phrase}set his sights on{/phrase} becoming [=he has decided to try to become] the next president."
+                      },
+                      {
+                        "t": "We don't have enough time to do everything. We have to {phrase}set priorities{/phrase}. [=to decide which things are most important to do]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sen",
+              {
+                "sn": "6",
+                "sgram": "+ obj"
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "a",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to give (a particular price or value) to something "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "An antiques appraiser {it}set{/it} the value of the chair at $500."
+                      },
+                      {
+                        "t": "If you {it}set{/it} your prices too high, no one will buy your products."
+                      },
+                      {
+                        "t": "Her bail was {it}set{/it} at $10,000. = The judge {it}set{/it} (her) bail at $10,000. [=the judge decided that she will have to pay $10,000 or stay in jail until her trial]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "b",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to give (a high value or importance) to something "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "They {it}set{/it} a high value on their privacy. [=they value their privacy very highly]"
+                      },
+                      {
+                        "t": "Our family {phrase}sets great store by/on{/phrase} tradition. [=our family believes that tradition is very important]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sen",
+              {
+                "sn": "7",
+                "sgram": "+ obj"
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "a",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to cause (something) to be accepted as an example, rule, etc. {bc}to establish (a standard, trend, etc.) for others to follow or try to copy "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "They are improving the safety of their vehicles and {it}setting{/it} a higher standard for other companies (to follow)."
+                      },
+                      {
+                        "t": "His style of directing has {it}set{/it} a new trend in moviemaking. [=other directors are copying his way of making movies]"
+                      },
+                      {
+                        "t": "His behavior {phrase}sets a good/bad example{/phrase} for the rest of the children."
+                      },
+                      {
+                        "t": "The ruling is likely to {phrase}set a precedent{/phrase} for how future cases are decided. [=future cases will be decided based on this case]"
+                      },
+                      {
+                        "t": "Her lighthearted question {phrase}set the tone{/phrase} for the rest of the interview. [=it gave the rest of the interview a light and easy feeling]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "b",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to establish (a record) as the performance or achievement that is the best of its kind "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "She {it}set{/it} a record for the most sales in the company's history. [=she made more sales for the company than anyone else ever had]"
+                      },
+                      {
+                        "t": "He {it}set{/it} the world record for/in the 100-meter dash."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "8",
+                "sgram": "+ obj",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to cause (someone or something) to be in a specified condition "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "The slaves were {it}set{/it} free."
+                      },
+                      {
+                        "t": "He made a raft and {it}set{/it} it afloat in the river."
+                      },
+                      {
+                        "t": "They {phrase}set{/phrase} the house {phrase}on fire{/phrase}. = They {phrase}set fire to{/phrase} the house. = (more formally) They {it}set{/it} the house afire/aflame/ablaze. [=they caused the house to begin burning]"
+                      },
+                      {
+                        "t": "I wish I knew how to {phrase}set your mind at ease{/phrase}. [=to help you stop worrying]"
+                      },
+                      {
+                        "t": "She {phrase}set him right/straight{/phrase} about what happened. [=she told him that he was wrong and explained what really happened]"
+                      },
+                      {
+                        "t": "We should {phrase}set our own house in order{/phrase} [=correct the way we do things] before we criticize them."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "9",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to cause (someone or something) to start doing something "
+                  ],
+                  [
+                    "wsgram",
+                    "+ obj"
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "We have no idea what {it}set{/it} [={it}got{/it}] her crying."
+                      }
+                    ]
+                  ],
+                  [
+                    "uns",
+                    [
+                      [
+                        [
+                          "text",
+                          "often + {it}to{/it} "
+                        ],
+                        [
+                          "vis",
+                          [
+                            {
+                              "t": "Her question {it}set{/it} me {it}to{/it} wondering if I had made the right decision."
+                            },
+                            {
+                              "t": "They are ready to {phrase}set{/phrase} the plan {phrase}in motion{/phrase}. [=they are ready to cause the plan to start happening]"
+                            },
+                            {
+                              "t": "The plan has been {it}set in motion{/it}."
+                            },
+                            {
+                              "t": "Sources say that the governor has {phrase}set the wheels in motion{/phrase} for a run for the presidency. [=the governor has started to run for president]"
+                            }
+                          ]
+                        ]
+                      ]
+                    ]
+                  ],
+                  [
+                    "wsgram",
+                    "no obj"
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He immediately {phrase}set to work{/phrase} [=started working] on the project."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "10",
+                "sgram": "+ obj",
+                "sls": [
+                  "British"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to give (someone) a particular job {bc}to require someone to do (a task) "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "My boss {it}set{/it} me to organizing the files."
+                      },
+                      {
+                        "t": "She {it}set{/it} [={it}assigned{/it}] her students the task of writing a three-page report."
+                      },
+                      {
+                        "t": "{it}setting{/it} homework for the children"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "11",
+                "sgram": "no obj",
+                "sls": [
+                  "of the sun or moon"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to move down in the sky and go below the horizon "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "We sat on the beach and watched the sun {it}set{/it}."
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}opposite {dxt|rise:1||5}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "12",
+                "sgram": "+ obj",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to put and hold (your jaw, mouth, etc.) firmly into a certain position "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "She crossed her arms, {it}set{/it} her jaw, and refused to answer any questions."
+                      },
+                      {
+                        "t": "He {it}set{/it} his lips firmly."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "13 a",
+                "sgram": "no obj",
+                "sls": [
+                  "of a liquid"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to become thick or hard "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "The gelatin needs a few hours to {it}set{/it}."
+                      },
+                      {
+                        "t": "My nail polish is still {it}setting{/it}."
+                      },
+                      {
+                        "t": "a quick-{it}setting{/it} cement"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "b",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to become permanent "
+                  ],
+                  [
+                    "wsgram",
+                    "no obj"
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "If you don't wash your shirt right away, the stain will {it}set{/it}. [=you will not be able to remove the stain]"
+                      }
+                    ]
+                  ],
+                  [
+                    "wsgram",
+                    "+ obj"
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "Hot water will {it}set{/it} the stain."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "14",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to put (a broken bone) into its normal position so it can heal "
+                  ],
+                  [
+                    "wsgram",
+                    "+ obj"
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "Doctors {it}set{/it} her broken leg last week."
+                      }
+                    ]
+                  ],
+                  [
+                    "wsgram",
+                    "no obj"
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "The bones will take several weeks to {it}set{/it}. [=grow together]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "15",
+                "sgram": "+ obj",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to give a particular style to (someone's hair) by wetting it, putting it in curlers or clips, and drying it "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "She gets her hair {it}set{/it} and styled twice a week."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "16",
+                "sgram": "+ obj",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to type or print (a word, sentence, etc.) in a particular form or style "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "a word {it}set{/it} in italics"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "17",
+                "sgram": "+ obj",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}to add music to (words) {bc}to create (music) to accompany words"
+                  ],
+                  [
+                    "uns",
+                    [
+                      [
+                        [
+                          "text",
+                          "usually + {it}to{/it} "
+                        ],
+                        [
+                          "vis",
+                          [
+                            {
+                              "t": "She wrote the lyrics, and he {it}set{/it} them {it}to{/it} music."
+                            }
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "dros": [
+      {
+        "drp": "set about",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sphrasev": {
+                      "phrs": [
+                        {
+                          "pva": "set about (something)"
+                        }
+                      ]
+                    },
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to begin to do (something) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "They {it}set about{/it} (the task of) creating a new Web site."
+                          }
+                        ]
+                      ],
+                      [
+                        "uns",
+                        [
+                          [
+                            [
+                              "text",
+                              "sometimes followed by {it}to + verb{/it} "
+                            ],
+                            [
+                              "vis",
+                              [
+                                {
+                                  "t": "They {it}set about to create{/it} a new Web site."
+                                }
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set against",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sen",
+                  {
+                    "sn": "1",
+                    "phrasev": [
+                      {
+                        "pva": "set (something) against (something)"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "a",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to compare (something) to (something else) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "Let's {it}set{/it} the advantages {it}against{/it} the disadvantages."
+                          }
+                        ]
+                      ],
+                      [
+                        "uns",
+                        [
+                          [
+                            [
+                              "text",
+                              "often used as {it}(be) set against{/it} "
+                            ],
+                            [
+                              "vis",
+                              [
+                                {
+                                  "t": "The challenges of fixing the problem now must {it}be set against{/it} the dangers of waiting until later to act."
+                                },
+                                {
+                                  "t": "The fines were small when {it}set against{/it} the company's huge annual profits."
+                                }
+                              ]
+                            ]
+                          ]
+                        ]
+                      ],
+                      [
+                        "text",
+                        "{dx}see also {dxt|set:1||2 (above)}{/dx}"
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "b",
+                    "sls": [
+                      "British"
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to list (something) as an expense in order to reduce (income for which you must pay tax) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "You can {it}set{/it} your mortgage payments {it}against{/it} your rental income."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "2",
+                    "phrasev": [
+                      {
+                        "pva": "set (yourself) against (something or someone)"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to decide that you do not support (something or someone) {bc}to be or become opposed to (something or someone) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "She {it}set herself against{/it} the prevailing beliefs of the time."
+                          },
+                          {
+                            "t": "He has {it}set himself against{/it} (joining) them."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "3",
+                    "phrasev": [
+                      {
+                        "pva": "set (someone) against (someone)"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to cause (someone) to disagree with or oppose (someone) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "The incident {it}set{/it} brother {it}against{/it} sister."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set apart",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "1",
+                    "phrasev": [
+                      {
+                        "pva": "set (someone or something) apart"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to be a quality that makes (someone or something) better than or different from other people or things"
+                      ],
+                      [
+                        "uns",
+                        [
+                          [
+                            [
+                              "text",
+                              "usually + {it}from{/it} "
+                            ],
+                            [
+                              "vis",
+                              [
+                                {
+                                  "t": "What {it}sets{/it} her {it}apart{/it} ({it}from{/it} the other teachers) is her great passion for her work."
+                                },
+                                {
+                                  "t": "His great height {it}set{/it} him {it}apart from{/it} the other men in his family."
+                                }
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "2",
+                    "phrasev": [
+                      {
+                        "pva": "set (something) apart"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to keep or save (something) for a particular purpose"
+                      ],
+                      [
+                        "uns",
+                        [
+                          [
+                            [
+                              "text",
+                              "often used as {it}(be) set apart{/it}"
+                            ]
+                          ],
+                          [
+                            [
+                              "text",
+                              "usually + {it}for{/it} "
+                            ],
+                            [
+                              "vis",
+                              [
+                                {
+                                  "t": "A few acres of the city {it}were set apart for{/it} a park."
+                                }
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set aside",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sphrasev": {
+                      "phrs": [
+                        {
+                          "pva": "set (something) aside"
+                        },
+                        {
+                          "pvl": "or",
+                          "pva": "set aside (something)"
+                        }
+                      ]
+                    },
+                    "sn": "1",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to move (something) to the side because you are not working on it, dealing with it, etc. "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "Mix the dry ingredients in a small bowl and {it}set{/it} the mixture {it}aside{/it}."
+                          }
+                        ]
+                      ],
+                      [
+                        "text",
+                        "{bc}to wait until later to use or deal with (something) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "I've {it}set{/it} your memo {it}aside{/it} for now but I'll read it this afternoon."
+                          },
+                          {
+                            "t": "The committee {it}set aside{/it} discussion of the proposal until their next meeting."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "2",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to keep or save (something) for a particular purpose "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "The hotel {it}set aside{/it} [={it}set apart{/it}] 20 rooms for the guests of the bride and groom."
+                          },
+                          {
+                            "t": "We need to {it}set{/it} some money {it}aside{/it} for our vacation."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "3",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to stop thinking about, talking about, or being affected by (something) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "They decided to {it}set aside{/it} their differences and work together."
+                          },
+                          {
+                            "t": "{it}Setting aside{/it} the fact that the meal was extremely expensive, dinner was very enjoyable."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "4",
+                    "sls": [
+                      "law"
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to change or reverse (a legal decision, conviction, etc.) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "The verdict was {it}set aside{/it} [={it}overturned{/it}] by the court."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set back",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "1",
+                    "phrasev": [
+                      {
+                        "pva": "set (something or someone) back"
+                      },
+                      {
+                        "pvl": "or",
+                        "pva": "set back (something or someone)"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to make the progress of (something or someone) slower or more difficult {bc}to cause (something or someone) to go back to an earlier or worse condition "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "A recent lack of funding has {it}set back{/it} research on the disease."
+                          },
+                          {
+                            "t": "If the law is reversed, it will {it}set{/it} us {it}back{/it} 20 years. [=it will undo 20 years of progress]"
+                          },
+                          {
+                            "t": "{it}setting back{/it} progress"
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "2",
+                    "phrasev": [
+                      {
+                        "pva": "set (someone) back"
+                      }
+                    ],
+                    "sls": [
+                      "informal"
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}{sx|cost:2||} "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "A new suit will {it}set{/it} you {it}back{/it} at least $200."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set down",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "1",
+                    "phrasev": [
+                      {
+                        "pva": "set down (something)"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to create or establish (a rule, requirement, etc.) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "All participants must follow the guidelines {it}set down{/it} [={it}established{/it}] by the organization."
+                          },
+                          {
+                            "t": "Once she {it}sets down{/it} the rules, there's no changing her mind."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sen",
+                  {
+                    "sn": "2",
+                    "phrasev": [
+                      {
+                        "pva": "set (something) down"
+                      },
+                      {
+                        "pvl": "or",
+                        "pva": "set down (something)"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "a",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to record (something) by writing it down "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "She took out her notebook and started {it}setting down{/it} her thoughts."
+                          },
+                          {
+                            "t": "When an idea for a song comes to me, I {it}set{/it} it {it}down{/it} on paper."
+                          },
+                          {
+                            "t": "{it}setting{/it} an agreement {it}down{/it} in writing"
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "b",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to land (an airplane) on the ground or water "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "We had to {it}set{/it} the plane {it}down{/it} in a field."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "3",
+                    "phrasev": [
+                      {
+                        "pva": "set (someone) down"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to allow (someone) to get off a bus, airplane, etc. "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "I asked the taxi driver to {it}set{/it} me {it}down{/it} [={it}drop me off{/it}, ({it}US{/it}) {it}let me off{/it}] in front of the library."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set eyes on",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|eye:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set foot in/on",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|foot:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set forth",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "1",
+                    "sls": [
+                      "literary"
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to begin a journey "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "We will {it}set forth{/it} [={it}set out{/it}] at dawn."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "2",
+                    "phrasev": [
+                      {
+                        "pva": "set forth (something)"
+                      },
+                      {
+                        "pvl": "or",
+                        "pva": "set (something) forth"
+                      }
+                    ],
+                    "sls": [
+                      "formal"
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to explain or describe (something) in an organized way "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "The author {it}sets forth{/it} [={it}states{/it}] the book's premise in its first two pages."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set forward",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sphrasev": {
+                      "phrs": [
+                        {
+                          "pva": "set (something) forward"
+                        },
+                        {
+                          "pvl": "or",
+                          "pva": "set forward (something)"
+                        }
+                      ]
+                    },
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to explain or describe (something) so that it can be considered "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "She has {it}set forward{/it} [={it}presented{/it}] an ambitious plan to fix the nation's health-care system."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set in",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to begin to be present, seen, etc."
+                      ],
+                      [
+                        "uns",
+                        [
+                          [
+                            [
+                              "text",
+                              "used of something unpleasant or unwanted that often lasts for a long time "
+                            ],
+                            [
+                              "vis",
+                              [
+                                {
+                                  "t": "The kids should go outside and play before the rain {it}sets in{/it} again."
+                                },
+                                {
+                                  "t": "An infection {it}set in{/it} after the surgery."
+                                },
+                                {
+                                  "t": "Reality was starting to {it}set in{/it}. [=become obvious] We were not going to win."
+                                }
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set in stone",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|stone:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set (someone or something) loose",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {it}let loose{/it} at {dxt|loose:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set off",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "1",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to begin traveling "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "We {it}set off{/it} for home."
+                          },
+                          {
+                            "t": "They {it}set off{/it} in a different direction."
+                          },
+                          {
+                            "t": "In the first chapter, the hero {it}sets off{/it} on a long voyage across the ocean."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "2",
+                    "phrasev": [
+                      {
+                        "pva": "set off (something)"
+                      },
+                      {
+                        "pvl": "also",
+                        "pva": "set (something) off"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to cause (something) to start or happen "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "{it}set off{/it} an explosion"
+                          },
+                          {
+                            "t": "Her comments {it}set off{/it} [={it}touched off{/it}] a chain of events that led to two people losing their jobs."
+                          },
+                          {
+                            "t": "The incident {it}set off{/it} a debate about how public land should be used."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sen",
+                  {
+                    "sn": "3",
+                    "phrasev": [
+                      {
+                        "pva": "set off (something)"
+                      },
+                      {
+                        "pvl": "or",
+                        "pva": "set (something) off"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "a",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to cause (something) to begin making noise "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "The thick smoke {it}set off{/it} the school's fire alarms."
+                          },
+                          {
+                            "t": "Your watch will probably {it}set{/it} the metal detectors {it}off{/it}."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "b",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to cause (fireworks, a bomb, etc.) to explode "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "They were accused of {it}setting off{/it} the bomb that destroyed the building."
+                          },
+                          {
+                            "t": "It was {it}set off{/it} by remote control."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "c",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to make (something) easy to see or notice "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "The blue in your sweater {it}sets off{/it} [={it}accents{/it}] your eyes."
+                          },
+                          {
+                            "t": "Bright yellow police tape {it}set off{/it} the area where the crime occurred."
+                          },
+                          {
+                            "t": "a quote {it}set off{/it} by quotation marks"
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "4",
+                    "phrasev": [
+                      {
+                        "pva": "set (someone) off"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to cause (someone) to suddenly start yelling, crying, laughing, etc. "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "I wonder what {it}set{/it} her {it}off{/it}."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set on",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sphrasev": {
+                      "phrs": [
+                        {
+                          "pva": "set (someone or something) on (someone)"
+                        }
+                      ]
+                    },
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to make (a person or animal) suddenly attack (someone) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "Police dogs were {it}set on{/it} the protesters."
+                          },
+                          {
+                            "t": "She {it}set{/it} her friends {it}on{/it} him."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set out",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "1 a",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to begin traveling in a particular direction "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "We got out of the car and {it}set out{/it} for the nearest gas station."
+                          },
+                          {
+                            "t": "They {it}set out{/it} toward the east."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "b",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to start doing something {bc}to begin an activity or effort with a particular plan or purpose "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "She {it}set out{/it} with the goal of going to the Olympics."
+                          }
+                        ]
+                      ],
+                      [
+                        "uns",
+                        [
+                          [
+                            [
+                              "text",
+                              "often followed by {it}to + verb{/it} "
+                            ],
+                            [
+                              "vis",
+                              [
+                                {
+                                  "t": "She accomplishes whatever she {it}sets out{/it} [={it}intends{/it}] {it}to do{/it}."
+                                },
+                                {
+                                  "t": "I never {it}set out to hurt{/it} you. [=I was not trying to hurt you]"
+                                },
+                                {
+                                  "t": "He {it}set out to become{/it} a lawyer but ended up teaching history instead."
+                                }
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sen",
+                  {
+                    "sn": "2",
+                    "phrasev": [
+                      {
+                        "pva": "set (something) out"
+                      },
+                      {
+                        "pvl": "or",
+                        "pva": "set out (something)"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "a",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to explain or describe (something) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "In the article, the group {it}sets out{/it} the role of parents in a child's education."
+                          },
+                          {
+                            "t": "He {it}set out{/it} the basic argument between the two groups."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "b",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to move and organize (a group of things) so that they can be seen or used "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "We'll need to {it}set{/it} a few extra chairs {it}out{/it} for our guests."
+                          },
+                          {
+                            "t": "They {it}set out{/it} maps and travel brochures for the tourists to take."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set pen to paper",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|pen:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set sail",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|sail:2||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set the pace",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|pace:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set the record straight",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|record:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set the scene",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|scene||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set the stage",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|stage:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set to",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sls": [
+                      "British",
+                      "literary"
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to begin doing something in an active and serious way "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "We {it}set to{/it} and soon finished the work."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set up",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sn": "1",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to prepare for something by putting things where they need to be "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "We have one hour left to {it}set up{/it} for the party."
+                          },
+                          {
+                            "t": "We had better start {it}setting up{/it}."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sen",
+                  {
+                    "sn": "2",
+                    "phrasev": [
+                      {
+                        "pva": "set up (something)"
+                      },
+                      {
+                        "pvl": "or",
+                        "pva": "set (something) up"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "a",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to create or establish (something) for a particular purpose "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "A panel needs to be {it}set up{/it} to investigate the issue."
+                          },
+                          {
+                            "t": "She hopes that in a few years she can {it}set up{/it} a private practice of her own."
+                          },
+                          {
+                            "t": "A foundation was {it}set up{/it} for people with the disease."
+                          },
+                          {
+                            "t": "The church {it}set up{/it} a school for the city's homeless children."
+                          },
+                          {
+                            "t": "The hikers {phrase}set up camp{/phrase} [=they prepared an area where they could sleep outside] just before sunset."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "b",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to arrange and plan (an event or activity) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "I'll ask my secretary to {it}set up{/it} a meeting with our clients."
+                          },
+                          {
+                            "t": "Let's {it}set up{/it} a time to get together."
+                          },
+                          {
+                            "t": "He was the one who {it}set up{/it} the bank robbery."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "c",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to put (something) in an upright position "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "They {it}set up{/it} flags along the street for the parade."
+                          },
+                          {
+                            "t": "Help me {it}set{/it} the tent {it}up{/it}."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "d",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to make (a machine, system, etc.) ready to be used "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "They {it}set up{/it} the movie camera next to the door."
+                          },
+                          {
+                            "t": "This computer wasn't {it}set up{/it} to run so many programs at one time."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sen",
+                  {
+                    "sn": "3",
+                    "phrasev": [
+                      {
+                        "pva": "set (someone) up"
+                      },
+                      {
+                        "pvl": "or",
+                        "pva": "set up (someone)"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "a",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to cause (someone) to be in a bad situation or to appear guilty "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "Those aren't his drugs. Someone must have {it}set{/it} him {it}up{/it}! [=framed him; made it look like the drugs were his]"
+                          },
+                          {
+                            "t": "He claimed he was {it}set up{/it} by the police."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "b",
+                    "sls": [
+                      "British"
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to help (someone) feel healthy and full of energy "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "She says that daily exercise has {it}set{/it} her {it}up{/it} to face the challenges of getting old."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "c",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to give (someone) a job, a place to live, etc. "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "She {it}set{/it} me {it}up{/it} in a great apartment in the city."
+                          },
+                          {
+                            "t": "He {it}set{/it} his son {it}up{/it} with a job at his company."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "d",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to do something that makes it likely or possible for (someone) to do, get, or experience something "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "The team's excellent defense {it}set{/it} them {it}up{/it} to score the winning touchdown."
+                          }
+                        ]
+                      ],
+                      [
+                        "uns",
+                        [
+                          [
+                            [
+                              "text",
+                              "usually + {it}for{/it} "
+                            ],
+                            [
+                              "vis",
+                              [
+                                {
+                                  "t": "I think you're just {it}setting{/it} yourself {it}up for{/it} a big disappointment. [=you're expecting something that won't happen and you will be disappointed when it doesn't]"
+                                }
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "e",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to cause (someone) to meet someone in order to start a romantic relationship "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "{ldquo}How did you first meet your husband?{rdquo} {ldquo}My best friend {it}set{/it} us {it}up{/it}.{rdquo}"
+                          }
+                        ]
+                      ],
+                      [
+                        "uns",
+                        [
+                          [
+                            [
+                              "text",
+                              "often + {it}with{/it} "
+                            ],
+                            [
+                              "vis",
+                              [
+                                {
+                                  "t": "She wants to {it}set{/it} him {it}up with{/it} her sister."
+                                }
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ],
+              [
+                [
+                  "sen",
+                  {
+                    "sn": "4",
+                    "phrasev": [
+                      {
+                        "pva": "set (yourself) up as (something)"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "a",
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to try to make people believe that you are (something) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "She has {it}set herself up as{/it} the best alternative to the current administration."
+                          },
+                          {
+                            "t": "He {it}sets himself up as{/it} a defender of the people, but he's really only interested in getting more power."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ],
+                [
+                  "sense",
+                  {
+                    "sn": "b",
+                    "vrs": [
+                      {
+                        "vl": "also",
+                        "va": "set up as (something)"
+                      },
+                      {
+                        "vl": "or",
+                        "va": "set up in (something)"
+                      }
+                    ],
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to start your own business "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "She {it}set{/it} ({it}herself{/it}) {it}up as{/it} a wedding planner. [=she began working as a wedding planner]"
+                          },
+                          {
+                            "t": "He {phrase}set up in business{/phrase} after finishing college."
+                          }
+                        ]
+                      ],
+                      [
+                        "text",
+                        "{dx}see also {dxt|setup||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set up house",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|house:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set upon",
+        "gram": "phrasal verb",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "sphrasev": {
+                      "phrs": [
+                        {
+                          "pva": "set upon (someone or something)"
+                        }
+                      ]
+                    },
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to attack (someone or something)"
+                      ],
+                      [
+                        "uns",
+                        [
+                          [
+                            [
+                              "text",
+                              "often used as {it}(be) set upon{/it} "
+                            ],
+                            [
+                              "vis",
+                              [
+                                {
+                                  "t": "The protesters {it}were set upon{/it} by police dogs."
+                                }
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set up shop",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|shop:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set your heart on",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|heart||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set your mind to",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|mind:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set your teeth on edge",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|tooth||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "shortdef": [
+      "to put (something) in a place or position",
+      "to put (something) into the surface of something —often used as (be) set",
+      "to attach (something, such as a jewel) to a piece of jewelry or other decoration —often used as (be) set"
+    ]
+  },
+  {
+    "meta": {
+      "id": "set:2",
+      "uuid": "62f86ecb-e890-4916-83a8-9df44adf8190",
+      "src": "learners",
+      "section": "alpha",
+      "target": {
+        "tuuid": "da7f3530-2102-420b-94e2-de05cce6e4fd",
+        "tsrc": "collegiate"
+      },
+      "highlight": "yes",
+      "stems": [
+        "set",
+        "class",
+        "seth",
+        "sets",
+        "sett",
+        "setts",
+        "setting",
+        "horsey set",
+        "top set"
+      ],
+      "app-shortdef": {
+        "hw": "set:2",
+        "fl": "noun",
+        "def": [
+          "{bc} a group of similar things that belong together",
+          "{bc} a group of things that are used together",
+          "{bc} a piece of electronic equipment"
+        ]
+      },
+      "offensive": false
+    },
+    "hom": 2,
+    "hwi": {
+      "hw": "set",
+      "altprs": [
+        {
+          "ipa": "ˈsɛt"
+        }
+      ]
+    },
+    "fl": "noun",
+    "ins": [
+      {
+        "il": "plural",
+        "if": "sets"
+      }
+    ],
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sen",
+              {
+                "sn": "1",
+                "sgram": "count"
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "a",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a group of similar things that belong together"
+                  ],
+                  [
+                    "uns",
+                    [
+                      [
+                        [
+                          "text",
+                          "often + {it}of{/it} "
+                        ],
+                        [
+                          "vis",
+                          [
+                            {
+                              "t": "an extra {it}set of{/it} keys"
+                            },
+                            {
+                              "t": "There were two {it}sets of{/it} footprints leading to the door."
+                            },
+                            {
+                              "t": "Her parents bought her a complete {it}set of{/it} Shakespeare. [=all of the poems and plays written by Shakespeare]"
+                            },
+                            {
+                              "t": "a {it}set of{/it} instructions"
+                            },
+                            {
+                              "t": "a complex {it}set of{/it} emotions/ideas"
+                            }
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "b",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a group of things that are used together "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "I need to buy a new {it}set{/it} of golf clubs."
+                      },
+                      {
+                        "t": "a {it}set{/it} of dishes"
+                      },
+                      {
+                        "t": "a chess {it}set{/it}"
+                      },
+                      {
+                        "t": "an electric train {it}set{/it}"
+                      },
+                      {
+                        "t": "a dining (room) {it}set{/it} [=a group of furniture for a dining room]"
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}see also {dxt|tea set||}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "2",
+                "sgram": "count",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a piece of electronic equipment "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "a radio/stereo {it}set{/it}"
+                      },
+                      {
+                        "t": "a television {it}set{/it} = ({it}US{/it}) a TV {it}set{/it}"
+                      },
+                      {
+                        "t": "The kids are allowed to watch two hours of television. After that, I turn off the {it}set{/it}."
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}see also {dxt|headset||}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sen",
+              {
+                "sn": "3",
+                "sgram": "count"
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "a",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a place where a movie or television program is filmed or a play is performed "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "We met on the {it}set{/it} of {it}Hamlet{/it}."
+                      },
+                      {
+                        "t": "The actors got along well both on and off the {it}set{/it}. [=while they were performing and while they were not]"
+                      },
+                      {
+                        "t": "Quiet on the {it}set{/it}!"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "b",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}the rooms, painted backgrounds, furniture, etc., that are used for a scene in a movie, television program, or play "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "elaborate stage {it}sets{/it}"
+                      },
+                      {
+                        "t": "a {it}set{/it} designer"
+                      }
+                    ]
+                  ],
+                  [
+                    "ca",
+                    {
+                      "intro": "called also ({it}US{/it})",
+                      "cats": [
+                        {
+                          "cat": "setting"
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "4",
+                "sgram": "count",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}one of the parts into which a tennis or volleyball match is divided {bc}a group of tennis or volleyball games "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He won a five-{it}set{/it} match by three {it}sets{/it} to two."
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}see also {dxt|set point||}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "5",
+                "sgram": "count",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a group of songs or pieces that a musician or band performs at a concert "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "Her band opened the show with a 30-minute {it}set{/it}."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "6",
+                "sgram": "singular",
+                "sls": [
+                  "somewhat old-fashioned"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a group of people who have similar interests or characteristics "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "His music has become especially popular with the college {it}set{/it}. [=with college students]"
+                      },
+                      {
+                        "t": "the younger {it}set{/it}"
+                      },
+                      {
+                        "t": "the town's wealthy {phrase}horsey set{/phrase} [=people who are interested in riding horses]"
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}see also {dxt|jet set||}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "7",
+                "sgram": "count",
+                "sls": [
+                  "British"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a group of students who perform at the same level in a particular subject "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "She's in the {phrase}top set{/phrase} for science."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "8",
+                "sgram": "count",
+                "sls": [
+                  "mathematics"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a group of numbers, points, etc. "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "the {it}set{/it} of positive integers"
+                      },
+                      {
+                        "t": "a finite {it}set{/it} of points"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "9",
+                "sgram": "count",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}the number of times that you perform a group of repeated movements when you exercise "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He did 3 {it}sets{/it} of 12 push-ups."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "10",
+                "sgram": "singular",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}the way you move or hold your body, shoulders, etc. "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "The {it}set{/it} of her shoulders suggested confidence and strength."
+                      },
+                      {
+                        "t": "the firm {it}set{/it} of his jaw"
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}see also {dxt|mind-set||}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "11",
+                "sgram": "count",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a small bulb that you use to grow a new plant "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "onion {it}sets{/it}"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "shortdef": [
+      "a group of similar things that belong together—often + of",
+      "a group of things that are used together",
+      "a piece of electronic equipment"
+    ]
+  },
+  {
+    "meta": {
+      "id": "set:3",
+      "uuid": "01398f37-f398-43e1-bf07-67da2de39e45",
+      "src": "learners",
+      "section": "alpha",
+      "target": {
+        "tuuid": "a846d939-ac85-4138-86c8-f6f54b169052",
+        "tsrc": "collegiate"
+      },
+      "stems": [
+        "set",
+        "be set against",
+        "be set on",
+        "(get) ready, (get) set, go",
+        "get ready, get set, go",
+        "ready, set, go",
+        "have your heart set on",
+        "have your mind set on",
+        "set in stone",
+        "set book/text",
+        "set book",
+        "set text",
+        "set menu",
+        "set in our ways",
+        "all set",
+        "set for life",
+        "dead set against"
+      ],
+      "app-shortdef": {
+        "hw": "set:3",
+        "fl": "adjective",
+        "def": [
+          "{bc} having a particular position or location",
+          "{bc} particular and not changing",
+          "{bc} not likely to change"
+        ]
+      },
+      "offensive": false
+    },
+    "hom": 3,
+    "hwi": {
+      "hw": "set",
+      "altprs": [
+        {
+          "ipa": "ˈsɛt"
+        }
+      ]
+    },
+    "fl": "adjective",
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "sn": "1",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}having a particular position or location "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "Her college is {it}set{/it} in the countryside."
+                      },
+                      {
+                        "t": "Their house is {it}set{/it} back from the road."
+                      },
+                      {
+                        "t": "a man with deep-{it}set{/it} eyes"
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}see also {dxt|close-set||}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "2",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}particular and not changing"
+                  ],
+                  [
+                    "uns",
+                    [
+                      [
+                        [
+                          "text",
+                          "used to describe something that has been decided by someone with authority "
+                        ],
+                        [
+                          "vis",
+                          [
+                            {
+                              "t": "All the cars on our lot have a {it}set{/it} [={it}fixed{/it}] price."
+                            },
+                            {
+                              "t": "All contestants must write a 200-word essay on a {it}set{/it} subject."
+                            },
+                            {
+                              "t": "Schools must be in session a {it}set{/it} number of days each year."
+                            },
+                            {
+                              "t": "The office is open at {it}set{/it} hours during the week."
+                            },
+                            {
+                              "t": "({it}Brit{/it}) The book is now a {phrase}set book/text{/phrase} [=a book that students must read] in schools."
+                            },
+                            {
+                              "t": "({it}chiefly Brit{/it}) The restaurant has a very good {phrase}set menu{/phrase}. [=a menu with items that cannot be changed]"
+                            }
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "3",
+                "sgram": "more ~; most ~",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}not likely to change "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "She has very {it}set{/it} ideas about how children should behave."
+                      },
+                      {
+                        "t": "We're both getting older and more {phrase}set in our ways{/phrase}. [=more unwilling to change the way we do or think about things]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "4",
+                "sls": [
+                  "of a person's face or expression"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}in a firm position that does not move or change "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He stared at me with angry eyes and a {it}set{/it} jaw."
+                      },
+                      {
+                        "t": "a {it}set{/it} smile"
+                      },
+                      {
+                        "t": "a crowd of {it}set{/it} faces"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "5",
+                "lbs": [
+                  "not used before a noun"
+                ],
+                "sls": [
+                  "informal"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}ready or prepared for something "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "Is everyone {it}set{/it} to go?"
+                      },
+                      {
+                        "t": "We're {phrase}all set{/phrase}."
+                      },
+                      {
+                        "t": "She's {it}all set{/it} for an early-morning start."
+                      },
+                      {
+                        "t": "If we win the lottery, we'll be {phrase}set for life{/phrase}. [=we will have everything we need for the rest of our lives]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "6",
+                "lbs": [
+                  "not used before a noun"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}scheduled or supposed to happen at a certain time"
+                  ],
+                  [
+                    "uns",
+                    [
+                      [
+                        [
+                          "text",
+                          "often + {it}for{/it} "
+                        ],
+                        [
+                          "vis",
+                          [
+                            {
+                              "t": "Your package is {it}set{/it} [={it}slated{/it}] {it}for{/it} delivery on the 11th."
+                            },
+                            {
+                              "t": "Her trial is {it}set for{/it} October."
+                            },
+                            {
+                              "t": "The album is {it}set for{/it} an early March release."
+                            }
+                          ]
+                        ]
+                      ],
+                      [
+                        [
+                          "text",
+                          "often followed by {it}to{/it} + {it}verb{/it} "
+                        ],
+                        [
+                          "vis",
+                          [
+                            {
+                              "t": "The album is {it}set to be{/it} released in early March."
+                            },
+                            {
+                              "t": "The game is {it}set to begin{/it} at 6:00."
+                            }
+                          ]
+                        ]
+                      ]
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "dros": [
+      {
+        "drp": "be set against",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to feel strongly that you do not want (something) or will not do (something) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "Everyone was {it}set against{/it} going."
+                          },
+                          {
+                            "t": "He was {phrase}dead set against{/phrase} the deal. [=he was very strongly opposed to the deal]"
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "be set on",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{bc}to feel strongly that you want (something) or will do (something) "
+                      ],
+                      [
+                        "vis",
+                        [
+                          {
+                            "t": "She has {it}been set on{/it} becoming a doctor since she was a child."
+                          },
+                          {
+                            "t": "I'm not completely {it}set on{/it} red for this room."
+                          }
+                        ]
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "(get) ready, (get) set, go",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|ready:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "have your heart set on",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|heart||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "have your mind set on",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|mind:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "drp": "set in stone",
+        "def": [
+          {
+            "sseq": [
+              [
+                [
+                  "sense",
+                  {
+                    "dt": [
+                      [
+                        "text",
+                        "{dx}see {dxt|stone:1||}{/dx}"
+                      ]
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "shortdef": [
+      "having a particular position or location",
+      "particular and not changing—used to describe something that has been decided by someone with authority",
+      "not likely to change"
+    ]
+  },
+  {
+    "meta": {
+      "id": "straight:1",
+      "uuid": "911373fa-aabc-4aca-aedf-d6b991797427",
+      "src": "learners",
+      "section": "alpha",
+      "target": {
+        "tuuid": "3c7be636-4db3-41d8-adf1-26f4aa6f53f7",
+        "tsrc": "collegiate"
+      },
+      "highlight": "yes",
+      "stems": [
+        "straight",
+        "straighter",
+        "straightest",
+        "straightish",
+        "straightly",
+        "straightness",
+        "straightnesses",
+        "straight talk",
+        "straight-a",
+        "set/put",
+        "put",
+        "set",
+        "get this straight",
+        "get your facts straight",
+        "set/put her straight about/on",
+        "put her straight about",
+        "put her straight on",
+        "set her straight about",
+        "set her straight on",
+        "go straight",
+        "straight up"
+      ],
+      "app-shortdef": {
+        "hw": "straight:1",
+        "fl": "adjective",
+        "def": [
+          "{bc} not having curves, bends, or angles",
+          "{bc} vertical or level",
+          "{bc} following one after the other in order {bc} following each other without interruption"
+        ]
+      },
+      "offensive": false
+    },
+    "hom": 1,
+    "hwi": {
+      "hw": "straight",
+      "prs": [
+        {
+          "ipa": "ˈstreɪt",
+          "sound": {
+            "audio": "straig01"
+          }
+        }
+      ]
+    },
+    "fl": "adjective",
+    "ins": [
+      {
+        "if": "straight*er"
+      },
+      {
+        "ifc": "-est",
+        "if": "straight*est"
+      }
+    ],
+    "gram": "also more ~; most ~",
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "sn": "1",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}not having curves, bends, or angles "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "a {it}straight{/it} line/edge"
+                      },
+                      {
+                        "t": "She has long, {it}straight{/it} hair."
+                      },
+                      {
+                        "t": "Keep your back {it}straight{/it}."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "2",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}vertical or level "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "The flagpole is perfectly {it}straight{/it}."
+                      },
+                      {
+                        "t": "The picture isn't quite {it}straight{/it}."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "3",
+                "lbs": [
+                  "always used before a noun"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}following one after the other in order "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He has won three {it}straight{/it} [={it}consecutive{/it}] tournaments."
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{bc}following each other without interruption "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "We sat in the airport for five {it}straight{/it} hours."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "4",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}honest and direct "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "They wouldn't give me a {it}straight{/it} answer."
+                      },
+                      {
+                        "t": "He's known for his {it}straight{/it} dealing."
+                      },
+                      {
+                        "t": "They're not being {it}straight{/it} with you."
+                      },
+                      {
+                        "t": "What we want is some {phrase}straight talk{/phrase}."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sen",
+              {
+                "sn": "5",
+                "lbs": [
+                  "always used before a noun"
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "a",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}including only two people or things "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "It was a {it}straight{/it} choice: accept the offer or don't."
+                      },
+                      {
+                        "t": "a {it}straight{/it} exchange/swap"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "b",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}not including any things or parts of a different kind "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "a {it}straight{/it} romance novel"
+                      },
+                      {
+                        "t": "The band plays {it}straight{/it} blues."
+                      },
+                      {
+                        "t": "({it}US{/it}) He always votes a {it}straight{/it} Democratic ticket. [=he always votes for Democratic candidates]"
+                      },
+                      {
+                        "t": "({it}US{/it}) She got {it}straight{/it} A's in all her classes last year. [=she got an A in every class]"
+                      },
+                      {
+                        "t": "({it}US{/it}) a {phrase}straight-A{/phrase} student"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "6",
+                "lbs": [
+                  "not used before a noun"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}with everything in its proper place "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "After supper, the kids helped {phrase}set/put{/phrase} the kitchen {phrase}straight{/phrase}. [=tidy up the kitchen]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "7",
+                "lbs": [
+                  "not used before a noun"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}agreeing with what is true or what is stated to be true "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "We have to have our stories {it}straight{/it} or else the police will get suspicious."
+                      },
+                      {
+                        "t": "Let me {phrase}get this straight{/phrase} [=I am surprised/confused by what you are saying and I want to be sure that I understand you correctly]: You want me to lend you $2,000?"
+                      },
+                      {
+                        "t": "You need to {phrase}get your facts straight{/phrase}. [=you need to get your facts correct]"
+                      },
+                      {
+                        "t": "He {phrase}set/put her straight about/on{/phrase} what happened. [=he corrected her and explained to her what actually happened]"
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}see also {it}set/put the record straight{/it} at {dxt|record:1||}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "8",
+                "lbs": [
+                  "not used before a noun"
+                ],
+                "sls": [
+                  "informal"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}having nothing owed by either side "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "You pay for my ticket, and I'll consider us {it}straight{/it}. [={it}even{/it}]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "9",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}behaving in a way that is socially correct and acceptable "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "({it}disapproving{/it}) She's too {it}straight{/it} [={it}conventional{/it}] and needs to lighten up."
+                      },
+                      {
+                        "t": "({it}informal{/it}) He left the gang and promised himself that he would {phrase}go straight{/phrase}. [=stop being a criminal]"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "10",
+                "sls": [
+                  "informal"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}{sx|heterosexual||} "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He's gay but he has a lot of {it}straight{/it} friends."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "11",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}not using drugs or alcohol "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "She has been {it}straight{/it} for two years now."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "12",
+                "sls": [
+                  "US",
+                  "of alcoholic drinks"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}not mixed with anything {bc}without ice or water added "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "I like my bourbon/whiskey {it}straight{/it}. [={it}neat{/it}]"
+                      },
+                      {
+                        "t": "I'll have a martini {phrase}straight up{/phrase}."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "13",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}not joking or funny {bc}{sx|serious||} "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "a {it}straight{/it} actor"
+                      },
+                      {
+                        "t": "{it}straight{/it} theatrical drama"
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}see also {dxt|straight man||}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "uros": [
+      {
+        "ure": "straight*ness",
+        "fl": "noun",
+        "gram": "noncount"
+      }
+    ],
+    "shortdef": [
+      "not having curves, bends, or angles",
+      "vertical or level",
+      "following one after the other in order : following each other without interruption"
+    ]
+  },
+  {
+    "meta": {
+      "id": "set-aside",
+      "uuid": "da062469-426d-4b10-ae39-43a2339e03e8",
+      "src": "learners",
+      "section": "alpha",
+      "target": {
+        "tuuid": "23dd2413-9e92-4062-8f88-460467b7f147",
+        "tsrc": "collegiate"
+      },
+      "stems": [
+        "set-aside",
+        "set-asides"
+      ],
+      "app-shortdef": {
+        "hw": "set-aside",
+        "fl": "noun",
+        "def": [
+          "{bc} something that is saved and used for a particular purpose {it}especially{/it} {it}{it}US{/it}{/it} {bc} a program that requires jobs, money, etc., to be saved for people who have not been given as much as others in the past",
+          "{bc} a plan in the European Union in which farmers are paid not to grow a certain crop on a piece of land so that the price for that crop will not decrease too much",
+          "{bc} a piece of land on which the crop is not grown"
+        ]
+      },
+      "offensive": false
+    },
+    "hwi": {
+      "hw": "set-aside",
+      "prs": [
+        {
+          "ipa": "ˈsɛtəˌsaɪd",
+          "sound": {
+            "audio": "setasi01"
+          }
+        }
+      ]
+    },
+    "fl": "noun",
+    "ins": [
+      {
+        "il": "plural",
+        "ifc": "-asides",
+        "if": "set-asides"
+      }
+    ],
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "sn": "1",
+                "sgram": "count",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}something that is saved and used for a particular purpose"
+                  ]
+                ],
+                "sdsense": {
+                  "sd": "especially",
+                  "sls": [
+                    "US"
+                  ],
+                  "dt": [
+                    [
+                      "text",
+                      "{bc}a program that requires jobs, money, etc., to be saved for people who have not been given as much as others in the past "
+                    ],
+                    [
+                      "vis",
+                      [
+                        {
+                          "t": "minority {it}set-asides{/it}"
+                        }
+                      ]
+                    ]
+                  ]
+                }
+              }
+            ]
+          ],
+          [
+            [
+              "sen",
+              {
+                "sn": "2",
+                "sls": [
+                  "British"
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "a",
+                "sgram": "noncount",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a plan in the European Union in which farmers are paid not to grow a certain crop on a piece of land so that the price for that crop will not decrease too much"
+                  ]
+                ]
+              }
+            ],
+            [
+              "sense",
+              {
+                "sn": "b",
+                "sgram": "count",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a piece of land on which the crop is not grown"
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "shortdef": [
+      "something that is saved and used for a particular purpose; especially, US : a program that requires jobs, money, etc., to be saved for people who have not been given as much as others in the past",
+      "a plan in the European Union in which farmers are paid not to grow a certain crop on a piece of land so that the price for that crop will not decrease too much",
+      "a piece of land on which the crop is not grown"
+    ]
+  },
+  {
+    "meta": {
+      "id": "set piece",
+      "uuid": "9b6043ff-c27b-4648-b501-c44e7a1b06fb",
+      "src": "learners",
+      "section": "alpha",
+      "target": {
+        "tuuid": "c8aed8c7-2ab3-432f-a4dc-0d978a9e081a",
+        "tsrc": "collegiate"
+      },
+      "stems": [
+        "set piece",
+        "set pieces",
+        "set-piece"
+      ],
+      "app-shortdef": {
+        "hw": "set piece",
+        "fl": "noun",
+        "def": [
+          "{bc} a scene in a movie or play, an image in a painting, a piece of music, etc., that has a familiar style or pattern and that creates a particular and usually dramatic effect",
+          "{it}chiefly British{/it} {bc} a carefully planned and performed group of movements in sports"
+        ]
+      },
+      "offensive": false
+    },
+    "hwi": {
+      "hw": "set piece"
+    },
+    "fl": "noun",
+    "ins": [
+      {
+        "il": "plural",
+        "ifc": "~ pieces",
+        "if": "set pieces"
+      }
+    ],
+    "gram": "count",
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "sn": "1",
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a scene in a movie or play, an image in a painting, a piece of music, etc., that has a familiar style or pattern and that creates a particular and usually dramatic effect "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "a movie with some lovely {it}set pieces{/it}"
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ],
+          [
+            [
+              "sense",
+              {
+                "sn": "2",
+                "sls": [
+                  "chiefly British"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a carefully planned and performed group of movements in sports "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "She scored with a {it}set piece{/it}."
+                      }
+                    ]
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "shortdef": [
+      "a scene in a movie or play, an image in a painting, a piece of music, etc., that has a familiar style or pattern and that creates a particular and usually dramatic effect",
+      "a carefully planned and performed group of movements in sports"
+    ]
+  },
+  {
+    "meta": {
+      "id": "set point",
+      "uuid": "2dc28820-978c-4cb1-881d-238b14cfb950",
+      "src": "learners",
+      "section": "alpha",
+      "target": {
+        "tuuid": "921e5e77-bd79-4b03-b5c1-d864162da3ac",
+        "tsrc": "collegiate"
+      },
+      "stems": [
+        "set point",
+        "set points"
+      ],
+      "app-shortdef": {
+        "hw": "set point",
+        "fl": "noun",
+        "def": [
+          "{it}tennis{/it} {bc} a situation in which one player or team can win the set by winning the next point {it}also{/it} {bc} the point that must be won to win a set"
+        ]
+      },
+      "offensive": false
+    },
+    "hwi": {
+      "hw": "set point"
+    },
+    "fl": "noun",
+    "ins": [
+      {
+        "il": "plural",
+        "ifc": "~ points",
+        "if": "set points"
+      }
+    ],
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "sls": [
+                  "tennis"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a situation in which one player or team can win the set by winning the next point "
+                  ],
+                  [
+                    "wsgram",
+                    "count"
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He won with an ace on his second {it}set point{/it}."
+                      }
+                    ]
+                  ],
+                  [
+                    "wsgram",
+                    "noncount"
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He won with an ace on/at {it}set point{/it}."
+                      }
+                    ]
+                  ]
+                ],
+                "sdsense": {
+                  "sd": "also",
+                  "sgram": "count",
+                  "dt": [
+                    [
+                      "text",
+                      "{bc}the point that must be won to win a set"
+                    ]
+                  ]
+                }
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "shortdef": [
+      "a situation in which one player or team can win the set by winning the next point; also : the point that must be won to win a set"
+    ]
+  },
+  {
+    "meta": {
+      "id": "set square",
+      "uuid": "263f127e-49fc-46dd-bd5e-5b60d81d4f26",
+      "src": "learners",
+      "section": "alpha",
+      "stems": [
+        "set square",
+        "set squares"
+      ],
+      "app-shortdef": {
+        "hw": "set square",
+        "fl": "noun",
+        "def": [
+          "{it}British{/it}"
+        ]
+      },
+      "offensive": false
+    },
+    "hwi": {
+      "hw": "set square"
+    },
+    "fl": "noun",
+    "ins": [
+      {
+        "il": "plural",
+        "ifc": "~ squares",
+        "if": "set squares"
+      }
+    ],
+    "gram": "count",
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "sls": [
+                  "British"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}{sx|triangle||5}"
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "shortdef": [
+      "triangle"
+    ]
+  },
+  {
+    "meta": {
+      "id": "set-to",
+      "uuid": "09abc55d-2662-4454-ae61-c35ff859b08e",
+      "src": "learners",
+      "section": "alpha",
+      "target": {
+        "tuuid": "a6c2bc9e-5c64-4029-9bd6-bcefe0eaa2b6",
+        "tsrc": "collegiate"
+      },
+      "stems": [
+        "set-to",
+        "set-tos"
+      ],
+      "app-shortdef": {
+        "hw": "set-to",
+        "fl": "noun",
+        "def": [
+          "{it}chiefly British{/it} {bc} a usually short fight or argument"
+        ]
+      },
+      "offensive": false
+    },
+    "hwi": {
+      "hw": "set-to",
+      "prs": [
+        {
+          "ipa": "ˈsɛtˌtuː",
+          "sound": {
+            "audio": "setto001"
+          }
+        }
+      ]
+    },
+    "fl": "noun",
+    "ins": [
+      {
+        "il": "plural",
+        "ifc": "-tos",
+        "if": "set-tos"
+      }
+    ],
+    "gram": "count",
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "sls": [
+                  "chiefly British"
+                ],
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a usually short fight or argument "
+                  ],
+                  [
+                    "vis",
+                    [
+                      {
+                        "t": "He left after a {it}set-to{/it} with his girlfriend."
+                      }
+                    ]
+                  ],
+                  [
+                    "text",
+                    "{dx}see also {it}set to{/it} at {dxt|set:1||}{/dx}"
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "shortdef": [
+      "a usually short fight or argument"
+    ]
+  },
+  {
+    "meta": {
+      "id": "set-top box",
+      "uuid": "3dfe85bf-4ddb-4559-9062-79d65656c214",
+      "src": "learners",
+      "section": "alpha",
+      "stems": [
+        "set-top box",
+        "set-top boxes"
+      ],
+      "app-shortdef": {
+        "hw": "set-top box",
+        "fl": "noun",
+        "def": [
+          "{bc} a device that is connected to a television so that the television can receive digital signals"
+        ]
+      },
+      "offensive": false
+    },
+    "hwi": {
+      "hw": "set-top box"
+    },
+    "fl": "noun",
+    "ins": [
+      {
+        "il": "plural",
+        "ifc": "~ boxes",
+        "if": "set-top boxes"
+      }
+    ],
+    "gram": "count",
+    "def": [
+      {
+        "sseq": [
+          [
+            [
+              "sense",
+              {
+                "dt": [
+                  [
+                    "text",
+                    "{bc}a device that is connected to a television so that the television can receive digital signals"
+                  ]
+                ]
+              }
+            ]
+          ]
+        ]
+      }
+    ],
+    "shortdef": [
+      "a device that is connected to a television so that the television can receive digital signals"
+    ]
+  }
+]
