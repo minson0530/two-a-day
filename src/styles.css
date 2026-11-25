@@ -370,3 +370,74 @@ textarea {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
+
+/* Circles */
+
+.card-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+/* Keep small buttons at a 44px tap target on touch screens. */
+@media (pointer: coarse) {
+  .btn-small {
+    min-height: var(--tap);
+  }
+}
+
+.switcher {
+  min-width: 0;
+  flex: 1 1 auto;
+  max-width: 280px;
+}
+
+.switcher .select {
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.circle-header {
+  gap: 8px;
+}
+
+.circle-title-row {
+  flex-wrap: nowrap;
+}
+
+.circle-name {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.circle-meta {
+  row-gap: 4px;
+}
+
+.invite-code,
+.input-code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.12em;
+}
+
+.invite-code {
+  font-size: 16px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.welcome {
+  gap: 6px;
+  padding: 8px 0;
+}
