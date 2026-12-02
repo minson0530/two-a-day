@@ -47,6 +47,19 @@ While `npm run dev` is running, there are two dev-only pages:
 - **`/gallery`** shows every animal, guest and item in the catalog. Use it to check new art.
 - **`/preview?frame=390&screen=…`** shows a screen with sample data, in a phone-sized frame, without signing in. The screens are listed at the top of `src/dev/Preview.tsx`, for example `today`, `cafe`, `me`, `shop` and `cafe-book`.
 
+## Testing with pretend players (local mode)
+
+The café only serves words that another member posted and studied **before today**, so a real test needs two people and two days. Local mode skips both. It runs on the Firebase emulators on your own computer, so nothing touches the real data.
+
+1. **Terminal 1:** `npm run emulators`. Keep it running. Everything is wiped when you stop it.
+2. **Terminal 2:** `npm run dev:local`, then open http://localhost:5173.
+3. **Sign in.** "Continue with Google" opens the emulator's pretend account page. Choose **Add new account**, type an email such as `min@test.com` and a name, and sign in. Make a circle.
+4. **Add a second player.** Open a private window and sign in as a second pretend account, for example `yun@test.com`. Join the circle with the invite code.
+5. **Post and study as both players,** as you normally would. The dictionary look-ups are real.
+6. **Terminal 3:** `npm run local:next-day`. This moves every date in the local data back one day, so it's now "tomorrow". Reload the app and the café has guests. Run it again whenever you want another day to pass, for example to see review guests.
+
+Local mode reads `.env.emulator`, which holds no real keys. The dictionary keys still come from `.env.local`.
+
 ## Deploying
 
 ```sh

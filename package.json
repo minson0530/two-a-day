@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:local": "vite --mode emulator",
+    "local:next-day": "node scripts/local-next-day.ts",
     "build": "tsc -b && npm run check:content && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
