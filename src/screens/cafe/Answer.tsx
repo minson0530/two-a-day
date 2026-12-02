@@ -1,6 +1,7 @@
 // The answer area for each quiz format.
 import { isTypedRight, type Question } from '../../game/quiz';
 import { ChoiceGrid } from './ChoiceGrid';
+import { LetterTiles } from './LetterTiles';
 import { TypeIt } from './TypeIt';
 
 interface Props {
@@ -25,6 +26,15 @@ export function Answer({ question: q, reveal, disabled, onAnswer }: Props) {
         />
       );
     case 4:
+      return (
+        <LetterTiles
+          tiles={q.tiles}
+          answer={q.answer}
+          reveal={reveal && { answer: q.answer, picked: reveal.picked }}
+          disabled={disabled}
+          onSubmit={(s) => onAnswer(s, s === q.answer)}
+        />
+      );
     case 5:
       return <TypeIt word={q.word} reveal={reveal} disabled={disabled} onSubmit={(s) => onAnswer(s, isTypedRight(s, q.word))} />;
   }

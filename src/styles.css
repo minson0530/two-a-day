@@ -1667,3 +1667,64 @@ hr.dashed {
   background: var(--gold-soft);
   border-color: var(--gold);
 }
+
+.spell-slots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border: 3px solid transparent;
+}
+
+.spell-slots.right {
+  border-color: var(--mint);
+}
+
+.spell-slots.wrong {
+  border-color: var(--bad);
+}
+
+.spell-slot {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 30px;
+  height: 38px;
+  border-bottom: 3px solid var(--line);
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 38px;
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tile {
+  width: 46px;
+  height: 50px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  box-shadow: 0 4px 0 #ecd193;
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.tile:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.tiles-actions {
+  justify-content: center;
+}
