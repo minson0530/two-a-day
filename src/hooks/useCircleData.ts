@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getMembers, watchMyAnswers, watchMyGuests, watchMyMenu, watchPlayers, watchWords } from '../lib/db';
+import { getMembers, watchMyAnswers, watchMyGuests, watchMyMenu, watchNudges, watchPlayers, watchWords } from '../lib/db';
 import { friendlyError } from '../lib/errors';
 import {
   EMPTY_PLAYER,
@@ -8,6 +8,7 @@ import {
   type GuestProgress,
   type Member,
   type MenuEntry,
+  type Nudge,
   type Player,
   type Word,
 } from '../lib/types';
@@ -26,6 +27,8 @@ export interface CircleData {
   /** Every member's player doc, by uid. */
   players: Record<string, Player>;
   members: Member[];
+  /** Every nudge in the circle (the street shows sent ones, the banner received ones). */
+  nudges: Nudge[];
 }
 
 export const EMPTY_CIRCLE_DATA: CircleData = {
@@ -37,6 +40,7 @@ export const EMPTY_CIRCLE_DATA: CircleData = {
   player: EMPTY_PLAYER,
   players: {},
   members: [],
+  nudges: [],
 };
 
 export function useCircleData(circle: Circle, uid: string): CircleData {
@@ -46,6 +50,7 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
   const [guests, setGuests] = useState<GuestProgress[] | null>(null);
   const [players, setPlayers] = useState<Record<string, Player> | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
+  const [nudges, setNudges] = useState<Nudge[]>([]);
   const [error, setError] = useState<string>();
 
   const cid = circle.id;
@@ -65,6 +70,8 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
       watchMyAnswers(cid, uid, setAnswers, fail),
       watchMyGuests(cid, uid, setGuests, fail),
       watchPlayers(cid, setPlayers, fail),
+      // Nudges are a nice-to-have: an error here shouldn't block the app.
+      watchNudges(cid, setNudges, () => setNudges([])),
     ];
     return () => subs.forEach((u) => u());
   }, [cid, uid]);
@@ -92,6 +99,7 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
     player: players?.[uid] ?? EMPTY_PLAYER,
     players: players ?? {},
     members,
+    nudges,
   };
 }
 

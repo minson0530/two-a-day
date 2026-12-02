@@ -131,3 +131,11 @@ export interface CafeDay {
 }
 
 export const EMPTY_PLAYER: Player = { coins: 0, streak: 0 };
+
+/** circles/{cid}/nudges/{from}__{to}: a friendly "post your words" from the street. */
+export interface Nudge {
+  from: string;
+  to: string;
+  /** The sender's local day. */
+  day: string;
+}

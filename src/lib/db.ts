@@ -39,6 +39,7 @@ import type {
   UpgradeKey,
   UserProfile,
   Word,
+  Nudge,
 } from './types';
 
 // ---------------------------------------------------------------------------
@@ -567,4 +568,33 @@ export async function placeItem(cid: string, uid: string, slot: string, itemId: 
     { cafe: { [slot]: itemId ?? deleteField() } },
     { merge: true },
   );
+}
+
+// ---------------------------------------------------------------------------
+// Café street: nudges ("<from>__<to>", one per pair, rewritten each day)
+
+export function watchNudges(cid: string, onData: (nudges: Nudge[]) => void, onError: OnError): Unsub {
+  return onSnapshot(
+    collection(db, 'circles', cid, 'nudges'),
+    (s) =>
+      onData(
+        s.docs.map((d) => {
+          const x = d.data();
+          return { from: String(x.from ?? ''), to: String(x.to ?? ''), day: String(x.day ?? '') };
+        }),
+      ),
+    onError,
+  );
+}
+
+/** Nudge another member to post their words today. */
+export async function sendNudge(cid: string, from: string, to: string, day: string): Promise<void> {
+  await setDoc(doc(db, 'circles', cid, 'nudges', `${from}__${to}`), { from, to, day, at: serverTimestamp() });
+}
+
+/** Clear nudges once seen (the receiver dismissed the banner). */
+export async function clearNudges(cid: string, nudges: readonly Nudge[]): Promise<void> {
+  const batch = writeBatch(db);
+  for (const n of nudges) batch.delete(doc(db, 'circles', cid, 'nudges', `${n.from}__${n.to}`));
+  await batch.commit();
 }

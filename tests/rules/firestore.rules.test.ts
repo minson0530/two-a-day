@@ -323,6 +323,36 @@ describe('circles/{cid}/unique (One of a kind)', () => {
   });
 });
 
+describe('circles/{cid}/nudges (café street)', () => {
+  const nudge = (from: string, to: string, extra = {}) => ({ from, to, day: '2026-12-02', at: serverTimestamp(), ...extra });
+  it('a member can nudge another member, and again on a later day', async () => {
+    await assertSucceeds(setDoc(doc(alice(), 'circles/c1/nudges/alice__bob'), nudge('alice', 'bob')));
+    await assertSucceeds(setDoc(doc(alice(), 'circles/c1/nudges/alice__bob'), nudge('alice', 'bob', { day: '2026-12-03' })));
+  });
+  it('members can read nudges; non-members cannot', async () => {
+    await assertSucceeds(getDocs(collection(bob(), 'circles/c1/nudges')));
+    await assertFails(getDocs(collection(carol(), 'circles/c1/nudges')));
+  });
+  it('cannot nudge as someone else, yourself, a non-member, or with the wrong id or extra fields', async () => {
+    await assertFails(setDoc(doc(bob(), 'circles/c1/nudges/alice__bob'), nudge('alice', 'bob')));
+    await assertFails(setDoc(doc(alice(), 'circles/c1/nudges/alice__alice'), nudge('alice', 'alice')));
+    await assertFails(setDoc(doc(alice(), 'circles/c1/nudges/alice__carol'), nudge('alice', 'carol')));
+    await assertFails(setDoc(doc(alice(), 'circles/c1/nudges/alice__bob'), nudge('alice', 'carol')));
+    await assertFails(setDoc(doc(alice(), 'circles/c1/nudges/alice__bob'), nudge('alice', 'bob', { coins: 5 })));
+    await assertFails(setDoc(doc(carol(), 'circles/c1/nudges/carol__bob'), nudge('carol', 'bob')));
+  });
+  it('the receiver or the sender can clear a nudge; nobody else', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const fs = ctx.firestore() as unknown as Firestore;
+      await setDoc(doc(fs, 'circles/c1/nudges/alice__bob'), nudge('alice', 'bob'));
+      await setDoc(doc(fs, 'circles/c1/nudges/bob__alice'), nudge('bob', 'alice'));
+    });
+    await assertFails(deleteDoc(doc(carol(), 'circles/c1/nudges/alice__bob')));
+    await assertSucceeds(deleteDoc(doc(bob(), 'circles/c1/nudges/alice__bob')));
+    await assertSucceeds(deleteDoc(doc(bob(), 'circles/c1/nudges/bob__alice')));
+  });
+});
+
 describe('anything else', () => {
   it('unknown collections are denied', async () => {
     await assertFails(setDoc(doc(alice(), 'secrets/x'), { a: 1 }));

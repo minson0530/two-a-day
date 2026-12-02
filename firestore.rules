@@ -138,6 +138,23 @@ service cloud.firestore {
         allow write: if isMember(cid) && ownsId(did);
       }
 
+      // ---- Nudges on the café street: "<from>__<to>", one per pair ---------
+      // The sender writes it (again each day); either side may delete it.
+
+      match /nudges/{nid} {
+        allow read: if isMember(cid);
+        allow create, update: if isMember(cid)
+          && ownsId(nid)
+          && request.resource.data.keys().hasOnly(['from', 'to', 'day', 'at'])
+          && request.resource.data.from == me()
+          && request.resource.data.to == nid.split('__')[1]
+          && request.resource.data.to != me()
+          && request.resource.data.to in circleData(cid).members
+          && request.resource.data.day is string;
+        allow delete: if isMember(cid)
+          && (resource.data.to == me() || resource.data.from == me());
+      }
+
       // ---- One of a kind items: first buyer wins, forever -----------------
 
       match /unique/{itemId} {
