@@ -1331,3 +1331,9 @@ hr.dashed {
 .circle-option.on {
   border-color: var(--coral);
 }
+
+.btn-danger {
+  background: var(--bad-soft);
+  color: var(--bad);
+  box-shadow: none;
+}
