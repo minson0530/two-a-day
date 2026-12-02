@@ -2567,3 +2567,252 @@ hr.dashed {
 .cafe-links .link-btn {
   font-size: 15px;
 }
+
+/* Café street */
+
+body:has(.street) {
+  background: #e4f1fa;
+}
+
+.me-head .street-sub {
+  color: #2f7fb0;
+  font-weight: 800;
+}
+
+.brick-icon {
+  width: 28px;
+  height: 20px;
+  margin-left: 6px;
+}
+
+.street-scene {
+  border-radius: 26px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-shadow: 0 5px 0 #bfd9ea;
+  background: #c3e3f4;
+  scrollbar-width: thin;
+}
+
+.street-track {
+  position: relative;
+  min-width: 100%;
+  line-height: 0;
+}
+
+.street-svg {
+  display: block;
+}
+
+.street-sign {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.street-sign span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 800;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.street-cafe {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.street-cafe:focus-visible,
+.street-invite:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: -3px;
+}
+
+.street-invite {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 4px 8px;
+  border: 2.5px solid #a8743f;
+  border-radius: 7px;
+  background: #fff8ec;
+  color: #b04a28;
+  font: inherit;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.street-next-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.street-next .card-title {
+  margin: 0;
+  font-size: 21px;
+}
+
+.street-next-count {
+  color: #2f7fb0;
+  font-weight: 800;
+}
+
+.street-bar {
+  height: 14px;
+  margin: 12px 0 10px;
+  border-radius: 999px;
+  background: #e4f1fa;
+  overflow: hidden;
+}
+
+.street-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #e8875e;
+}
+
+.street-next-text {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.street-today-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+.street-people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 14px 6px;
+}
+
+.street-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 92px;
+  padding: 4px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+button.street-person {
+  cursor: pointer;
+}
+
+button.street-person:active {
+  transform: translateY(1px);
+}
+
+.ring {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+}
+
+.ring-full {
+  box-shadow: inset 0 0 0 6px #2e7d5b;
+}
+
+.ring-half {
+  background:
+    radial-gradient(closest-side, #fff calc(100% - 6px), transparent calc(100% - 5px)),
+    conic-gradient(#f6b93b 0 50%, #ece4dc 50% 100%);
+}
+
+.ring-none {
+  box-shadow: inset 0 0 0 6px #ece4dc;
+}
+
+.ring-invite {
+  border: 3px dashed #c8d6df;
+  color: var(--sky);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.street-person-name {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.street-person-sub {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.street-person-sub.streak {
+  color: #e0613f;
+}
+
+.invite-code-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.invite-code {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: 0.12em;
+}
+
+/* Nudge banner */
+
+.nudge-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 18px;
+  background: #fff4d6;
+  box-shadow: 0 4px 0 #f1d58a;
+}
+
+.nudge-banner p {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.nudge-wave {
+  font-size: 24px;
+}
+
+.nudge-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}

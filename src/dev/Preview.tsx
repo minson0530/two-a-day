@@ -1,6 +1,7 @@
 // Dev-only: the real screens with sample data, to compare with design/.
 // /preview?screen=today | lookup | done | recipes | book | practice
 //   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done | me | me-new | shop (&taken=1) | cafe-book
+//   | street (&bricks=86, &members=2-6, &banner=1)
 import { useState } from 'react';
 import type { CircleData } from '../hooks/useCircleData';
 import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
@@ -9,12 +10,14 @@ import { CafeScreen } from '../screens/cafe/CafeScreen';
 import { MeScreen } from '../screens/me/MeScreen';
 import { ShopScreen } from '../screens/shop/ShopScreen';
 import { GuestBook } from '../screens/guests/GuestBook';
+import { StreetScreen } from '../screens/street/StreetScreen';
+import { NudgeBanner } from '../components/NudgeBanner';
 import { catalog } from '../content/catalog';
 import { computeServe, seatsOf } from '../screens/cafe/context';
 import { bookEntries } from '../game/today';
 import { parseMw } from '../lib/dictionary';
 import learnersSet from '../lib/__fixtures__/learners-set.json';
-import type { Answer, CafeDay, MenuEntry, Player, Word } from '../lib/types';
+import type { Answer, CafeDay, Circle, MenuEntry, Nudge, Player, Word } from '../lib/types';
 
 const TODAY = '2026-12-02';
 const YESTERDAY = '2026-12-01';
@@ -85,6 +88,7 @@ export default function Preview() {
   const screen = params.get('screen') ?? 'today';
   if (screen.startsWith('cafe')) return <CafePreview screen={screen} params={params} />;
   if (screen === 'shop') return <ShopPreview taken={!!params.get('taken')} />;
+  if (screen === 'street') return <StreetPreview params={params} />;
   if (screen.startsWith('me')) return <MePreview fresh={screen === 'me-new'} />;
   const data: CircleData =
     screen === 'done'
@@ -267,6 +271,56 @@ function ShopPreview({ taken }: { taken: boolean }) {
         />
       </main>
       <TabBar tab="shop" onChange={() => {}} />
+    </>
+  );
+}
+
+const EXTRA_MEMBERS = [
+  { uid: 'mom', name: 'Mom', animal: 'rabbit', look: { hat: 'basic-chef-hat' } },
+  { uid: 'dad', name: 'Dad', animal: 'bear', look: { hat: 'kenya-safari-hat', extra: 'basic-round-glasses' } },
+  { uid: 'jun', name: 'Jun', animal: 'cat', look: { clothes: 'basic-striped-shirt' } },
+  { uid: 'ara', name: 'Ara', animal: 'rabbit', look: { hat: 'paris-pink-bow' } },
+];
+
+function StreetPreview({ params }: { params: URLSearchParams }) {
+  const count = Math.min(6, Math.max(1, Number(params.get('members') ?? 2)));
+  const extra = EXTRA_MEMBERS.slice(0, Math.max(0, count - 2));
+  const [nudges, setNudges] = useState<Nudge[]>(DATA.nudges);
+  const circle: Circle = {
+    id: 'preview',
+    name: 'Our circle',
+    code: 'K7QM2X',
+    owner: 'min',
+    members: ['min', 'sis', ...extra.map((m) => m.uid)].slice(0, count),
+    bricks: Number(params.get('bricks') ?? 86),
+    createdAt: 0,
+  };
+  const data: CircleData = {
+    ...DATA,
+    player: { ...DATA.player, animal: 'bear', look: { hat: 'basic-beret', clothes: 'basic-apron', extra: 'basic-red-scarf' } },
+    players: {
+      ...DATA.players,
+      min: { coins: 240, streak: 12, lastFullDay: YESTERDAY, animal: 'bear', look: { hat: 'basic-beret', clothes: 'basic-apron', extra: 'basic-red-scarf' } },
+      sis: { coins: 180, streak: 9, lastFullDay: YESTERDAY, animal: 'cat', look: { hat: 'basic-beanie', clothes: 'basic-apron', color: '#9C7BE0' } },
+      ...Object.fromEntries(extra.map((m) => [m.uid, { coins: 50, streak: 0, animal: m.animal, look: m.look } as Player])),
+    },
+    members: [...DATA.members, ...extra.map((m) => ({ uid: m.uid, name: m.name, shortName: m.name, photoURL: null }))],
+    nudges,
+  };
+  return (
+    <>
+      <main className="page stack">
+        {params.get('banner') && <NudgeBanner cid="preview" uid="min" today={TODAY} data={data} onPost={() => {}} />}
+        <StreetScreen
+          circle={circle}
+          uid="min"
+          today={TODAY}
+          data={data}
+          onNudge={async (to) => setNudges((n) => [...n.filter((x) => !(x.from === 'min' && x.to === to)), { from: 'min', to, day: TODAY }])}
+          onOpenMyCafe={() => {}}
+        />
+      </main>
+      <TabBar tab="street" onChange={() => {}} />
     </>
   );
 }

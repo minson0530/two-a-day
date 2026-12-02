@@ -13,7 +13,8 @@ import { TodayTab } from '../screens/today/TodayTab';
 import { CafeTab } from '../screens/cafe/CafeTab';
 import { MeTab } from '../screens/me/MeTab';
 import { ShopTab } from '../screens/shop/ShopTab';
-import { ComingSoon } from '../screens/ComingSoon';
+import { StreetTab } from '../screens/street/StreetTab';
+import { NudgeBanner } from './NudgeBanner';
 
 export function AppShell({ user, profileError }: { user: User; profileError?: string }) {
   const [adding, setAdding] = useState(false);
@@ -112,13 +113,16 @@ function CircleApp({
   } else if (tab === 'me') {
     body = <MeTab circle={circle} uid={user.uid} data={data} />;
   } else {
-    body = <ComingSoon tab={tab} coins={data.player.coins} />;
+    body = <StreetTab circle={circle} uid={user.uid} today={today} data={data} onOpenMyCafe={() => setTab('cafe')} />;
   }
 
   return (
     <>
       <main className="page stack">
         {profileError && <p className="error">{profileError}</p>}
+        {data.status === 'ready' && (
+          <NudgeBanner cid={circle.id} uid={user.uid} today={today} data={data} onPost={() => setTab('today')} />
+        )}
         {body}
       </main>
       <TabBar tab={tab} onChange={setTab} />
