@@ -12,6 +12,7 @@ import { Spinner } from './ui';
 import { TodayTab } from '../screens/today/TodayTab';
 import { CafeTab } from '../screens/cafe/CafeTab';
 import { MeTab } from '../screens/me/MeTab';
+import { ShopTab } from '../screens/shop/ShopTab';
 import { ComingSoon } from '../screens/ComingSoon';
 
 export function AppShell({ user, profileError }: { user: User; profileError?: string }) {
@@ -106,6 +107,8 @@ function CircleApp({
     );
   } else if (tab === 'cafe') {
     body = <CafeTab circle={circle} uid={user.uid} today={today} data={data} onGoToday={() => setTab('today')} />;
+  } else if (tab === 'shop') {
+    body = <ShopTab circle={circle} uid={user.uid} today={today} data={data} />;
   } else if (tab === 'me') {
     body = <MeTab circle={circle} uid={user.uid} data={data} />;
   } else {

@@ -1,12 +1,14 @@
 // Dev-only: the real screens with sample data, to compare with design/.
 // /preview?screen=today | lookup | done | recipes | book | practice
-//   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done | me | me-new
+//   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done | me | me-new | shop (&taken=1)
 import { useState } from 'react';
 import type { CircleData } from '../hooks/useCircleData';
 import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
 import { TabBar } from '../components/TabBar';
 import { CafeScreen } from '../screens/cafe/CafeScreen';
 import { MeScreen } from '../screens/me/MeScreen';
+import { ShopScreen } from '../screens/shop/ShopScreen';
+import { catalog } from '../content/catalog';
 import { computeServe, seatsOf } from '../screens/cafe/context';
 import { bookEntries } from '../game/today';
 import { parseMw } from '../lib/dictionary';
@@ -80,6 +82,7 @@ export default function Preview() {
   }
   const screen = params.get('screen') ?? 'today';
   if (screen.startsWith('cafe')) return <CafePreview screen={screen} params={params} />;
+  if (screen === 'shop') return <ShopPreview taken={!!params.get('taken')} />;
   if (screen.startsWith('me')) return <MePreview fresh={screen === 'me-new'} />;
   const data: CircleData =
     screen === 'done'
@@ -193,6 +196,37 @@ function MePreview({ fresh }: { fresh: boolean }) {
         />
       </main>
       <TabBar tab="me" onChange={() => {}} />
+    </>
+  );
+}
+
+function ShopPreview({ taken }: { taken: boolean }) {
+  const [player, setPlayer] = useState<Player>({ coins: 240, streak: 12, animal: 'bear' });
+  const owners = taken ? Object.fromEntries(catalog.items.filter((i) => i.rarity === 'unique').map((i) => [i.id, 'sis'])) : {};
+  return (
+    <>
+      <main className="page stack">
+        <ShopScreen
+          cid="preview"
+          uid="min"
+          today={TODAY}
+          data={{ ...DATA, player }}
+          uniqueOwners={owners}
+          now={new Date(2026, 11, 2, 18, 48)}
+          onBuy={async (item) => {
+            if (item.price > player.coins) throw new Error('You need more coins.');
+            const place = !!item.slot && !player.cafe?.[item.slot];
+            setPlayer((p) => ({
+              ...p,
+              coins: p.coins - item.price,
+              owned: [...(p.owned ?? []), item.id],
+              ...(place ? { cafe: { ...p.cafe, [item.slot!]: item.id } } : {}),
+            }));
+            return place;
+          }}
+        />
+      </main>
+      <TabBar tab="shop" onChange={() => {}} />
     </>
   );
 }
