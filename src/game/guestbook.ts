@@ -75,12 +75,12 @@ export function bookCounts(entries: readonly BookEntry[]): { met: number; best: 
 }
 
 /** The outfit item a guest gifts at 75% (Close friend): hat, else clothes, else extra. */
-export function giftItem(g: BookGuest): string | undefined {
+export function giftItem(g: Pick<BookGuest, 'outfit'>): string | undefined {
   return g.outfit.hat ?? g.outfit.clothes ?? g.outfit.extra;
 }
 
 /** Items gifted by every guest you're a Close friend (75%+) with. */
-export function giftedItems(guests: readonly BookGuest[], progress: readonly { guestId: string; affinity: number }[]): string[] {
+export function giftedItems(guests: readonly Pick<BookGuest, 'id' | 'outfit'>[], progress: readonly { guestId: string; affinity: number }[]): string[] {
   const close = new Set(progress.filter((p) => p.affinity >= AFFINITY.stages.closeFriend).map((p) => p.guestId));
   return guests.flatMap((g) => {
     const id = close.has(g.id) ? giftItem(g) : undefined;

@@ -41,7 +41,7 @@ export function ShopScreen({ cid, uid, today, data, uniqueOwners, onBuy, now }: 
 
   const items = useMemo(() => dailyShop(catalog.items, cid, today, uid), [cid, today, uid]);
   const owned = useMemo(
-    () => ownedItems(player, unlockedGuestIds(player, data.guests), catalog.guests),
+    () => ownedItems(player, unlockedGuestIds(player, data.guests), catalog.guests, data.guests),
     [player, data.guests],
   );
   const shown = items.filter((i) => filter === 'all' || (filter === 'furniture') === (i.kind === 'furniture'));

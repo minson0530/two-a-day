@@ -27,6 +27,8 @@ describe('wardrobe', () => {
     expect(owned.has(STARTER_OUTFIT.hat)).toBe(true);
     expect(owned.has('kenya-safari-hat')).toBe(true);
     expect(owned.has('basic-beanie')).toBe(false);
+    // Pip at 75% (Close friend) gifts the beanie.
+    expect(ownedItems({}, new Set(), GUESTS, [prog('pip', 75)]).has('basic-beanie')).toBe(true);
   });
 
   it('play options: unlocked, then test ready, then met guests by affinity; unmet hidden', () => {

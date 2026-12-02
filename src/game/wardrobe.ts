@@ -1,6 +1,7 @@
 // The Me screen's rules: which characters you can play, which clothes you own,
 // and what a change costs (SPEC 3). Pure, so it's easy to test.
 import { AFFINITY, COINS, STARTER_ANIMALS } from './config';
+import { giftedItems } from './guestbook';
 
 export type StarterAnimal = (typeof STARTER_ANIMALS)[number];
 
@@ -52,9 +53,23 @@ export function unlockedGuestIds(p: WardrobePlayer, progress: readonly { guestId
   ]);
 }
 
-/** Item ids the player may wear: bought, starter, and unlocked guests' signature outfits. */
-export function ownedItems(p: WardrobePlayer, unlocked: ReadonlySet<string>, guests: readonly WardrobeGuest[]): Set<string> {
-  const ids = new Set<string>([...(p.owned ?? []), STARTER_OUTFIT.hat, STARTER_OUTFIT.clothes, STARTER_OUTFIT.extra]);
+/**
+ * Item ids the player may wear: bought, starter, gifts from Close friends
+ * (75%+), and unlocked guests' whole signature outfits.
+ */
+export function ownedItems(
+  p: WardrobePlayer,
+  unlocked: ReadonlySet<string>,
+  guests: readonly WardrobeGuest[],
+  progress: readonly { guestId: string; affinity: number }[] = [],
+): Set<string> {
+  const ids = new Set<string>([
+    ...(p.owned ?? []),
+    STARTER_OUTFIT.hat,
+    STARTER_OUTFIT.clothes,
+    STARTER_OUTFIT.extra,
+    ...giftedItems(guests, progress),
+  ]);
   for (const g of guests) {
     if (!unlocked.has(g.id)) continue;
     for (const id of [g.outfit.hat, g.outfit.clothes, g.outfit.extra]) if (id) ids.add(id);

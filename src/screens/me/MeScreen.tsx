@@ -34,7 +34,7 @@ export function MeScreen({ name, data, onSave }: MeScreenProps) {
   const [previewColor, setPreviewColor] = useState<string | null>(null);
 
   const unlocked = useMemo(() => unlockedGuestIds(player, data.guests), [player, data.guests]);
-  const owned = useMemo(() => ownedItems(player, unlocked, catalog.guests), [player, unlocked]);
+  const owned = useMemo(() => ownedItems(player, unlocked, catalog.guests, data.guests), [player, unlocked, data.guests]);
   const options = useMemo(() => playOptions(catalog.guests, unlocked, data.guests), [unlocked, data.guests]);
 
   if (!isStarterAnimal(player.animal)) {
