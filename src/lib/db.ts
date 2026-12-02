@@ -501,3 +501,70 @@ export async function saveCharacter(cid: string, uid: string, c: CharacterChange
     tx.set(ref, data, { mergeFields: Object.keys(data) });
   });
 }
+
+// ---------------------------------------------------------------------------
+// Shop and decorating
+
+/** Who owns each One of a kind item in the circle: itemId → uid. */
+export function watchUniqueOwners(cid: string, onData: (owners: Record<string, string>) => void, onError: OnError): Unsub {
+  return onSnapshot(
+    collection(db, 'circles', cid, 'unique'),
+    (s) => onData(Object.fromEntries(s.docs.map((d) => [d.id, String(d.data().owner ?? '')]))),
+    onError,
+  );
+}
+
+/** Thrown when someone else already has a One of a kind item. */
+export class TakenError extends Error {
+  constructor(public owner: string) {
+    super('Someone in your circle already has this one.');
+  }
+}
+
+export interface BuyItem {
+  id: string;
+  price: number;
+  rarity: string;
+  /** Furniture goes straight into this café slot if it's empty. */
+  slot?: string;
+}
+
+/**
+ * Buy an item in one transaction: check coins, claim a One of a kind item
+ * (fails if it's taken), take the coins, add it to `owned`, and place
+ * furniture in its slot when the slot is empty. Resolves to true if placed.
+ */
+export async function buyItem(cid: string, uid: string, item: BuyItem): Promise<boolean> {
+  const playerRef = doc(db, 'circles', cid, 'players', uid);
+  const uniqueRef = doc(db, 'circles', cid, 'unique', item.id);
+  return runTransaction(db, async (tx) => {
+    const snap = await tx.get(playerRef);
+    const unique = item.rarity === 'unique' ? await tx.get(uniqueRef) : null;
+    const p = toPlayer(snap.data() ?? {});
+    const owned = p.owned ?? [];
+    if (owned.includes(item.id)) return false;
+    if (unique?.exists()) throw new TakenError(String(unique.data().owner ?? ''));
+    if (p.coins < item.price) throw new Error(`You need ${item.price - p.coins} more coins.`);
+    const place = !!item.slot && !p.cafe?.[item.slot];
+    tx.set(
+      playerRef,
+      {
+        coins: p.coins - item.price,
+        owned: [...owned, item.id],
+        ...(place ? { cafe: { [item.slot!]: item.id } } : {}),
+      },
+      { merge: true },
+    );
+    if (unique) tx.set(uniqueRef, { owner: uid, at: serverTimestamp() });
+    return place;
+  });
+}
+
+/** Put an owned item in a café slot, or empty the slot (null). */
+export async function placeItem(cid: string, uid: string, slot: string, itemId: string | null): Promise<void> {
+  await setDoc(
+    doc(db, 'circles', cid, 'players', uid),
+    { cafe: { [slot]: itemId ?? deleteField() } },
+    { merge: true },
+  );
+}
