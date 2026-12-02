@@ -33,6 +33,7 @@ export interface CafeScreenProps {
   /** Put an owned item in a café slot, or empty it. */
   onPlace: (slot: Slot, itemId: string | null) => Promise<void>;
   onGoToday: () => void;
+  onOpenGuestBook: () => void;
 }
 
 /** One guest's turn: the question as asked, and the result once saved. */
@@ -58,7 +59,7 @@ interface Helps {
 const NO_HELP: Helps = { example: false, jar: false, retried: false, ruledOut: [] };
 
 export function CafeScreen(props: CafeScreenProps) {
-  const { uid, seed, today, data, day, onServe, onUseUpgrade, onBuy, onPlace, onGoToday } = props;
+  const { uid, seed, today, data, day, onServe, onUseUpgrade, onBuy, onPlace, onGoToday, onOpenGuestBook } = props;
   const [decorating, setDecorating] = useState(false);
   const [turn, setTurn] = useState<Turn | null>(null);
   const [helps, setHelps] = useState<Helps>(NO_HELP);
@@ -119,14 +120,25 @@ export function CafeScreen(props: CafeScreenProps) {
         )}
       </div>
       <div className="pills">
-        {!decorating && !turn && (
-          <button type="button" className="btn btn-small" onClick={() => setDecorating(true)}>
-            Decorate
+        {!decorating && (
+          <button type="button" className="btn btn-small" onClick={onOpenGuestBook}>
+            Guest book
           </button>
         )}
         <CoinPill coins={data.player.coins} />
       </div>
     </header>
+  );
+
+  const links = (
+    <div className="row cafe-links">
+      <button type="button" className="link-btn" onClick={() => setDecorating(true)} disabled={!!turn && !turn.result}>
+        Decorate
+      </button>
+      <button type="button" className="link-btn" onClick={() => setSheet(true)}>
+        Café upgrades
+      </button>
+    </div>
   );
 
   const upgrades = sheet && (
@@ -159,9 +171,7 @@ export function CafeScreen(props: CafeScreenProps) {
         ) : (
           <DaySummary seats={seats} data={data} />
         )}
-        <button type="button" className="link-btn" onClick={() => setSheet(true)}>
-          Café upgrades
-        </button>
+        {links}
         {upgrades}
       </div>
     );
@@ -257,6 +267,7 @@ export function CafeScreen(props: CafeScreenProps) {
           </p>
         </>
       )}
+      {links}
       {upgrades}
     </div>
   );

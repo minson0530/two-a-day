@@ -1,6 +1,6 @@
 // Dev-only: the real screens with sample data, to compare with design/.
 // /preview?screen=today | lookup | done | recipes | book | practice
-//   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done | me | me-new | shop (&taken=1)
+//   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done | me | me-new | shop (&taken=1) | cafe-book
 import { useState } from 'react';
 import type { CircleData } from '../hooks/useCircleData';
 import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
@@ -8,6 +8,7 @@ import { TabBar } from '../components/TabBar';
 import { CafeScreen } from '../screens/cafe/CafeScreen';
 import { MeScreen } from '../screens/me/MeScreen';
 import { ShopScreen } from '../screens/shop/ShopScreen';
+import { GuestBook } from '../screens/guests/GuestBook';
 import { catalog } from '../content/catalog';
 import { computeServe, seatsOf } from '../screens/cafe/context';
 import { bookEntries } from '../game/today';
@@ -125,6 +126,7 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
       ? { ceiling: 'basic-string-lights', 'wall-left': 'basic-wall-clock', shelf: 'basic-jar-shelf', counter: 'basic-cake-stand', 'floor-left': 'kenya-baobab-pot', 'floor-right': 'basic-round-table', 'wall-right': 'kenya-savanna-print', window: 'basic-lace-curtain' }
       : {}) as Record<string, string>,
   }));
+  const [book, setBook] = useState(screen === 'cafe-book');
   const level = Number(params.get('level') ?? 2);
   const guests: CafeDay['guests'] = [
     { guestId: 'bruno', wid: 'candid', kind: 'review' },
@@ -150,9 +152,29 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
     ...DATA,
     menu: [...MENU, menu('wistful', YESTERDAY), menu('serendipity', YESTERDAY)],
     answers: [...ANSWERS, ans('meticulous', level)],
-    guests: params.get('test') ? [{ id: 'min__gigi', uid: 'min', guestId: 'gigi', visits: 6, affinity: 90, stage: 'test-ready', lastVisitDay: YESTERDAY }] : [],
+    guests: params.get('test')
+      ? [{ id: 'min__gigi', uid: 'min', guestId: 'gigi', visits: 6, affinity: 90, stage: 'test-ready', lastVisitDay: YESTERDAY }]
+      : [
+          { id: 'min__bruno', uid: 'min', guestId: 'bruno', visits: 9, affinity: 100, stage: 'best-friend', lastVisitDay: YESTERDAY },
+          { id: 'min__gigi', uid: 'min', guestId: 'gigi', visits: 9, affinity: 100, stage: 'best-friend', lastVisitDay: YESTERDAY },
+          { id: 'min__pip', uid: 'min', guestId: 'pip', visits: 8, affinity: 92, stage: 'test-ready', lastVisitDay: YESTERDAY },
+          { id: 'min__olive', uid: 'min', guestId: 'olive', visits: 6, affinity: 78, stage: 'close-friend', lastVisitDay: YESTERDAY },
+          { id: 'min__mochi', uid: 'min', guestId: 'mochi', visits: 4, affinity: 52, stage: 'good-friend', lastVisitDay: YESTERDAY },
+          { id: 'min__hana', uid: 'min', guestId: 'hana', visits: 2, affinity: 28, stage: 'friend', lastVisitDay: YESTERDAY },
+          { id: 'min__ella', uid: 'min', guestId: 'ella', visits: 1, affinity: 4, stage: 'stranger', lastVisitDay: TODAY },
+        ],
     player,
   };
+  if (book) {
+    return (
+      <>
+        <main className="page stack">
+          <GuestBook cafeName="Min’s Café" today={TODAY} data={data} onBack={() => setBook(false)} />
+        </main>
+        <TabBar tab="cafe" onChange={() => {}} />
+      </>
+    );
+  }
   return (
     <>
       <main className="page stack">
@@ -177,7 +199,8 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
               return { ...p, cafe };
             })
           }
-          onGoToday={() => {}}
+ onGoToday={() => {}}
+          onOpenGuestBook={() => setBook(true)}
         />
       </main>
       <TabBar tab="cafe" onChange={() => {}} />

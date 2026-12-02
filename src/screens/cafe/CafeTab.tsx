@@ -9,6 +9,8 @@ import { friendlyError } from '../../lib/errors';
 import type { Circle } from '../../lib/types';
 import { Spinner } from '../../components/ui';
 import { CafeScreen } from './CafeScreen';
+import { GuestBook } from '../guests/GuestBook';
+import { nameOf } from '../../hooks/useCircleData';
 import { computeServe, poolFor, seatsOf, type Seat } from './context';
 
 interface Props {
@@ -23,6 +25,7 @@ export function CafeTab({ circle, uid, today, data, onGoToday }: Props) {
   const cid = circle.id;
   const dayState = useCafeDay(cid, uid, today);
   const [error, setError] = useState<string>();
+  const [book, setBook] = useState(false);
   const ready = dayState.status === 'ready';
   const saved = ready ? dayState.day : null;
 
@@ -50,6 +53,10 @@ export function CafeTab({ circle, uid, today, data, onGoToday }: Props) {
       setError(friendlyError(err, 'We couldn’t open your café. Please try again.')),
     );
   }, [plan, cid, uid, today]);
+
+  if (book) {
+    return <GuestBook cafeName={`${nameOf(data.members, uid)}’s Café`} today={today} data={data} onBack={() => setBook(false)} />;
+  }
 
   if (dayState.status === 'error' || error) {
     return (
@@ -101,6 +108,7 @@ export function CafeTab({ circle, uid, today, data, onGoToday }: Props) {
         }
       }}
       onGoToday={onGoToday}
+      onOpenGuestBook={() => setBook(true)}
     />
   );
 }
