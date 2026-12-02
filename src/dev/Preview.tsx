@@ -136,7 +136,7 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
     menu: [...MENU, menu('wistful', YESTERDAY), menu('serendipity', YESTERDAY)],
     answers: [...ANSWERS, ans('meticulous', level)],
     guests: params.get('test') ? [{ id: 'min__gigi', uid: 'min', guestId: 'gigi', visits: 6, affinity: 90, stage: 'test-ready', lastVisitDay: YESTERDAY }] : [],
-    player: { ...DATA.player, upgrades: { hintJar: true } },
+    player: { ...DATA.player, upgrades: params.get('up') === '0' ? {} : { hintJar: true, tryAgain: true } },
   };
   return (
     <>
@@ -148,6 +148,8 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
           data={data}
           day={day}
           onServe={async (seat, ok) => computeServe(data, seatsOf(day!, data.words), seat, ok, TODAY)}
+          onUseUpgrade={async () => {}}
+          onBuy={async () => {}}
           onGoToday={() => {}}
         />
       </main>

@@ -23,9 +23,9 @@ export function CafeScene({ player, guest, mood = 'idle', tips = 0 }: Props) {
         <i className="short" />
       </div>
       <div className="cafe-shelf">
-        <span className="jar pink" />
-        <span className="jar sky" />
-        <span className="jar gold" />
+        <span className="shelf-jar pink" />
+        <span className="shelf-jar sky" />
+        <span className="shelf-jar gold" />
       </div>
       <div className="cafe-barista">
         <Character {...playerCharacterProps(player)} size={150} />

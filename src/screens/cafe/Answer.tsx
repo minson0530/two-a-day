@@ -6,12 +6,14 @@ import { TypeIt } from './TypeIt';
 
 interface Props {
   question: Question;
+  /** Wrong picks before a Try again. */
+  ruledOut?: string[];
   reveal?: { answer: string; picked: string };
   disabled?: boolean;
   onAnswer: (picked: string, ok: boolean) => void;
 }
 
-export function Answer({ question: q, reveal, disabled, onAnswer }: Props) {
+export function Answer({ question: q, ruledOut, reveal, disabled, onAnswer }: Props) {
   switch (q.format) {
     case 1:
     case 2:
@@ -20,6 +22,7 @@ export function Answer({ question: q, reveal, disabled, onAnswer }: Props) {
         <ChoiceGrid
           choices={q.choices}
           long={q.format === 1}
+          ruledOut={ruledOut}
           reveal={reveal}
           disabled={disabled}
           onPick={(c) => onAnswer(c, c === q.answer)}

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { CircleData } from '../../hooks/useCircleData';
 import { useCafeDay } from '../../hooks/useCafeDay';
 import { buildGuestList } from '../../game/guests';
-import { saveServe, startCafeDay } from '../../lib/db';
+import { buyUpgrade, markDayUpgrade, saveServe, startCafeDay } from '../../lib/db';
 import { friendlyError } from '../../lib/errors';
 import type { Circle } from '../../lib/types';
 import { Spinner } from '../../components/ui';
@@ -77,5 +77,23 @@ export function CafeTab({ circle, uid, today, data, onGoToday }: Props) {
     return result;
   }
 
-  return <CafeScreen uid={uid} seed={cid} today={today} data={data} day={saved} onServe={onServe} onGoToday={onGoToday} />;
+  return (
+    <CafeScreen
+      uid={uid}
+      seed={cid}
+      today={today}
+      data={data}
+      day={saved}
+      onServe={onServe}
+      onUseUpgrade={(which) => markDayUpgrade(cid, uid, today, which)}
+      onBuy={async (key) => {
+        try {
+          await buyUpgrade(cid, uid, key);
+        } catch (err) {
+          throw new Error(friendlyError(err, 'We couldn’t buy that. Please try again.'));
+        }
+      }}
+      onGoToday={onGoToday}
+    />
+  );
 }
