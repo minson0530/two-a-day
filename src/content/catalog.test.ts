@@ -11,13 +11,23 @@ describe('content catalog', () => {
     }
   });
 
-  it('has the starter content', () => {
-    expect(catalog.themes.map((t) => t.id)).toEqual(['basic', 'kenya']);
-    expect(catalog.items.length).toBeGreaterThanOrEqual(20);
-    expect(catalog.guests.length).toBeGreaterThanOrEqual(8);
-    expect(catalog.guests.some((g) => g.rare)).toBe(true);
-    for (const animal of ['bear', 'cat', 'rabbit']) {
-      expect(catalog.guests.some((g) => g.animal === animal && g.theme === 'basic')).toBe(true);
+  it('has the v1 catalog: 5 themes at their target counts (SPEC)', () => {
+    expect(catalog.themes.map((t) => t.id)).toEqual(['basic', 'kenya', 'toronto', 'korean', 'paris']);
+    expect(catalog.guests).toHaveLength(30);
+    for (const t of catalog.themes) {
+      const items = catalog.items.filter((i) => i.theme === t.id);
+      const guests = catalog.guests.filter((g) => g.theme === t.id);
+      const basic = t.id === 'basic';
+      expect(items.filter((i) => i.kind === 'furniture'), t.id).toHaveLength(basic ? 12 : 15);
+      expect(items.filter((i) => i.kind !== 'furniture').length, t.id).toBeGreaterThanOrEqual(basic ? 6 : 7);
+      expect(guests, t.id).toHaveLength(basic ? 10 : 5);
+      expect(guests.filter((g) => g.rare), t.id).toHaveLength(basic ? 0 : 1);
+    }
+  });
+
+  it('lets you meet every theme guest with an item from its theme', () => {
+    for (const g of catalog.guests.filter((g) => g.theme !== 'basic')) {
+      expect(catalog.items.some((i) => i.theme === g.theme && guestLikes(g, i)), g.id).toBe(true);
     }
   });
 

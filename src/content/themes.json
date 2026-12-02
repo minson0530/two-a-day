@@ -1,4 +1,7 @@
 [
   { "id": "basic", "name": "Basic", "colors": { "a": "#C98B5A", "b": "#7BC8A4", "c": "#FF7A59", "d": "#F6E7D4" } },
-  { "id": "kenya", "name": "Kenya Safari", "colors": { "a": "#D9963A", "b": "#2E7D5B", "c": "#C4502B", "d": "#F3D9A4" } }
+  { "id": "kenya", "name": "Kenya Safari", "colors": { "a": "#D9963A", "b": "#2E7D5B", "c": "#C4502B", "d": "#F3D9A4" } },
+  { "id": "toronto", "name": "Toronto Snow Christmas", "colors": { "a": "#B8283A", "b": "#2F6B4F", "c": "#F2C14E", "d": "#EAF2F7" } },
+  { "id": "korean", "name": "Korean Gamsung", "colors": { "a": "#6B4A3A", "b": "#3E8F80", "c": "#D9473B", "d": "#F4EBDD" } },
+  { "id": "paris", "name": "Paris Bakery", "colors": { "a": "#2F3E6B", "b": "#E9A8B8", "c": "#D9A55B", "d": "#FFF6EC" } }
 ]
