@@ -1,10 +1,11 @@
-export type Tab = 'today' | 'words' | 'quiz' | 'board';
+export type Tab = 'today' | 'cafe' | 'shop' | 'me' | 'street';
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'today', label: 'Today' },
-  { id: 'words', label: 'All words' },
-  { id: 'quiz', label: 'Quiz' },
-  { id: 'board', label: 'Board' },
+  { id: 'cafe', label: 'Café' },
+  { id: 'shop', label: 'Shop' },
+  { id: 'me', label: 'Me' },
+  { id: 'street', label: 'Street' },
 ];
 
 export function TabBar({ tab, onChange }: { tab: Tab; onChange: (t: Tab) => void }) {

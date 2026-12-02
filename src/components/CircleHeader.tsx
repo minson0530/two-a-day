@@ -32,7 +32,6 @@ export function CircleHeader({ circle, uid }: { circle: Circle; uid: string }) {
         <code className="invite-code">{circle.code}</code>
         <CopyButton text={circle.code} />
       </div>
-      {/* The circle streak goes here once the Board is built (step 7). */}
     </section>
   );
 }

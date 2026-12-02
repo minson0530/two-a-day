@@ -351,7 +351,7 @@ textarea {
   margin: 0 auto;
   padding: 0 calc(var(--gutter) - 8px);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
 }
 
 .tab {

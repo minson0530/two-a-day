@@ -103,7 +103,7 @@ export async function createCircle(uid: string, rawName: string): Promise<string
   if (!code) throw new Error('Couldn’t make an invite code. Please try again.');
 
   const ref = doc(collection(db, 'circles'));
-  await setDoc(ref, { name, code, owner: uid, members: [uid], createdAt: serverTimestamp() });
+  await setDoc(ref, { name, code, owner: uid, members: [uid], bricks: 0, createdAt: serverTimestamp() });
   return ref.id;
 }
 
