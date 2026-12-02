@@ -1,21 +1,22 @@
-# Two a Day — Build Spec (v1)
+# Two a Day: Build Spec (v2)
 
-A shared vocabulary web app. Small groups ("circles") of friends or family each post **two English words a day**, along with where they found them. Everyone is quizzed on the *other* members' words. Points, a weekly board and a shared circle streak keep people motivated.
+Two a Day is a cozy café game for a small family circle. Every day each person posts **two English words** they found. Everyone then runs their own little café, where animal guests "order" the other members' words by definition. Serving the right word earns coins. Coins buy furniture and clothes from a daily shop. New items bring new guests, and guests fill a **guest book**. Each guest has an **affinity** meter (0–100%) that fills slowly with every visit. At 50% it sends letters written with your learned words; at 100% you can **play as that guest**.
 
-It started as a replacement for two sisters texting each other Merriam-Webster screenshots every day. Longer term it may become a business, so the code should be clean enough to grow, and later be wrapped as an Android app with Capacitor.
+It is for two sisters first and maybe more family later, so it has to work well with 2 people and still work with 6. It may grow into a business, so keep the code clean and the content data-driven.
+
+**Status:** step 1 (project setup) is done. Start at step 2.
+
+**Design reference:** the mockups in `design/` (1-today, 2-new-recipes, 3-cafe, 4-recipe-book, 5-shop, 6-me, 7-guests, 8-street). Match their layout, colors, type and tone.
 
 ---
 
-## Stack
+## Stack (unchanged)
 
 - **Vite + React + TypeScript**: a static single-page app.
-- **Firebase**:
-  - Authentication: Google sign-in only.
-  - Cloud Firestore: the database.
-  - Firebase Hosting: where it's deployed.
-- **Dictionary data**: Merriam-Webster Learner's API first, then Merriam-Webster Collegiate, then the Free Dictionary API as a last fallback.
+- **Firebase** (free Spark plan): Google sign-in, Cloud Firestore, Firebase Hosting.
+- **Dictionary:** Merriam-Webster Learner's, then Collegiate, then the Free Dictionary API.
 - No backend server in v1. Everything runs in the browser and is protected by Firestore security rules.
-- Plain CSS (CSS modules or one global stylesheet). No UI framework needed.
+- **Art is SVG drawn in code** from small parts. No image files except fonts.
 
 ## Environment variables (`.env.local`, never committed)
 
@@ -30,77 +31,188 @@ VITE_MW_LEARNERS_KEY=
 VITE_MW_COLLEGIATE_KEY=
 ```
 
-Commit a `.env.example` that has the keys but no values. Make sure `.gitignore` ignores `.env.local`.
-
-Known limitation: the Merriam-Webster keys end up in the built JS bundle, which is acceptable for a non-commercial v1. Leave a `TODO` noting that, for a commercial version, look-ups should move behind a Cloud Function so the keys stay hidden.
+Keep a `.env.example` with the keys and no values.
 
 ---
 
-## Features
+## UI language and tone
 
-### 1. Sign-in
-- Use "Continue with Google". Try a popup first, and fall back to a redirect if the popup is blocked (this happens on mobile).
-- On first sign-in, create `users/{uid}` with the user's `name` and `photoURL`, taken from their Google profile.
+- **All UI text is simple English.** Short words, short sentences, sentence case. Write for an English learner.
+  - Good: "Look up", "Your 2 words", "Buy for 180", "Serve a guest 3 times to unlock".
+  - Avoid: idioms, long words, jargon ("Acquire", "Insufficient balance").
+- Learning content (words, definitions, examples, letters) is English.
+- The optional "Korean meaning" field shows Korean text, so load a Korean-capable font for it (Noto Sans KR).
+- Error text says what happened and what to do: "Not enough coins. Serve more guests to earn some."
 
-### 2. Circles
-- A user can **create** a circle by giving it a name. Each circle gets a random 6-character invite code made of uppercase letters and digits, with no 0, O, 1 or I.
-- A user can **join** a circle by entering its invite code.
-- A user can belong to several circles. A switcher in the header changes the current circle, and the last one used is remembered in localStorage.
-- The circle header shows the circle's name, its invite code with a Copy button, and the **circle streak**.
-- Only the circle's owner can rename it.
+## Look
 
-### 3. Today tab
-- Shows "Your two for today", plus how many slots you have left (0–2). Use the device's local date in YYYY-MM-DD form.
-- **Add a word:**
-  1. The user types a word and presses **Look up** (or Enter).
-  2. The app shows **every sense** that comes back, grouped by entry and part of speech. Each sense shows:
-     - its definition
-     - up to 2 example sentences
-     - a checkbox. The first sense is checked by default.
-  3. Show the headword, the IPA pronunciation, and a ▶ button that plays the audio if the dictionary has a recording.
-  4. If the user doesn't like any of the senses, a "Write my own" option lets them type their own definition and example.
-  5. Optional fields: **Korean meaning**, and **Where did you find it?** (a podcast, an article, and so on).
-  6. **Save** stores only the senses the user checked.
-- Validation:
-  - A user can post at most 2 words per day per circle.
-  - A user can't post a word they've already posted in that circle (compare case-insensitively).
-  - At least one sense must be saved.
-- Below the form: "From your circle today", showing what the other members posted today.
-- A user can delete their own words. Delete takes two taps, with no `confirm()` dialog.
+- Cozy and cute. Warm peach page `#FFF4E6`, white cards with a soft solid shadow (`0 4px 0 #EAD6C2`), radius 18–26px.
+- Accent colors: coral `#FF7A59` (main buttons), mint `#7BC8A4` (café), sky `#6FB6E0` (street), gold `#F6B93B` (coins), lavender `#9C7BE0` (Sis).
+- Fonts: **Baloo 2** (800) for headings and headwords, **Nunito** for body, **Patrick Hand** for letters.
+- Mobile-first, 390px wide design, works up to tablet. Bottom tab bar: **Today, Café, Shop, Me, Street**.
+- Tap targets at least 44px, inputs 16px. No `alert`, `confirm` or `prompt`. Every list has an empty state, every network call has loading and error states.
 
-### 4. All words tab
-- Every word in the circle, newest first, grouped by day.
-- A search box that matches the word, its definitions, its examples, the Korean meaning and the source.
-- A filter by member.
-- Each word card shows:
-  - the headword, IPA and ▶ audio button
-  - the numbered senses, each with its part of speech (in italics), its definition and its examples (in italics)
-  - the Korean meaning as a small tag
-  - "found in …"
-  - the poster's name and the day
+---
 
-### 5. Quiz tab
-- The question pool is words posted by *other* members that the current user hasn't answered yet.
-- Question format:
-  - Show one saved sense's definition, and ask "Which word means…?"
-  - Offer 4 options: the correct word plus 3 other words from the circle. If there are fewer, use what's available.
-  - Show an optional hint: an example sentence with the word blanked out as `____`. Match the word's stem so that inflected forms like "ubiquitously" are blanked too.
-- After the user answers:
-  - Mark the right option green and the wrong one red.
-  - Show the full word card.
-  - Save the answer and show a **Next** button.
-- Keep a running score for this session, like "4 / 5".
-- Each word is answered once per user. Its first answer is the one that counts.
-- When there are no words left, show "You're all caught up".
+## Core rules and numbers
 
-### 6. Board tab
-- **Points:**
-  - 10 points for each word posted.
-  - 5 points for each correct quiz answer.
-- Show bars for **This week** (the last 7 days, including today) and for **All time**.
-- **Circle streak:** the number of consecutive days, ending today or yesterday, on which *every* member posted 2 words. Today only counts once everyone has finished it.
-- **Personal streak:** the number of consecutive days the user posted 2 words.
-- Compute everything on the client from `words` and `answers`. No stored counters.
+All numbers live in one file, `src/game/config.ts`, so they're easy to tune.
+
+| Rule | Value |
+| --- | --- |
+| Words per person per day | max 2 |
+| Coins per word posted | 10 |
+| Coins per new recipe studied | 2 (max 6 a day) |
+| Coins per right answer in the café | 5 |
+| Bonus for serving every guest that day | 5 |
+| Bonus for a 7-day personal streak (once per 7 days) | 30 |
+| Bonus for completing a theme set | 100 (once per set) |
+| Guests per day | 3–5 (see Café) |
+| Affinity: right serve | +10% |
+| Affinity: wrong serve (still visited) | +3% |
+| Affinity: guest likes an item in your café | +4% extra |
+| Affinity: you wear an item the guest likes | +4% extra |
+| Affinity: rare guest, or serving in another member's café | half of the above |
+| Same guest visits a user's café | at most once per day |
+| Shop items per day | 6 |
+| Prices | Common 30–80, Rare 120–250, One of a kind 400–600 |
+| Change an outfit color | 10 |
+
+- **Personal streak:** consecutive days on which this person posted 2 words. There is **no group streak**.
+- **Day** = the poster's local date `YYYY-MM-DD`.
+
+---
+
+## Systems
+
+### 1. Today (post words)
+- Look up a word, show every sense (definition + up to 2 examples + audio), let the user tick the senses to save, or "Write my own".
+- Optional: Korean meaning, "Found in" source.
+- Validation: max 2 per day per circle; no repeat of a word you already posted (case-insensitive); at least one sense.
+- On save: +10 coins, +1 brick for the circle street, update streak.
+- Below: "Sis's words today" (other members' words posted today).
+
+### 1b. New recipes (study before the quiz)
+Words are the café's **recipes**. A user must study a word before guests can order it.
+- When another member posts a word, it appears for this user as a **new recipe** ("2 new recipes" banner on Today and in the café).
+- **Recipe card** (one word per card, swipe or Next): front = word + play sound; tap to flip; back = part of speech, definition(s), examples, who posted it and where they found it, Korean meaning (small, as a reference). Button **Got it**.
+- Got it → the word goes on this user's **menu**, +2 coins (max 6 a day). The word can be ordered by guests **from the next day** (study → wait a day → quiz).
+- Words the user posted themselves go on their own menu right away (they already looked them up), but guests only order other members' words.
+- Unstudied words wait in the "New recipes" list; there is no penalty for studying late.
+- After a wrong answer in the café, show the word's recipe card again (definition, example, sound) before moving on.
+
+### 1c. Recipe book (My words)
+- Every word on the user's menu, newest first. Search, and filters: Learning, Mastered, Missed (wrong at least once), and by member.
+- Each row: word, part of speech, level dots (●●●○○), Mastered badge.
+- **Practice** button: a free flashcard review of the filtered list (flip cards, "I knew it" / "Not yet"). No coins, no level change.
+- Mastered words also appear on the café's menu board as a drink name ("Meticulous Latte"), visible to visitors.
+
+### 2. My café (the daily quiz)
+- **Guest list for today** is built once per user per day:
+  - **New-word guests:** one per word on this user's menu (studied **before today**, posted by another member) that this user has not answered yet, oldest first, up to 4.
+  - **Regulars (review):** one guest bringing a word this user got wrong before, if any (spaced: wrong words come back after 1, 3 and 7 days).
+  - Total 3–5. If fewer than 3 words are ready, fill with older menu words, or show "Your café is quiet today. Study new recipes to get guests tomorrow."
+- Each guest is an animal from the user's **guest pool** (see Guest book), picked by a seeded random so it's stable for the day.
+- Each guest orders one word. The **quiz format depends on this user's level for that word** (see Quiz formats below).
+- Hint (levels 1–3): an example sentence with the word blanked as `____` (stem match).
+- Right: +5 tip, happy animation, affinity up. Wrong: the guest shows the right word kindly, affinity +3%, and the word joins the review queue.
+- **Best friend test:** when a guest is at 90% or more, its order is a typing challenge: show the definition, the user types the word (case-insensitive, trim spaces). Right → 100% and unlock. Wrong → stays at 90%+, try again on its next visit.
+- All guests served right: +5 bonus.
+- **Café upgrades** (bought in a small "Upgrades" sheet from the café screen): Hint jar (show first letter, 1/day, 120), Try again (one retry, 1/day, 200), Extra seat (+1 review guest/day, 250).
+
+### 2b. Quiz formats and word levels
+Each user has a **level (1–5) per word**, stored on their answer doc. Level starts at 1.
+
+| Level | Format | Guest order | Choices |
+| --- | --- | --- | --- |
+| 1 | Word → meaning | "What does *meticulous* mean?" | 4 definitions |
+| 2 | Meaning → word | "Can I get a word that means *very careful*?" | 4 words |
+| 3 | Fill the blank | "She kept ____ notes in class." (uses a saved example; if none, use level 2) | 4 words |
+| 4 | Spell it | Meaning shown; tap shuffled letter tiles in order | letter tiles (word letters + 2 extra) |
+| 5 | Type it | Meaning shown; type the word | text input |
+
+- Right: level +1. Wrong: level −1 (min 1) and the word joins the review queue. A right answer at level 5 marks the word **Mastered** (review every 30 days).
+- The Best friend test is always format 5, whatever the level.
+- Typing and spelling: case-insensitive, trim spaces, accept the saved headword only.
+- **Never** use a Korean-meaning → English-word format. The Korean meaning is shown on word cards only, as a reference.
+
+### 2c. Distractors (wrong choices) from a built-in word bank
+Early on the circle has few words, so wrong choices come from a bundled word bank.
+- `src/content/wordbank.json`: about 5,000 entries `{ w, pos, def, freq }` built **once** by a script (`scripts/build-wordbank.ts`) from **WordNet** (free license; keep its license file in `src/content/LICENSE-wordnet`). Keep only single words, 4–14 letters, common enough to be real but not trivial (drop the ~1,000 most frequent words). Use a frequency list such as a public-domain word-frequency file for `freq`; if none is available, ask me.
+- **Picking distractor words** for a target word: same part of speech; length within ±3; prefer a shared ending (-ous, -tion, -ive, -ity…) or first letter; similar frequency band; never the target, its stems or synonyms that also fit the definition.
+- **Picking distractor definitions** (level 1): definitions of bank words with the same part of speech and similar length.
+- **Mix with circle words:** when the circle has 8+ words of the same part of speech, use 1–2 circle words among the 3 distractors (it doubles as review).
+- When a word is saved, precompute `distractors: { words: [6], defs: [6] }` and store them on the word doc; each quiz picks 3 at random from them (plus circle words when available).
+- Unit-test the picker with fixtures (ubiquitous → -ous adjectives; set (verb) → verbs).
+
+### 3. Me (character)
+- Each person plays as one animal barista, drawn from parts: body, ears, face, hat, clothes (apron/shirt), extras (glasses, scarf, necklace), and colors.
+- **Start:** pick one of 3 starter animals: bear, cat, rabbit.
+- **Unlock:** a guest at 100% affinity (Best friend) unlocks as a playable **guest character**: its animal plus its signature outfit. Two guests of the same animal (cat and painter cat) unlock separately. Locked ones show grey with their affinity, like "64%".
+- Wardrobe tabs: Hats, Clothes, Extras, plus a color row. Owned items are free to swap. Items not owned show "In shop".
+- The character appears behind the café counter, in the header avatar, and on the street.
+
+### 4. Today's shop
+- Every day at local midnight the shop shows **6 items**, a mix of furniture and clothes, picked by a **seeded random** from the catalog. Seed = `circleId + date + userId`, so it's stable all day with no server.
+- Each card: rarity badge, art, name, theme name, "Brings: <guest>", price.
+- Rarity weights: Common 60%, Rare 32%, One of a kind 8%.
+- **One of a kind:** only one person in the circle can own it. Buying uses a **Firestore transaction** on `circles/{cid}/unique/{itemId}`: if the doc exists, the buy fails ("Taken by Sis"). Others see the card greyed with "Taken by <name>".
+- Filter chips: All, Furniture, Clothes.
+- Buying deducts coins (also in a transaction with the user's coin balance).
+
+### 5. Decorate my café
+- Furniture is placed in **slots** in the café scene (v1: no free dragging): wall left, wall right, shelf, counter, floor left, floor right, window, ceiling light. Each item has a `slot` type.
+- Tap a slot → pick from owned items for that slot.
+
+### 6. Guest book
+- Shows every guest in the catalog. Met guests show their portrait, name and a heart meter with their affinity. Best friends carry a "Can play" badge.
+- **Affinity stages:** 25% Friend (name and short bio show), 50% Good friend (first letter), 75% Close friend (one item of the guest's outfit is gifted), 90% Best friend test, 100% Best friend (playable). Affinity never goes down.
+- **Pacing goal:** first unlock in 1–2 weeks (about 6 visits), normal theme guests in 3–5 weeks, rare guests in about 2 months, all 30 in 6–8 months. Tune with `config.ts`.
+- Unmet guests are a "?" silhouette with a hint from their `likes` ("Likes snowy things"). Rare guests have a gold frame.
+- Theme filter chips: All, Kenya, Toronto, Korean, Paris.
+- **How guests appear:** a guest joins the user's guest pool when the user's café has at least one item the guest likes (base guests are always in the pool). Rare guests need a specific One of a kind item, so they only visit that owner's café; other members can raise a rare guest's affinity by visiting that café (v1.1, half gain).
+
+### 7. Letters (v1.1)
+- When a guest reaches 50% affinity, and then every 7 days, it sends a short letter (3–4 sentences) that uses 2–3 of the user's learned words, underlined.
+- v1.1 uses **letter templates** with word slots (by part of speech) in `src/content/letters.json`. No AI needed.
+
+### 8. Café street (v1.1)
+- All circle members' cafés side by side, each with its owner's character in front. Empty lots with an "Invite" sign (shows the invite code).
+- **Bricks:** every word any member posts adds 1 brick. Milestones add street decor (lamp 40, bench 80, fountain 120, bridge 200…). The street never shrinks.
+- "Today" row: each member's avatar with a ring (2/2 green, 1/2 gold, 0/2 grey) and their personal streak. Tap to "nudge" (shows a friendly banner next time they open the app; no push in v1).
+- "Visit" opens another member's café read-only.
+
+---
+
+## Content catalog (data, not code)
+
+All content lives in `src/content/` as JSON, validated at build time with zod.
+
+```
+themes.json      [{ id, name, colors: { a, b, c, d } }]
+items.json       [{ id, name, kind: "furniture"|"hat"|"clothes"|"extra", slot?, theme, rarity, price, art: { shape, palette? }, brings?: guestId }]
+guests.json      [{ id, name, animal, theme, rare: bool, likes: [itemId|tag], hint, outfit: { hat?, clothes?, extra?, color } }]
+letters.json     [{ id, text: "Dear {name}, your café is {adj} ..." }]
+```
+
+**v1 content targets** (start with fewer while building, then fill in):
+
+| Theme | Furniture | Clothes | Guests (rare) |
+| --- | --- | --- | --- |
+| Basic (no theme) | 12 | 6 | bear, cat, rabbit, owl, penguin, fox, dog, hedgehog, duck, panda |
+| Kenya Safari | 15 | 7 | giraffe, elephant, zebra, cheetah (lion king) |
+| Toronto Snow Christmas | 15 | 7 | raccoon, beaver, moose, Canada goose (polar bear) |
+| Korean Gamsung | 15 | 7 | magpie, jindo dog, squirrel, tiger cub (haetae) |
+| Paris Bakery | 15 | 7 | poodle, pigeon, swan, hedgehog baker (painter cat) |
+
+Each theme also has 2–3 **unique shapes** drawn just for it (baobab, CN Tower, mother-of-pearl cabinet, Eiffel print…). Everything else reuses base shapes with the theme palette.
+
+## Art system (`src/art/`)
+
+- `Character.tsx`: `<Character animal hat clothes extra colors size />` composes SVG parts in one 200×220 coordinate space. Parts: `ears/<animal>`, `face/<animal>`, `body`, `hats/<id>`, `clothes/<id>`, `extras/<id>`. Guests and the player use the same component.
+- `Furniture.tsx`: `<Furniture shape palette size />` draws a base shape (chair, stool, table, lamp, pot, shelf, frame, rug, counter, cabinet…) in a theme palette.
+- Flat shapes, no gradients, no outlines thicker than 2px, cute faces (dot eyes, blush). Match the mockups.
+- Add a dev-only `/gallery` page that renders every item and guest from the catalog, to check art quickly.
 
 ---
 
@@ -111,49 +223,42 @@ users/{uid}
   name, photoURL, createdAt
 
 circles/{cid}
-  name, code, owner (uid), members: [uid], createdAt
+  name, code, owner, members: [uid], bricks, createdAt
+
+circles/{cid}/players/{uid}
+  coins, streak, lastFullDay, animal, unlockedAnimals: [id],
+  look: { hat, clothes, extra, colors }, owned: [itemId], cafe: { <slot>: itemId },
+  upgrades: { hintJar, tryAgain, extraSeat }
 
 circles/{cid}/words/{wid}
-  word        string   headword as written ("ubiquitous")
-  ipa         string?
-  audio       string?  full https URL
-  senses      [{ pos, def, ex: [string] }]   only the senses the user picked
-  ko          string?  Korean meaning
-  src         string?  where they found it
-  by          uid
-  day         "YYYY-MM-DD" (poster's local date)
-  at          serverTimestamp
-  source      "mw-learners" | "mw-collegiate" | "freedict" | "manual"
+  word, ipa?, audio?, senses: [{ pos, def, ex: [] }], ko?, src?, by, day, at, source,
+  distractors: { words: [string], defs: [string] }
+
+circles/{cid}/menu/{uid}__{wid}
+  uid, wid, studiedDay, studiedAt          (a word is on the user's menu once studied)
 
 circles/{cid}/answers/{uid}__{wid}
-  uid, wid, ok (bool), day, at
+  uid, wid, level (1–5), mastered, rightCount, wrongCount, lastDay, nextReview?
+
+circles/{cid}/guests/{uid}__{guestId}
+  uid, guestId, visits, affinity (0–100), stage, lastVisitDay, bestFriendAt?
+
+circles/{cid}/unique/{itemId}
+  owner, at
+
+circles/{cid}/days/{uid}__{day}
+  guests: [{ guestId, wid }], served: [...], shop: [itemId]     (cache of today's seeded picks)
 ```
 
-## Security rules (`firestore.rules`): write these and deploy them
+## Security rules (`firestore.rules`)
 
-- `users/{uid}`:
-  - Any signed-in user can read it.
-  - Only the user themself can write it.
-- `circles/{cid}`:
-  - Any signed-in user can read it, which is needed to look up a circle by its invite code.
-  - **create**: allowed only if `owner == request.auth.uid` and `members == [request.auth.uid]`.
-  - **update**:
-    - The owner may change `name` only.
-    - Any signed-in user may add **only themself** to `members`. The keys changed must be exactly `['members']`, the new members must equal the old members plus the caller's uid, and nobody may be removed.
-  - **delete**: the owner only.
-- `circles/{cid}/words/{wid}`:
-  - Members can read.
-  - Members can create, but only with `by == request.auth.uid`.
-  - Only the author can update or delete.
-- `circles/{cid}/answers/{aid}`:
-  - Members can read.
-  - A member can create an answer only if `uid == request.auth.uid` and the doc id starts with `request.auth.uid + '__'`.
-  - No updates, which enforces "the first answer counts".
-- "Member" means `request.auth.uid in get(/databases/$(database)/documents/circles/$(cid)).data.members`.
-- Test the rules with the Firestore emulator (`@firebase/rules-unit-testing`): at least one allow test and one deny test for each rule above.
+- Keep v1 rules for users, circles and words. `answers/{uid}__{wid}`: members read; only that user creates **and updates** it (levels change over time).
+- `players/{uid}`: members read; only that user writes their own doc. Coins can only go **up by at most 60 per write** or **down** (spending). This is a family app, so light checks are enough; note it in a comment.
+- `guests`, `days`, `menu`: members read; only the owning user (`uid` prefix) writes.
+- `unique/{itemId}`: members read; **create only**, with `owner == request.auth.uid`; no update or delete.
+- Emulator tests: at least one allow and one deny per rule.
 
 ---
-
 ## Dictionary look-up (`src/lib/dictionary.ts`)
 
 `lookup(word): Promise<Entry[]>`, where `Entry = { headword, ipa?, audio?, source, senses: {pos, def, ex[]}[] }`.
@@ -202,31 +307,28 @@ circles/{cid}/answers/{uid}__{wid}
 
 ---
 
-## Design
+## Build steps
 
-- **Feel:** a clean pocket dictionary page.
-  - Headwords in **Newsreader** (Google Font, a serif) at about 30px.
-  - Body text in **Public Sans**.
-  - White page, near-black ink, one cobalt accent (`#3346ff`).
-  - Rounded cards with a thin border.
-  - A dark theme via `prefers-color-scheme`.
-- **Layout:** mobile-first, one column, max width 760px.
-- **Navigation:** a sticky tab bar with Today, All words, Quiz and Board.
-- **Controls:** tap targets at least 44px and inputs at 16px, so iOS doesn't zoom in.
-- **States:** every list needs an empty state, and every network call needs loading and error states.
-- **No browser dialogs:** no `alert`, `confirm` or `prompt`. Build any confirmation into the page.
+Work one step at a time. After each step run the tests and the type check, commit, and give a short status update. Ask before adding a dependency not named here.
+
+1. ~~Project setup~~ (done)
+2. **Dictionary module** with fixtures and tests (section above).
+3. **Firebase + sign-in + circles:** Google sign-in (popup, redirect fallback), create `users/{uid}`, create a circle (6-character code, no 0/O/1/I), join by code, circle switcher, invite code with Copy.
+4. **Content and art foundation:** the word bank build script and `wordbank.json`, the distractor picker (tested), zod schemas, a starter catalog (Basic theme + 1 theme, about 20 items and 8 guests), `Character` and `Furniture` components, the `/gallery` page, `config.ts`, and a seeded random helper (tested).
+5. **Today + study:** add words, coins, bricks, personal streak, the New recipes flow (recipe cards, Got it, menu), and the Recipe book with Practice.
+6. **My café:** daily guest list, the 5 quiz formats and word levels, hint, tips, bonus, review queue, affinity, Best friend typing test, unlock, and the My words page. Unit-test the guest-list builder, the review schedule and the affinity math.
+7. **Me:** starter animal pick, wardrobe, colors, unlocked guest characters.
+8. **Shop + decorate:** daily seeded shop, rarity weights, buy transaction, One of a kind transaction, café slots.
+9. **Guest book:** met/unmet, hints, theme filter, guest pool rule.
+10. **Rules + emulator tests**, then fill the v1 catalog to the target counts for all 4 themes.
+11. **Deploy** (only when asked): `npm run deploy`.
+
+**v1.1:** letters, café street (bricks, milestones, visiting, nudge), theme set bonus.
+
+**Later:** "Sentence of the day" with an AI coach on Cloudflare Workers AI (free tier), gifting One of a kind items, more themes (Hawaiian Beach, Cozy Library, Space Diner, Forest Treehouse, Retro Arcade, Rainy Day) and seasonal sets, Android app with Capacitor.
 
 ## Deploy
 
-- `firebase.json`: hosting serves `dist/`, with an SPA rewrite to `/index.html`, and points at `firestore.rules`.
-- npm scripts:
-  - `dev`
-  - `build`
-  - `test`
-  - `emulators`
-  - `deploy`, which runs `npm run build && firebase deploy`
-- `README.md`: setup, environment variables, how to run it locally, how to deploy.
-
-## Out of scope for v1 (keep in mind, don't build)
-
-Push reminders, the Android/Capacitor wrapper, word-of-the-day suggestions, spaced repetition, a paid tier, and moving the Merriam-Webster look-up into a Cloud Function.
+- `firebase.json`: hosting serves `dist/` with an SPA rewrite to `/index.html`, and points at `firestore.rules`.
+- npm scripts: `dev`, `build`, `test`, `emulators`, `deploy` (`npm run build && firebase deploy`).
+- `README.md`: setup, environment variables, running locally, deploying, how to add an item or guest to the catalog.
