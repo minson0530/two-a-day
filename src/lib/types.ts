@@ -80,6 +80,50 @@ export interface Player {
   animal?: string;
   look?: { hat?: string; clothes?: string; extra?: string; color?: string };
   owned?: string[];
+  /** Guest ids unlocked by passing their Best friend test. */
+  unlockedAnimals?: string[];
+  /** Café slot → item id (step 8). */
+  cafe?: Record<string, string>;
+  upgrades?: Upgrades;
+}
+
+export interface Upgrades {
+  hintJar?: boolean;
+  tryAgain?: boolean;
+  extraSeat?: boolean;
+}
+
+export type UpgradeKey = keyof Upgrades;
+
+/** circles/{cid}/guests/{uid}__{guestId}: this user's friendship with a guest. */
+export interface GuestProgress {
+  id: string;
+  uid: string;
+  guestId: string;
+  visits: number;
+  /** 0–100. */
+  affinity: number;
+  stage: string;
+  lastVisitDay: string;
+  bestFriendAt?: number;
+}
+
+export interface DayGuest {
+  guestId: string;
+  wid: string;
+  kind: 'new' | 'review' | 'fill';
+}
+
+/** circles/{cid}/days/{uid}__{day}: today's guest list, fixed once built, and what happened. */
+export interface CafeDay {
+  id: string;
+  uid: string;
+  day: string;
+  guests: DayGuest[];
+  /** Guest index → served right? */
+  served: Record<string, boolean>;
+  hintUsed: boolean;
+  retryUsed: boolean;
 }
 
 export const EMPTY_PLAYER: Player = { coins: 0, streak: 0 };

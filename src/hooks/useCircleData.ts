@@ -1,7 +1,16 @@
 import { useEffect, useState } from 'react';
-import { getMembers, watchMyAnswers, watchMyMenu, watchPlayers, watchWords } from '../lib/db';
+import { getMembers, watchMyAnswers, watchMyGuests, watchMyMenu, watchPlayers, watchWords } from '../lib/db';
 import { friendlyError } from '../lib/errors';
-import { EMPTY_PLAYER, type Answer, type Circle, type Member, type MenuEntry, type Player, type Word } from '../lib/types';
+import {
+  EMPTY_PLAYER,
+  type Answer,
+  type Circle,
+  type GuestProgress,
+  type Member,
+  type MenuEntry,
+  type Player,
+  type Word,
+} from '../lib/types';
 
 /** Everything the circle's screens need, kept live. */
 export interface CircleData {
@@ -10,6 +19,8 @@ export interface CircleData {
   words: Word[];
   menu: MenuEntry[];
   answers: Answer[];
+  /** This user's friendship with each guest met so far. */
+  guests: GuestProgress[];
   /** This user's player doc (starter values until the first coins). */
   player: Player;
   /** Every member's player doc, by uid. */
@@ -22,6 +33,7 @@ export const EMPTY_CIRCLE_DATA: CircleData = {
   words: [],
   menu: [],
   answers: [],
+  guests: [],
   player: EMPTY_PLAYER,
   players: {},
   members: [],
@@ -31,6 +43,7 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
   const [words, setWords] = useState<Word[] | null>(null);
   const [menu, setMenu] = useState<MenuEntry[] | null>(null);
   const [answers, setAnswers] = useState<Answer[] | null>(null);
+  const [guests, setGuests] = useState<GuestProgress[] | null>(null);
   const [players, setPlayers] = useState<Record<string, Player> | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
   const [error, setError] = useState<string>();
@@ -42,6 +55,7 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
     setWords(null);
     setMenu(null);
     setAnswers(null);
+    setGuests(null);
     setPlayers(null);
     setError(undefined);
     const fail = (err: unknown) => setError(friendlyError(err, 'We couldn’t load your circle. Please try again.'));
@@ -49,6 +63,7 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
       watchWords(cid, setWords, fail),
       watchMyMenu(cid, uid, setMenu, fail),
       watchMyAnswers(cid, uid, setAnswers, fail),
+      watchMyGuests(cid, uid, setGuests, fail),
       watchPlayers(cid, setPlayers, fail),
     ];
     return () => subs.forEach((u) => u());
@@ -66,13 +81,14 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
     };
   }, [memberKey]);
 
-  const loading = words === null || menu === null || answers === null || players === null;
+  const loading = words === null || menu === null || answers === null || guests === null || players === null;
   return {
     status: error ? 'error' : loading ? 'loading' : 'ready',
     error,
     words: words ?? [],
     menu: menu ?? [],
     answers: answers ?? [],
+    guests: guests ?? [],
     player: players?.[uid] ?? EMPTY_PLAYER,
     players: players ?? {},
     members,

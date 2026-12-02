@@ -5,10 +5,12 @@ import {
   doc,
   getDoc,
   getDocs,
+  deleteField,
   increment,
   limit,
   onSnapshot,
   query,
+  runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
@@ -21,10 +23,23 @@ import {
 import type { User } from 'firebase/auth';
 import { db } from './firebase';
 import { generateInviteCode, isValidInviteCode, normalizeInviteCode } from './code';
-import { COINS } from '../game/config';
+import { COINS, UPGRADES } from '../game/config';
 import type { StreakUpdate } from '../game/today';
 import type { DictSource, Sense } from './dictionary';
-import type { Answer, Circle, Distractors, Member, MenuEntry, Player, UserProfile, Word } from './types';
+import type {
+  Answer,
+  CafeDay,
+  Circle,
+  DayGuest,
+  Distractors,
+  GuestProgress,
+  Member,
+  MenuEntry,
+  Player,
+  UpgradeKey,
+  UserProfile,
+  Word,
+} from './types';
 
 // ---------------------------------------------------------------------------
 // Users
@@ -235,6 +250,9 @@ function toPlayer(d: DocumentData): Player {
     ...(d.animal ? { animal: String(d.animal) } : {}),
     ...(d.look ? { look: d.look as Player['look'] } : {}),
     ...(Array.isArray(d.owned) ? { owned: d.owned as string[] } : {}),
+    ...(Array.isArray(d.unlockedAnimals) ? { unlockedAnimals: d.unlockedAnimals as string[] } : {}),
+    ...(d.cafe && typeof d.cafe === 'object' ? { cafe: d.cafe as Record<string, string> } : {}),
+    ...(d.upgrades && typeof d.upgrades === 'object' ? { upgrades: d.upgrades as Player['upgrades'] } : {}),
   };
 }
 
@@ -318,4 +336,131 @@ export async function deleteWord(cid: string, uid: string, wid: string): Promise
   batch.delete(doc(db, 'circles', cid, 'menu', `${uid}__${wid}`));
   batch.set(doc(db, 'circles', cid, 'players', uid), { coins: increment(-COINS.wordPosted) }, { merge: true });
   await batch.commit();
+}
+
+// ---------------------------------------------------------------------------
+// Café: guests, the day's guest list, serving and upgrades
+
+export function watchMyGuests(cid: string, uid: string, onData: (g: GuestProgress[]) => void, onError: OnError): Unsub {
+  const q = query(collection(db, 'circles', cid, 'guests'), where('uid', '==', uid));
+  return onSnapshot(
+    q,
+    (s) =>
+      onData(
+        s.docs.map((d) => {
+          const x = d.data();
+          return {
+            id: d.id,
+            uid: String(x.uid),
+            guestId: String(x.guestId ?? ''),
+            visits: Number(x.visits ?? 0),
+            affinity: Number(x.affinity ?? 0),
+            stage: String(x.stage ?? 'stranger'),
+            lastVisitDay: String(x.lastVisitDay ?? ''),
+            ...(x.bestFriendAt ? { bestFriendAt: toMillis(x.bestFriendAt) || Date.now() } : {}),
+          };
+        }),
+      ),
+    onError,
+  );
+}
+
+const dayRef = (cid: string, uid: string, day: string) => doc(db, 'circles', cid, 'days', `${uid}__${day}`);
+
+/** This user's café day doc, or null before the guest list is built. */
+export function watchCafeDay(cid: string, uid: string, day: string, onData: (d: CafeDay | null) => void, onError: OnError): Unsub {
+  return onSnapshot(
+    dayRef(cid, uid, day),
+    (snap) => {
+      if (!snap.exists()) return onData(null);
+      const x = snap.data();
+      onData({
+        id: snap.id,
+        uid: String(x.uid ?? uid),
+        day: String(x.day ?? day),
+        guests: Array.isArray(x.guests) ? (x.guests as DayGuest[]) : [],
+        served: x.served && typeof x.served === 'object' ? (x.served as Record<string, boolean>) : {},
+        hintUsed: !!x.hintUsed,
+        retryUsed: !!x.retryUsed,
+      });
+    },
+    onError,
+  );
+}
+
+/** Save today's guest list, unless another tab already did. */
+export async function startCafeDay(cid: string, uid: string, day: string, guests: DayGuest[]): Promise<void> {
+  const ref = dayRef(cid, uid, day);
+  await runTransaction(db, async (tx) => {
+    if ((await tx.get(ref)).exists()) return;
+    tx.set(ref, { uid, day, guests, served: {}, hintUsed: false, retryUsed: false });
+  });
+}
+
+/** Mark today's hint jar or Try again as used. */
+export async function markDayUpgrade(cid: string, uid: string, day: string, which: 'hintUsed' | 'retryUsed'): Promise<void> {
+  await setDoc(dayRef(cid, uid, day), { [which]: true }, { merge: true });
+}
+
+export interface ServeWrite {
+  index: number;
+  wid: string;
+  guestId: string;
+  ok: boolean;
+  answer: Pick<Answer, 'level' | 'mastered' | 'rightCount' | 'wrongCount' | 'lastDay'> & { nextReview: string | null };
+  affinity: number;
+  stage: string;
+  visits: number;
+  unlocked: boolean;
+  coins: number;
+}
+
+/** One served guest, in one batch: the answer, the guest's affinity, coins and the day's result. */
+export async function saveServe(cid: string, uid: string, day: string, s: ServeWrite): Promise<void> {
+  const batch = writeBatch(db);
+  const { nextReview, ...answer } = s.answer;
+  batch.set(doc(db, 'circles', cid, 'answers', `${uid}__${s.wid}`), {
+    uid,
+    wid: s.wid,
+    ...answer,
+    nextReview: nextReview ?? deleteField(),
+  }, { merge: true });
+  batch.set(
+    doc(db, 'circles', cid, 'guests', `${uid}__${s.guestId}`),
+    {
+      uid,
+      guestId: s.guestId,
+      visits: s.visits,
+      affinity: s.affinity,
+      stage: s.stage,
+      lastVisitDay: day,
+      ...(s.unlocked ? { bestFriendAt: serverTimestamp() } : {}),
+    },
+    { merge: true },
+  );
+  if (s.coins > 0 || s.unlocked) {
+    batch.set(
+      doc(db, 'circles', cid, 'players', uid),
+      {
+        ...(s.coins > 0 ? { coins: increment(s.coins) } : {}),
+        ...(s.unlocked ? { unlockedAnimals: arrayUnion(s.guestId) } : {}),
+      },
+      { merge: true },
+    );
+  }
+  batch.set(dayRef(cid, uid, day), { served: { [String(s.index)]: s.ok } }, { merge: true });
+  await batch.commit();
+}
+
+/** Buy a café upgrade with coins. Fails kindly if there aren't enough. */
+export async function buyUpgrade(cid: string, uid: string, key: UpgradeKey): Promise<void> {
+  const price = UPGRADES[key].price;
+  const ref = doc(db, 'circles', cid, 'players', uid);
+  await runTransaction(db, async (tx) => {
+    const snap = await tx.get(ref);
+    const p = toPlayer(snap.data() ?? {});
+    if (p.upgrades?.[key]) return;
+    if (p.coins < price) throw new Error(`You need ${price - p.coins} more coins.`);
+    tx.set(ref, { coins: p.coins - price, upgrades: { [key]: true } }, { merge: true });
+  });
 }

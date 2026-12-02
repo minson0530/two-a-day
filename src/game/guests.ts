@@ -2,7 +2,7 @@
 // with a seeded random, so it stays the same all day without a server.
 import { CAFE } from './config';
 import { seededRng, shuffle } from './random';
-import type { Answer, MenuEntry, Word } from '../lib/types';
+import type { Answer, DayGuest, MenuEntry, Word } from '../lib/types';
 
 export interface PoolGuest {
   id: string;
@@ -11,11 +11,7 @@ export interface PoolGuest {
   likes: string[];
 }
 
-export interface CafeVisit {
-  guestId: string;
-  wid: string;
-  kind: 'new' | 'review' | 'fill';
-}
+export type CafeVisit = DayGuest;
 
 /**
  * Guests who can visit: base guests always; others when the café has an item

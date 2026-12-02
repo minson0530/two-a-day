@@ -46,6 +46,7 @@ const DATA: CircleData = {
   words: WORDS,
   menu: MENU,
   answers: ANSWERS,
+  guests: [],
   player: { coins: 240, streak: 12, lastFullDay: YESTERDAY },
   players: {
     min: { coins: 240, streak: 12 },
