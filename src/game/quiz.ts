@@ -148,3 +148,22 @@ export function buildQuestion({ word: w, level, bestFriendTest, circleWords, rng
       return { ...base, format, answer: w.word };
   }
 }
+
+/**
+ * The free hint (levels 1–2): an example sentence. Level 1 shows it whole, to
+ * hint at the meaning; level 2 blanks the word. Level 3 is already a sentence.
+ */
+export function exampleHint(w: Word, format: QuizFormat): string | null {
+  if (format === 1) return w.senses.flatMap((s) => s.ex).find((ex) => blankWord(ex, w.word)) ?? null;
+  if (format === 2) return blankedExample(w);
+  return null;
+}
+
+/** The hint jar: the first letter of the word, or the first words of the meaning (level 1). */
+export function jarHint(q: Question): string {
+  if (q.format === 1) {
+    const start = q.answer.split(/\s+/).slice(0, 2).join(' ');
+    return `The meaning starts with “${start}…”`;
+  }
+  return `It starts with “${q.word.trim()[0]?.toLowerCase() ?? ''}”`;
+}

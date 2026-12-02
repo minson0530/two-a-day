@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLANK, blankWord, buildQuestion, isTypedRight, letterTiles, pickWrong } from './quiz';
+import { BLANK, blankWord, buildQuestion, exampleHint, isTypedRight, jarHint, letterTiles, pickWrong } from './quiz';
 import { seededRng } from './random';
 import type { Word } from '../lib/types';
 
@@ -112,5 +112,20 @@ describe('buildQuestion', () => {
     const a = buildQuestion({ word: METICULOUS, level: 1, circleWords: [], rng: seededRng('c1', '2026-12-10', 'min') });
     const b = buildQuestion({ word: METICULOUS, level: 1, circleWords: [], rng: seededRng('c1', '2026-12-10', 'min') });
     expect(a).toEqual(b);
+  });
+});
+
+describe('hints', () => {
+  it('example hint: whole sentence at level 1, blanked at level 2, none at 3+', () => {
+    expect(exampleHint(METICULOUS, 1)).toBe('She kept meticulous notes in class.');
+    expect(exampleHint(METICULOUS, 2)).toBe(`She kept ${BLANK} notes in class.`);
+    expect(exampleHint(METICULOUS, 3)).toBeNull();
+    expect(exampleHint(mk('candid', 'adjective', 'honest'), 2)).toBeNull();
+  });
+  it('hint jar: first letter, or the start of the meaning at level 1', () => {
+    const q = (level: number) => buildQuestion({ word: METICULOUS, level, circleWords: [], rng: rng() });
+    expect(jarHint(q(2))).toBe('It starts with “m”');
+    expect(jarHint(q(5))).toBe('It starts with “m”');
+    expect(jarHint(q(1))).toBe('The meaning starts with “very careful…”');
   });
 });
