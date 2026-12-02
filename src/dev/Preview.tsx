@@ -95,6 +95,7 @@ export default function Preview() {
           onOpenTab={() => {}}
           onPost={noop}
           onStudy={async () => 2}
+          onDelete={noop}
           initialView={views[screen]}
           previewLookup={screen === 'lookup' ? { query: 'set', entries: parseMw(learnersSet, 'set', 'mw-learners').slice(0, 1).map((e) => ({ ...e, senses: e.senses.slice(0, 3) })) } : undefined}
         />

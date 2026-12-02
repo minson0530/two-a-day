@@ -7,7 +7,7 @@ import { loadWordBank } from '../../content/wordbank';
 import { pickDistractors } from '../../game/distractors';
 import { seededRng } from '../../game/random';
 import { myWordsOn, streakAfterPost, studyReward } from '../../game/today';
-import { postWord, studyWord } from '../../lib/db';
+import { deleteWord, postWord, studyWord } from '../../lib/db';
 import { friendlyError } from '../../lib/errors';
 import { TodayScreen } from './TodayScreen';
 import type { WordDraft } from './AddWord';
@@ -55,6 +55,7 @@ export function TodayTab({ circle, uid, today, data, onOpenCircle, onOpenTab }: 
       onOpenTab={onOpenTab}
       onPost={onPost}
       onStudy={onStudy}
+      onDelete={(wid) => deleteWord(circle.id, uid, wid)}
     />
   );
 }

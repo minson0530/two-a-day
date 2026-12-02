@@ -8,6 +8,7 @@ import { CAFE, COINS, WORDS_PER_DAY } from '../../game/config';
 import { myWordsOn, newRecipes, postProblem, readyForGuests, shownStreak, type BookEntry } from '../../game/today';
 import { CoinPill, PlayerAvatar, StreakPill } from '../../components/ui';
 import { WordCard } from '../../components/WordCard';
+import { DeleteButton } from '../../components/DeleteButton';
 import type { Tab } from '../../components/TabBar';
 import { AddWord, type WordDraft } from './AddWord';
 import { NewRecipes } from '../recipes/NewRecipes';
@@ -27,6 +28,8 @@ export interface TodayProps {
   onPost: (draft: WordDraft) => Promise<void>;
   /** Study a word; resolves to the coins earned. */
   onStudy: (wid: string) => Promise<number>;
+  /** Delete one of your own words. */
+  onDelete: (wid: string) => Promise<void>;
   /** Dev preview only. */
   initialView?: TodayView;
   previewLookup?: { query: string; entries: Entry[] };
@@ -59,6 +62,7 @@ function TodayHome({
   onOpenCircle,
   onOpenTab,
   onPost,
+  onDelete,
   onOpenRecipes,
   onOpenBook,
   previewLookup,
@@ -99,7 +103,9 @@ function TodayHome({
       </div>
 
       {mine.map((w) => (
-        <WordCard key={w.id} w={w} badge={`+${COINS.wordPosted} coins`} />
+        <WordCard key={w.id} w={w} badge={`+${COINS.wordPosted} coins`}>
+          <DeleteButton onDelete={() => onDelete(w.id)} />
+        </WordCard>
       ))}
 
       {mine.length < WORDS_PER_DAY ? (
