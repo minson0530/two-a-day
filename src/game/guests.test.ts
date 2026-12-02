@@ -16,7 +16,8 @@ const base = { cid: 'c1', uid: 'min', today: T, pool: POOL };
 describe('guestPool', () => {
   it('base guests always; theme guests need a liked item; rare guests need their own item', () => {
     const ids = (items: { id: string; theme: string }[]) => guestPool(catalog.guests, items).map((g) => g.id);
-    expect(ids([])).toEqual(['bruno', 'mochi', 'hana', 'olive', 'pip']);
+    expect(ids([])).toEqual(catalog.guests.filter((g) => g.theme === 'basic').map((g) => g.id));
+    expect(ids([])).toHaveLength(10);
     expect(ids([{ id: 'kenya-baobab-pot', theme: 'kenya' }])).toContain('gigi');
     expect(ids([{ id: 'kenya-kikoy-rug', theme: 'kenya' }])).not.toContain('leo');
     expect(ids([{ id: 'kenya-pride-drum', theme: 'kenya' }])).toContain('leo');

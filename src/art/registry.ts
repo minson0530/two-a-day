@@ -10,16 +10,19 @@ export const ANIMALS = [
 ] as const;
 export type Animal = (typeof ANIMALS)[number];
 
-export const HAT_SHAPES = ['beret', 'beanie', 'chef', 'safari'] as const;
-export const CLOTHES_SHAPES = ['apron', 'stripes'] as const;
-export const EXTRA_SHAPES = ['glasses', 'scarf', 'beads'] as const;
+export const HAT_SHAPES = ['beret', 'beanie', 'chef', 'safari', 'gat', 'earmuffs', 'bow'] as const;
+export const CLOTHES_SHAPES = ['apron', 'stripes', 'sweater', 'hanbok', 'smock'] as const;
+export const EXTRA_SHAPES = ['glasses', 'scarf', 'beads', 'bowtie'] as const;
 
 export const FURNITURE_SHAPES = [
   // base shapes, drawn in any theme palette
   'chair', 'stool', 'table', 'lamp', 'pot', 'shelf', 'frame', 'rug', 'cabinet',
-  'clock', 'lights', 'curtain', 'cakestand', 'basket',
+  'clock', 'lights', 'curtain', 'cakestand', 'basket', 'mug', 'vase',
   // theme-only shapes
-  'baobab', 'drum',
+  'baobab', 'drum', 'mask',
+  'cntower', 'fireplace', 'snowglobe',
+  'pearlcabinet', 'lantern', 'screen',
+  'eiffel', 'croissants', 'easel',
 ] as const;
 
 export type HatShape = (typeof HAT_SHAPES)[number];

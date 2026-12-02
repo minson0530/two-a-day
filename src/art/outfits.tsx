@@ -42,6 +42,34 @@ export function Hat({ shape, p }: { shape: HatShape; p: Palette }) {
           <rect x={64} y={36} width={72} height={8} fill={p.c} />
         </g>
       );
+    case 'gat':
+      return (
+        <g>
+          <ellipse cx={100} cy={44} rx={72} ry={11} fill={p.a} opacity={0.88} />
+          <path d="M76 44 L78 10 Q100 4 122 10 L124 44 Z" fill={p.a} />
+          <rect x={77} y={34} width={46} height={6} fill={shade(p.a, 0.25)} />
+        </g>
+      );
+    case 'earmuffs':
+      return (
+        <g>
+          <path d="M46 96 Q46 22 100 22 Q154 22 154 96" fill="none" stroke={p.c} strokeWidth={7} />
+          {[44, 156].map((x) => (
+            <g key={x}>
+              <circle cx={x} cy={98} r={18} fill={p.a} />
+              <circle cx={x} cy={98} r={10} fill={p.d} />
+            </g>
+          ))}
+        </g>
+      );
+    case 'bow':
+      return (
+        <g>
+          <path d="M128 40 L104 24 L106 56 Z" fill={p.a} />
+          <path d="M128 40 L152 24 L150 56 Z" fill={p.a} />
+          <circle cx={128} cy={40} r={8} fill={shade(p.a, -0.2)} />
+        </g>
+      );
   }
 }
 
@@ -72,6 +100,59 @@ export function Clothes({ shape, p, color }: { shape: ClothesShape; p: Palette; 
               <rect key={i} x={0} y={150 + i * 12} width={200} height={6} fill={main} />
             ))}
           </g>
+        </g>
+      );
+    }
+    case 'sweater': {
+      const main = color ?? p.a;
+      return (
+        <g>
+          <clipPath id={clipId}>
+            <path d={BODY_PATH} />
+          </clipPath>
+          <g clipPath={`url(#${clipId})`}>
+            <rect x={0} y={140} width={200} height={80} fill={main} />
+            <rect x={0} y={176} width={200} height={14} fill={p.d} />
+            {[56, 76, 96, 116, 136].map((x) => (
+              <path key={x} d={`M${x} 183 l5 -5 l5 5 l-5 5 Z`} fill={p.c} />
+            ))}
+            <rect x={70} y={140} width={60} height={10} rx={5} fill={shade(main, -0.15)} />
+          </g>
+        </g>
+      );
+    }
+    case 'hanbok': {
+      const main = color ?? p.a;
+      return (
+        <g>
+          <clipPath id={clipId}>
+            <path d={BODY_PATH} />
+          </clipPath>
+          <g clipPath={`url(#${clipId})`}>
+            <rect x={0} y={140} width={200} height={80} fill={main} />
+            <path d="M78 142 L100 182 L122 142" fill="none" stroke={p.d} strokeWidth={7} />
+            <path d="M100 182 L130 150" stroke={shade(main, -0.2)} strokeWidth={3} />
+          </g>
+          <rect x={92} y={178} width={16} height={10} rx={4} fill={p.c} />
+          <path d="M98 186 L90 216 L98 214 Z M102 186 L112 214 L104 216 Z" fill={p.c} />
+        </g>
+      );
+    }
+    case 'smock': {
+      const main = color ?? p.d;
+      return (
+        <g>
+          <clipPath id={clipId}>
+            <path d={BODY_PATH} />
+          </clipPath>
+          <g clipPath={`url(#${clipId})`}>
+            <rect x={0} y={140} width={200} height={80} fill={main} />
+            <rect x={110} y={186} width={24} height={20} rx={4} fill={shade(main, -0.08)} />
+            {[[70, 170, '#FF7A59'], [84, 196, '#6FB6E0'], [124, 164, '#F6B93B'], [62, 204, '#7BC8A4']].map(([x, y, c]) => (
+              <circle key={`${x}-${y}`} cx={x as number} cy={y as number} r={6} fill={c as string} />
+            ))}
+          </g>
+          <path d="M80 142 Q100 160 120 142" fill="none" stroke={shade(main, -0.2)} strokeWidth={4} />
         </g>
       );
     }
@@ -119,6 +200,14 @@ export function Extra({ shape, p }: { shape: ExtraShape; p: Palette }) {
               />
             );
           })}
+        </g>
+      );
+    case 'bowtie':
+      return (
+        <g fill={p.a}>
+          <path d="M100 148 L80 138 L80 158 Z" />
+          <path d="M100 148 L120 138 L120 158 Z" />
+          <circle cx={100} cy={148} r={5} fill={shade(p.a, -0.2)} />
         </g>
       );
   }

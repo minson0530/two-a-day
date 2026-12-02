@@ -11,6 +11,7 @@ const VIEW: Record<string, string> = {
   glasses: '60 74 80 36',
   scarf: '50 132 100 58',
   beads: '48 122 104 36',
+  bowtie: '74 132 52 32',
 };
 
 export function ItemArt({ item, size = 64, color }: { item: Item; size?: number; color?: string }) {

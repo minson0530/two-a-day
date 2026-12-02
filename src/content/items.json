@@ -25,5 +25,20 @@
   { "id": "kenya-acacia-lamp", "name": "Acacia lamp", "kind": "furniture", "slot": "ceiling", "theme": "kenya", "rarity": "rare", "price": 160, "art": { "shape": "lamp" } },
   { "id": "kenya-pride-drum", "name": "Pride drum", "kind": "furniture", "slot": "counter", "theme": "kenya", "rarity": "unique", "price": 480, "art": { "shape": "drum" }, "brings": "leo" },
   { "id": "kenya-safari-hat", "name": "Safari hat", "kind": "hat", "theme": "kenya", "rarity": "common", "price": 60, "art": { "shape": "safari", "palette": { "a": "#D4B477", "c": "#8A5A3C" } }, "brings": "ziggy" },
-  { "id": "kenya-bead-necklace", "name": "Bead necklace", "kind": "extra", "theme": "kenya", "rarity": "common", "price": 45, "art": { "shape": "beads" } }
+  { "id": "kenya-bead-necklace", "name": "Bead necklace", "kind": "extra", "theme": "kenya", "rarity": "common", "price": 45, "art": { "shape": "beads" } },
+
+  { "id": "basic-coffee-mug", "name": "Coffee mug", "kind": "furniture", "slot": "counter", "theme": "basic", "rarity": "common", "price": 30, "art": { "shape": "mug" }, "brings": "biscuit" },
+  { "id": "basic-flower-vase", "name": "Flower vase", "kind": "furniture", "slot": "shelf", "theme": "basic", "rarity": "common", "price": 45, "art": { "shape": "vase" }, "brings": "prickles" },
+  { "id": "kenya-carved-mask", "name": "Carved mask", "kind": "furniture", "slot": "wall-left", "theme": "kenya", "rarity": "common", "price": 65, "art": { "shape": "mask" } },
+  { "id": "kenya-sunset-clock", "name": "Sunset clock", "kind": "furniture", "slot": "wall-left", "theme": "kenya", "rarity": "common", "price": 60, "art": { "shape": "clock", "palette": { "a": "#C4502B", "d": "#F3D9A4" } } },
+  { "id": "kenya-safari-chair", "name": "Safari chair", "kind": "furniture", "slot": "floor-left", "theme": "kenya", "rarity": "common", "price": 55, "art": { "shape": "chair" } },
+  { "id": "kenya-tea-shelf", "name": "Chai tea shelf", "kind": "furniture", "slot": "shelf", "theme": "kenya", "rarity": "common", "price": 55, "art": { "shape": "shelf" } },
+  { "id": "kenya-chai-mug", "name": "Chai mug", "kind": "furniture", "slot": "counter", "theme": "kenya", "rarity": "common", "price": 35, "art": { "shape": "mug", "palette": { "a": "#2E7D5B", "d": "#F3D9A4" } } },
+  { "id": "kenya-shuka-curtain", "name": "Shuka curtain", "kind": "furniture", "slot": "window", "theme": "kenya", "rarity": "common", "price": 50, "art": { "shape": "curtain", "palette": { "d": "#C4502B", "c": "#2E3A59" } } },
+  { "id": "kenya-cheetah-print", "name": "Cheetah print", "kind": "furniture", "slot": "wall-right", "theme": "kenya", "rarity": "rare", "price": 140, "art": { "shape": "frame", "palette": { "a": "#8A5A3C", "b": "#D9963A" } }, "brings": "duma" },
+  { "id": "kenya-kofia", "name": "Kofia cap", "kind": "hat", "theme": "kenya", "rarity": "common", "price": 45, "art": { "shape": "beanie", "palette": { "a": "#F3D9A4", "c": "#2E7D5B" } } },
+  { "id": "kenya-kanga-apron", "name": "Kanga apron", "kind": "clothes", "theme": "kenya", "rarity": "common", "price": 50, "art": { "shape": "apron", "palette": { "b": "#D9963A" } } },
+  { "id": "kenya-shuka-shirt", "name": "Shuka shirt", "kind": "clothes", "theme": "kenya", "rarity": "rare", "price": 130, "art": { "shape": "stripes", "palette": { "a": "#C4502B", "d": "#2E3A59" } } },
+  { "id": "kenya-kikoy-scarf", "name": "Kikoy scarf", "kind": "extra", "theme": "kenya", "rarity": "common", "price": 45, "art": { "shape": "scarf", "palette": { "a": "#2E7D5B", "d": "#F6B93B" } } },
+  { "id": "kenya-sunglasses", "name": "Sunglasses", "kind": "extra", "theme": "kenya", "rarity": "common", "price": 55, "art": { "shape": "glasses", "palette": { "a": "#2F3640" } } }
 ]

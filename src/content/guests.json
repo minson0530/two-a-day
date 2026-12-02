@@ -35,5 +35,12 @@
   { "id": "leo", "name": "Leo", "animal": "lion", "theme": "kenya", "rare": true,
     "likes": ["kenya-pride-drum", "theme:kenya"], "hint": "Likes big drums",
     "bio": "Leo is the lion king of the savanna, and very polite.",
-    "outfit": { "extra": "kenya-bead-necklace", "color": "#C4502B" } }
+    "outfit": { "extra": "kenya-bead-necklace", "color": "#C4502B" } },
+
+  { "id": "fern", "name": "Fern", "animal": "fox", "theme": "basic", "rare": false, "likes": ["basic-wood-chair", "basic-lace-curtain"], "hint": "Likes cozy chairs", "bio": "Fern reads by the window and always saves you a seat.", "outfit": { "extra": "basic-red-scarf", "color": "#E8834A" } },
+  { "id": "biscuit", "name": "Biscuit", "animal": "dog", "theme": "basic", "rare": false, "likes": ["basic-coffee-mug", "basic-round-table"], "hint": "Likes coffee mugs", "bio": "Biscuit wags at every new word and never forgets a face.", "outfit": { "hat": "basic-beanie", "clothes": "basic-apron", "color": "#6FB6E0" } },
+  { "id": "prickles", "name": "Prickles", "animal": "hedgehog", "theme": "basic", "rare": false, "likes": ["basic-flower-vase", "basic-picture-frame"], "hint": "Likes flowers", "bio": "Prickles is shy at first, then talks about flowers all day.", "outfit": { "extra": "basic-round-glasses", "color": "#9C7BE0" } },
+  { "id": "puddles", "name": "Puddles", "animal": "duck", "theme": "basic", "rare": false, "likes": ["basic-lace-curtain", "basic-string-lights"], "hint": "Likes rainy windows", "bio": "Puddles loves rainy days and splashes in on the way home.", "outfit": { "hat": "basic-beret", "color": "#F6B93B" } },
+  { "id": "bao", "name": "Bao", "animal": "panda", "theme": "basic", "rare": false, "likes": ["basic-pendant-lamp", "basic-round-table"], "hint": "Likes big tables", "bio": "Bao takes long naps and orders the same tea every time.", "outfit": { "clothes": "basic-striped-shirt", "color": "#3F4A45" } },
+  { "id": "duma", "name": "Duma", "animal": "cheetah", "theme": "kenya", "rare": false, "likes": ["kenya-cheetah-print", "kenya-sunglasses"], "hint": "Likes spotty pictures", "bio": "Duma is the fastest guest in town and finishes every drink first.", "outfit": { "extra": "kenya-sunglasses", "clothes": "kenya-shuka-shirt", "color": "#C4502B" } }
 ]
