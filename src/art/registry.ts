@@ -1,7 +1,13 @@
 // Names of everything the art system can draw. The catalog may only use these
 // (checked by src/content/catalog.test.ts).
 
-export const ANIMALS = ['bear', 'cat', 'rabbit', 'owl', 'penguin', 'giraffe', 'elephant', 'zebra', 'lion'] as const;
+export const ANIMALS = [
+  'bear', 'cat', 'rabbit', 'owl', 'penguin', 'fox', 'dog', 'hedgehog', 'duck', 'panda',
+  'giraffe', 'elephant', 'zebra', 'cheetah', 'lion',
+  'raccoon', 'beaver', 'moose', 'goose', 'polar-bear',
+  'magpie', 'jindo', 'squirrel', 'tiger', 'haetae',
+  'poodle', 'pigeon', 'swan',
+] as const;
 export type Animal = (typeof ANIMALS)[number];
 
 export const HAT_SHAPES = ['beret', 'beanie', 'chef', 'safari'] as const;
