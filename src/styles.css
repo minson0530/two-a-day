@@ -1807,3 +1807,64 @@ hr.dashed {
 .upgrade-row p {
   margin: 0;
 }
+
+.summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.summary-face {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--card-soft);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.stack-xs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-word {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+
+.summary-row .hearts {
+  font-size: 13px;
+}
+
+.mark {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.mark.right {
+  background: var(--mint-soft);
+  color: var(--mint-dark);
+}
+
+.mark.wrong {
+  background: var(--coral-soft);
+  color: var(--coral-dark);
+}

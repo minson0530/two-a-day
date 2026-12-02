@@ -13,6 +13,7 @@ import { Answer } from './Answer';
 import { ServeFeedback } from './ServeFeedback';
 import { CafeHelpers } from './CafeHelpers';
 import { UpgradesSheet } from './UpgradesSheet';
+import { DaySummary } from './DaySummary';
 import { affinityOf, guestTitle, questionFor, seatsOf, type Seat } from './context';
 
 export interface CafeScreenProps {
@@ -127,17 +128,17 @@ export function CafeScreen(props: CafeScreenProps) {
       <div className="stack cafe">
         {header}
         <CafeScene player={data.player} tips={tips} />
-        <div className="order-bubble">
-          <p className="order-text">
-            {seats.length === 0
-              ? 'Your café is quiet today. Study new recipes to get guests tomorrow.'
-              : 'That’s everyone for today. See you tomorrow!'}
-          </p>
-        </div>
-        {seats.length === 0 && (
-          <button type="button" className="btn btn-primary btn-block" onClick={onGoToday}>
-            Go to Today
-          </button>
+        {seats.length === 0 ? (
+          <>
+            <div className="order-bubble">
+              <p className="order-text">Your café is quiet today. Study new recipes to get guests tomorrow.</p>
+            </div>
+            <button type="button" className="btn btn-primary btn-block" onClick={onGoToday}>
+              Go to Today
+            </button>
+          </>
+        ) : (
+          <DaySummary seats={seats} data={data} />
         )}
         <button type="button" className="link-btn" onClick={() => setSheet(true)}>
           Café upgrades
@@ -217,6 +218,12 @@ export function CafeScreen(props: CafeScreenProps) {
         <ServeFeedback
           turn={{ ...turn, result: served }}
           guestName={current.guest.name}
+          word={current.word}
+          srcLabel={
+            current.word.src
+              ? `${nameOf(data.members, current.word.by)} found it in ${current.word.src}`
+              : `From ${nameOf(data.members, current.word.by)}`
+          }
           isLast={seats.every((s) => s.index === current.index || s.served !== undefined)}
           onNext={() => {
             setTurn(null);
