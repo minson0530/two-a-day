@@ -117,6 +117,14 @@ export default function Preview() {
 }
 
 function CafePreview({ screen, params }: { screen: string; params: URLSearchParams }) {
+  const [player, setPlayer] = useState<Player>(() => ({
+    ...DATA.player,
+    upgrades: params.get('up') === '0' ? {} : { hintJar: true, tryAgain: true },
+    owned: ['basic-pendant-lamp', 'basic-string-lights', 'basic-wall-clock', 'basic-jar-shelf', 'basic-cake-stand', 'basic-plant-pot', 'kenya-baobab-pot', 'basic-round-table', 'kenya-savanna-print', 'basic-lace-curtain'],
+    cafe: (params.get('decor')
+      ? { ceiling: 'basic-string-lights', 'wall-left': 'basic-wall-clock', shelf: 'basic-jar-shelf', counter: 'basic-cake-stand', 'floor-left': 'kenya-baobab-pot', 'floor-right': 'basic-round-table', 'wall-right': 'kenya-savanna-print', window: 'basic-lace-curtain' }
+      : {}) as Record<string, string>,
+  }));
   const level = Number(params.get('level') ?? 2);
   const guests: CafeDay['guests'] = [
     { guestId: 'bruno', wid: 'candid', kind: 'review' },
@@ -143,7 +151,7 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
     menu: [...MENU, menu('wistful', YESTERDAY), menu('serendipity', YESTERDAY)],
     answers: [...ANSWERS, ans('meticulous', level)],
     guests: params.get('test') ? [{ id: 'min__gigi', uid: 'min', guestId: 'gigi', visits: 6, affinity: 90, stage: 'test-ready', lastVisitDay: YESTERDAY }] : [],
-    player: { ...DATA.player, upgrades: params.get('up') === '0' ? {} : { hintJar: true, tryAgain: true } },
+    player,
   };
   return (
     <>
@@ -161,6 +169,14 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
           }}
           onUseUpgrade={async (which) => setDay((d) => d && { ...d, [which]: true })}
           onBuy={async () => {}}
+          onPlace={async (slot, itemId) =>
+            setPlayer((p) => {
+              const cafe = { ...p.cafe };
+              if (itemId) cafe[slot] = itemId;
+              else delete cafe[slot];
+              return { ...p, cafe };
+            })
+          }
           onGoToday={() => {}}
         />
       </main>

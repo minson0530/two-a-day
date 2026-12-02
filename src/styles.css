@@ -1363,7 +1363,7 @@ hr.dashed {
 
 .cafe-scene {
   position: relative;
-  height: 240px;
+  height: 268px;
   border-radius: 26px;
   overflow: hidden;
   background: #fae3d3;
@@ -1380,7 +1380,7 @@ hr.dashed {
 .cafe-board {
   position: absolute;
   left: 18px;
-  top: 32px;
+  top: 52px;
   width: 96px;
   height: 64px;
   border: 5px solid #b07a50;
@@ -1412,7 +1412,8 @@ hr.dashed {
 .cafe-shelf {
   position: absolute;
   right: 12px;
-  top: 30px;
+  top: 34px;
+  min-height: 46px;
   width: 88px;
   display: flex;
   justify-content: center;
@@ -2273,4 +2274,90 @@ hr.dashed {
 
 .shop-detail-text b {
   color: var(--ink);
+}
+
+.scene-slot {
+  position: absolute;
+  line-height: 0;
+}
+
+.slot-ceiling {
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.slot-wall-left {
+  top: 46px;
+  left: 22px;
+}
+
+.slot-window {
+  top: 28px;
+  left: 24%;
+  transform: translateX(-50%);
+}
+
+.slot-wall-right {
+  top: 92px;
+  right: 18px;
+}
+
+.slot-shelf {
+  top: 34px;
+  right: 34px;
+}
+
+.slot-counter {
+  bottom: 54px;
+  left: 26%;
+  z-index: 2;
+}
+
+.slot-floor-left {
+  bottom: 2px;
+  left: 4px;
+  z-index: 2;
+}
+
+.slot-floor-right {
+  bottom: 2px;
+  right: 4px;
+  z-index: 2;
+}
+
+.cafe-scene.decorating .cafe-barista {
+  opacity: 0.35;
+}
+
+.slot-btn {
+  z-index: 3;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: 2px dashed rgb(58 44 38 / 0.45);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.45);
+  cursor: pointer;
+}
+
+.slot-btn.filled {
+  border-style: solid;
+  border-color: var(--coral);
+}
+
+.slot-plus {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink-2);
+  line-height: 1;
+}
+
+.place-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }

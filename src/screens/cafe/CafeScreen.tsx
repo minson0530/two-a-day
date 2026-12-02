@@ -14,6 +14,8 @@ import { ServeFeedback } from './ServeFeedback';
 import { CafeHelpers } from './CafeHelpers';
 import { UpgradesSheet } from './UpgradesSheet';
 import { DaySummary } from './DaySummary';
+import { Decorate } from './Decorate';
+import type { Slot } from '../../art/registry';
 import { affinityOf, guestTitle, questionFor, seatsOf, type Seat } from './context';
 
 export interface CafeScreenProps {
@@ -28,6 +30,8 @@ export interface CafeScreenProps {
   /** Mark today's hint jar or Try again as used. */
   onUseUpgrade: (which: 'hintUsed' | 'retryUsed') => Promise<void>;
   onBuy: (key: UpgradeKey) => Promise<void>;
+  /** Put an owned item in a café slot, or empty it. */
+  onPlace: (slot: Slot, itemId: string | null) => Promise<void>;
   onGoToday: () => void;
 }
 
@@ -54,7 +58,8 @@ interface Helps {
 const NO_HELP: Helps = { example: false, jar: false, retried: false, ruledOut: [] };
 
 export function CafeScreen(props: CafeScreenProps) {
-  const { uid, seed, today, data, day, onServe, onUseUpgrade, onBuy, onGoToday } = props;
+  const { uid, seed, today, data, day, onServe, onUseUpgrade, onBuy, onPlace, onGoToday } = props;
+  const [decorating, setDecorating] = useState(false);
   const [turn, setTurn] = useState<Turn | null>(null);
   const [helps, setHelps] = useState<Helps>(NO_HELP);
   const [sheet, setSheet] = useState(false);
@@ -114,6 +119,11 @@ export function CafeScreen(props: CafeScreenProps) {
         )}
       </div>
       <div className="pills">
+        {!decorating && !turn && (
+          <button type="button" className="btn btn-small" onClick={() => setDecorating(true)}>
+            Decorate
+          </button>
+        )}
         <CoinPill coins={data.player.coins} />
       </div>
     </header>
@@ -122,6 +132,15 @@ export function CafeScreen(props: CafeScreenProps) {
   const upgrades = sheet && (
     <UpgradesSheet coins={data.player.coins} owned={up} onBuy={onBuy} onClose={() => setSheet(false)} />
   );
+
+  if (decorating) {
+    return (
+      <div className="stack cafe">
+        {header}
+        <Decorate player={data.player} onPlace={onPlace} onDone={() => setDecorating(false)} />
+      </div>
+    );
+  }
 
   if (seats.length === 0 || !current || !question) {
     return (

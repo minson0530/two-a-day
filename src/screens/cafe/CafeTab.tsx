@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { CircleData } from '../../hooks/useCircleData';
 import { useCafeDay } from '../../hooks/useCafeDay';
 import { buildGuestList } from '../../game/guests';
-import { buyUpgrade, markDayUpgrade, saveServe, startCafeDay } from '../../lib/db';
+import { buyUpgrade, markDayUpgrade, placeItem, saveServe, startCafeDay } from '../../lib/db';
 import { friendlyError } from '../../lib/errors';
 import type { Circle } from '../../lib/types';
 import { Spinner } from '../../components/ui';
@@ -91,6 +91,13 @@ export function CafeTab({ circle, uid, today, data, onGoToday }: Props) {
           await buyUpgrade(cid, uid, key);
         } catch (err) {
           throw new Error(friendlyError(err, 'We couldn’t buy that. Please try again.'));
+        }
+      }}
+      onPlace={async (slot, itemId) => {
+        try {
+          await placeItem(cid, uid, slot, itemId);
+        } catch (err) {
+          throw new Error(friendlyError(err, 'We couldn’t save that. Please try again.'));
         }
       }}
       onGoToday={onGoToday}
