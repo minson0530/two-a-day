@@ -1,16 +1,17 @@
 // Dev-only: the real screens with sample data, to compare with design/.
 // /preview?screen=today | lookup | done | recipes | book | practice
-//   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done
+//   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done | me | me-new
 import { useState } from 'react';
 import type { CircleData } from '../hooks/useCircleData';
 import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
 import { TabBar } from '../components/TabBar';
 import { CafeScreen } from '../screens/cafe/CafeScreen';
+import { MeScreen } from '../screens/me/MeScreen';
 import { computeServe, seatsOf } from '../screens/cafe/context';
 import { bookEntries } from '../game/today';
 import { parseMw } from '../lib/dictionary';
 import learnersSet from '../lib/__fixtures__/learners-set.json';
-import type { Answer, CafeDay, MenuEntry, Word } from '../lib/types';
+import type { Answer, CafeDay, MenuEntry, Player, Word } from '../lib/types';
 
 const TODAY = '2026-12-02';
 const YESTERDAY = '2026-12-01';
@@ -79,6 +80,7 @@ export default function Preview() {
   }
   const screen = params.get('screen') ?? 'today';
   if (screen.startsWith('cafe')) return <CafePreview screen={screen} params={params} />;
+  if (screen.startsWith('me')) return <MePreview fresh={screen === 'me-new'} />;
   const data: CircleData =
     screen === 'done'
       ? { ...DATA, words: [...WORDS, w('candor', 'min', TODAY, 'noun', 'honesty', 'I like her candor.')] }
@@ -160,6 +162,37 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
         />
       </main>
       <TabBar tab="cafe" onChange={() => {}} />
+    </>
+  );
+}
+
+function MePreview({ fresh }: { fresh: boolean }) {
+  const [player, setPlayer] = useState<Player>(() =>
+    fresh ? { coins: 240, streak: 12 } : { coins: 240, streak: 12, animal: 'bear', unlockedAnimals: ['gigi'] },
+  );
+  const g = (guestId: string, affinity: number) => ({ id: `min__${guestId}`, uid: 'min', guestId, visits: 5, affinity, stage: '', lastVisitDay: YESTERDAY });
+  const data: CircleData = { ...DATA, player, guests: [g('gigi', 100), g('pip', 90), g('olive', 52), g('bruno', 64), g('hana', 28)] };
+  return (
+    <>
+      <main className="page stack">
+        <MeScreen
+          name="Min"
+          data={data}
+          onSave={async (c) => {
+            if ((c.cost ?? 0) > player.coins) throw new Error('You need more coins.');
+            setPlayer((p) => {
+              const next: Player = { ...p, coins: p.coins - (c.cost ?? 0) };
+              if (c.animal !== undefined) next.animal = c.animal;
+              if (c.playAs === null) delete next.playAs;
+              else if (c.playAs !== undefined) next.playAs = c.playAs;
+              if (c.look) next.look = c.look;
+              if (c.ownLook) next.ownLook = c.ownLook;
+              return next;
+            });
+          }}
+        />
+      </main>
+      <TabBar tab="me" onChange={() => {}} />
     </>
   );
 }
