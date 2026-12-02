@@ -1,12 +1,15 @@
 // Dev-only: the real screens with sample data, to compare with design/.
 // /preview?screen=today | lookup | done | recipes | book | practice
+//   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done
 import type { CircleData } from '../hooks/useCircleData';
 import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
 import { TabBar } from '../components/TabBar';
+import { CafeScreen } from '../screens/cafe/CafeScreen';
+import { computeServe, seatsOf } from '../screens/cafe/context';
 import { bookEntries } from '../game/today';
 import { parseMw } from '../lib/dictionary';
 import learnersSet from '../lib/__fixtures__/learners-set.json';
-import type { Answer, MenuEntry, Word } from '../lib/types';
+import type { Answer, CafeDay, MenuEntry, Word } from '../lib/types';
 
 const TODAY = '2026-12-02';
 const YESTERDAY = '2026-12-01';
@@ -74,6 +77,7 @@ export default function Preview() {
     );
   }
   const screen = params.get('screen') ?? 'today';
+  if (screen.startsWith('cafe')) return <CafePreview screen={screen} params={params} />;
   const data: CircleData =
     screen === 'done'
       ? { ...DATA, words: [...WORDS, w('candor', 'min', TODAY, 'noun', 'honesty', 'I like her candor.')] }
@@ -102,6 +106,52 @@ export default function Preview() {
         />
       </main>
       <TabBar tab="today" onChange={() => {}} />
+    </>
+  );
+}
+
+function CafePreview({ screen, params }: { screen: string; params: URLSearchParams }) {
+  const level = Number(params.get('level') ?? 2);
+  const guests: CafeDay['guests'] = [
+    { guestId: 'bruno', wid: 'candid', kind: 'review' },
+    { guestId: 'mochi', wid: 'resilient', kind: 'new' },
+    { guestId: 'gigi', wid: 'meticulous', kind: 'new' },
+    { guestId: 'hana', wid: 'wistful', kind: 'new' },
+    { guestId: 'pip', wid: 'serendipity', kind: 'new' },
+  ];
+  const day: CafeDay | null =
+    screen === 'cafe-quiet'
+      ? null
+      : {
+          id: 'min__' + TODAY,
+          uid: 'min',
+          day: TODAY,
+          guests,
+          served: screen === 'cafe-done' ? { 0: true, 1: false, 2: true, 3: true, 4: true } : { 0: true, 1: true },
+          hintUsed: false,
+          retryUsed: false,
+        };
+  const data: CircleData = {
+    ...DATA,
+    menu: [...MENU, menu('wistful', YESTERDAY), menu('serendipity', YESTERDAY)],
+    answers: [...ANSWERS, ans('meticulous', level)],
+    guests: params.get('test') ? [{ id: 'min__gigi', uid: 'min', guestId: 'gigi', visits: 6, affinity: 90, stage: 'test-ready', lastVisitDay: YESTERDAY }] : [],
+    player: { ...DATA.player, upgrades: { hintJar: true } },
+  };
+  return (
+    <>
+      <main className="page stack">
+        <CafeScreen
+          uid="min"
+          seed="preview"
+          today={TODAY}
+          data={data}
+          day={day}
+          onServe={async (seat, ok) => computeServe(data, seatsOf(day!, data.words), seat, ok, TODAY)}
+          onGoToday={() => {}}
+        />
+      </main>
+      <TabBar tab="cafe" onChange={() => {}} />
     </>
   );
 }

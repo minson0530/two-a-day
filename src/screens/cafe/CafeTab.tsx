@@ -1,0 +1,81 @@
+// Wires the café to Firestore: builds and saves today's guest list once,
+// then saves each serve. The screen itself only gets data and callbacks.
+import { useEffect, useMemo, useState } from 'react';
+import type { CircleData } from '../../hooks/useCircleData';
+import { useCafeDay } from '../../hooks/useCafeDay';
+import { buildGuestList } from '../../game/guests';
+import { saveServe, startCafeDay } from '../../lib/db';
+import { friendlyError } from '../../lib/errors';
+import type { Circle } from '../../lib/types';
+import { Spinner } from '../../components/ui';
+import { CafeScreen } from './CafeScreen';
+import { computeServe, poolFor, seatsOf, type Seat } from './context';
+
+interface Props {
+  circle: Circle;
+  uid: string;
+  today: string;
+  data: CircleData;
+  onGoToday: () => void;
+}
+
+export function CafeTab({ circle, uid, today, data, onGoToday }: Props) {
+  const cid = circle.id;
+  const dayState = useCafeDay(cid, uid, today);
+  const [error, setError] = useState<string>();
+  const ready = dayState.status === 'ready';
+  const saved = ready ? dayState.day : null;
+
+  // Built only while today has no saved list yet.
+  const plan = useMemo(
+    () =>
+      ready && !saved
+        ? buildGuestList({
+            cid,
+            uid,
+            today,
+            words: data.words,
+            menu: data.menu,
+            answers: data.answers,
+            pool: poolFor(data.player),
+            extraSeat: !!data.player.upgrades?.extraSeat,
+          })
+        : [],
+    [ready, saved, cid, uid, today, data.words, data.menu, data.answers, data.player],
+  );
+
+  useEffect(() => {
+    if (plan.length === 0) return;
+    startCafeDay(cid, uid, today, plan).catch((err) =>
+      setError(friendlyError(err, 'We couldn’t open your café. Please try again.')),
+    );
+  }, [plan, cid, uid, today]);
+
+  if (dayState.status === 'error' || error) {
+    return (
+      <p className="error" role="alert">
+        {dayState.status === 'error' ? dayState.error : error}
+      </p>
+    );
+  }
+  if (dayState.status === 'loading' || (!saved && plan.length > 0)) return <Spinner label="Opening your café…" />;
+
+  async function onServe(seat: Seat, ok: boolean) {
+    const result = computeServe(data, seatsOf(saved!, data.words), seat, ok, today);
+    await saveServe(cid, uid, today, {
+      index: seat.index,
+      wid: seat.word.id,
+      guestId: seat.guest.id,
+      ok,
+      answer: result.answer,
+      affinity: result.affinity,
+      stage: result.stage,
+      visits: result.visits,
+      unlocked: result.unlocked,
+      coins: result.tip + result.bonus,
+    });
+    return result;
+  }
+
+  return <CafeScreen uid={uid} seed={cid} today={today} data={data} day={saved} onServe={onServe} onGoToday={onGoToday} />;
+}

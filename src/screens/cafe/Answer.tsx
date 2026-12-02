@@ -1,0 +1,31 @@
+// The answer area for each quiz format.
+import { isTypedRight, type Question } from '../../game/quiz';
+import { ChoiceGrid } from './ChoiceGrid';
+import { TypeIt } from './TypeIt';
+
+interface Props {
+  question: Question;
+  reveal?: { answer: string; picked: string };
+  disabled?: boolean;
+  onAnswer: (picked: string, ok: boolean) => void;
+}
+
+export function Answer({ question: q, reveal, disabled, onAnswer }: Props) {
+  switch (q.format) {
+    case 1:
+    case 2:
+    case 3:
+      return (
+        <ChoiceGrid
+          choices={q.choices}
+          long={q.format === 1}
+          reveal={reveal}
+          disabled={disabled}
+          onPick={(c) => onAnswer(c, c === q.answer)}
+        />
+      );
+    case 4:
+    case 5:
+      return <TypeIt word={q.word} reveal={reveal} disabled={disabled} onSubmit={(s) => onAnswer(s, isTypedRight(s, q.word))} />;
+  }
+}

@@ -10,6 +10,7 @@ import { TabBar, type Tab } from './TabBar';
 import { UserMenu } from './UserMenu';
 import { Spinner } from './ui';
 import { TodayTab } from '../screens/today/TodayTab';
+import { CafeTab } from '../screens/cafe/CafeTab';
 import { ComingSoon } from '../screens/ComingSoon';
 
 export function AppShell({ user, profileError }: { user: User; profileError?: string }) {
@@ -102,6 +103,8 @@ function CircleApp({
         onOpenTab={setTab}
       />
     );
+  } else if (tab === 'cafe') {
+    body = <CafeTab circle={circle} uid={user.uid} today={today} data={data} onGoToday={() => setTab('today')} />;
   } else {
     body = <ComingSoon tab={tab} coins={data.player.coins} />;
   }
