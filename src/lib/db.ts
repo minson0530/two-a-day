@@ -310,3 +310,12 @@ export async function studyWord(cid: string, uid: string, wid: string, day: stri
   }
   await batch.commit();
 }
+
+/** Delete your own word: removes it from your menu and takes back its 10 coins. Bricks stay. */
+export async function deleteWord(cid: string, uid: string, wid: string): Promise<void> {
+  const batch = writeBatch(db);
+  batch.delete(doc(db, 'circles', cid, 'words', wid));
+  batch.delete(doc(db, 'circles', cid, 'menu', `${uid}__${wid}`));
+  batch.set(doc(db, 'circles', cid, 'players', uid), { coins: increment(-COINS.wordPosted) }, { merge: true });
+  await batch.commit();
+}
