@@ -21,6 +21,7 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
+  writeBatch,
   type Firestore,
 } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
@@ -326,5 +327,56 @@ describe('anything else', () => {
   it('unknown collections are denied', async () => {
     await assertFails(setDoc(doc(alice(), 'secrets/x'), { a: 1 }));
     await assertFails(setDoc(doc(alice(), 'circles/c1/other/x'), { a: 1 }));
+  });
+});
+
+// ---------------------------------------------------------------------------
+// The app's real write batches (same shape as src/lib/db.ts postWord / studyWord).
+
+describe('app writes', () => {
+  const postBatch = (fs: Firestore, uid: string, wid: string, coins = 10, extra: object = {}) => {
+    const batch = writeBatch(fs);
+    batch.set(doc(fs, `circles/c1/words/${wid}`), {
+      word: 'candid',
+      senses: [{ pos: 'adjective', def: 'honest', ex: [] }],
+      source: 'mw-learners',
+      distractors: { words: ['a'], defs: ['b'] },
+      by: uid,
+      day: '2026-12-02',
+      at: serverTimestamp(),
+    });
+    batch.update(doc(fs, 'circles/c1'), { bricks: increment(1) });
+    batch.set(doc(fs, `circles/c1/players/${uid}`), { coins: increment(coins), ...extra }, { merge: true });
+    batch.set(doc(fs, `circles/c1/menu/${uid}__${wid}`), {
+      uid,
+      wid,
+      studiedDay: '2026-12-02',
+      studiedAt: serverTimestamp(),
+    });
+    return batch.commit();
+  };
+
+  it('posting a word: first post creates the player doc', async () => {
+    await assertSucceeds(postBatch(alice(), 'alice', 'w5'));
+  });
+  it('posting a word: second post with a 7-day streak bonus (+40)', async () => {
+    await assertSucceeds(postBatch(bob(), 'bob', 'w6', 40, { streak: 7, lastFullDay: '2026-12-02' }));
+  });
+  it('posting a word: a non-member cannot', async () => {
+    await assertFails(postBatch(carol(), 'carol', 'w7'));
+  });
+
+  it('studying a recipe: menu doc + 2 coins', async () => {
+    const fs = bob();
+    const batch = writeBatch(fs);
+    batch.set(doc(fs, 'circles/c1/menu/bob__w1'), { uid: 'bob', wid: 'w1', studiedDay: '2026-12-02', studiedAt: serverTimestamp() });
+    batch.set(doc(fs, 'circles/c1/players/bob'), { coins: increment(2) }, { merge: true });
+    await assertSucceeds(batch.commit());
+  });
+  it("studying: cannot put words on someone else's menu", async () => {
+    const fs = bob();
+    const batch = writeBatch(fs);
+    batch.set(doc(fs, 'circles/c1/menu/alice__w1'), { uid: 'alice', wid: 'w1', studiedDay: '2026-12-02' });
+    await assertFails(batch.commit());
   });
 });

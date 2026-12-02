@@ -5,6 +5,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  increment,
   limit,
   onSnapshot,
   query,
@@ -12,6 +13,7 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
   type DocumentData,
   type QueryDocumentSnapshot,
   type Timestamp,
@@ -19,7 +21,10 @@ import {
 import type { User } from 'firebase/auth';
 import { db } from './firebase';
 import { generateInviteCode, isValidInviteCode, normalizeInviteCode } from './code';
-import type { Circle, UserProfile } from './types';
+import { COINS } from '../game/config';
+import type { StreakUpdate } from '../game/today';
+import type { DictSource, Sense } from './dictionary';
+import type { Answer, Circle, Distractors, Member, MenuEntry, Player, UserProfile, Word } from './types';
 
 // ---------------------------------------------------------------------------
 // Users
@@ -61,6 +66,7 @@ function toCircle(snap: QueryDocumentSnapshot<DocumentData>): Circle {
     code: String(d.code ?? ''),
     owner: String(d.owner ?? ''),
     members: Array.isArray(d.members) ? (d.members as string[]) : [],
+    bricks: typeof d.bricks === 'number' ? d.bricks : 0,
     createdAt: toMillis(d.createdAt),
   };
 }
@@ -128,4 +134,179 @@ export async function renameCircle(circleId: string, rawName: string): Promise<v
   const name = cleanCircleName(rawName);
   if (!name) throw new Error('The name can’t be empty.');
   await updateDoc(doc(db, 'circles', circleId), { name });
+}
+
+// ---------------------------------------------------------------------------
+// Members
+
+function shortName(name: string): string {
+  return name.trim().split(/\s+/)[0] || 'Friend';
+}
+
+/** Profiles of the given members, in the same order. Missing profiles get a placeholder. */
+export async function getMembers(uids: string[]): Promise<Member[]> {
+  const snaps = await Promise.all(uids.map((uid) => getDoc(doc(db, 'users', uid))));
+  return snaps.map((s, i) => {
+    const d = s.data() ?? {};
+    const name = String(d.name ?? 'Friend');
+    return { uid: uids[i]!, name, shortName: shortName(name), photoURL: (d.photoURL as string | null) ?? null };
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Live circle data
+
+type Unsub = () => void;
+type OnError = (err: unknown) => void;
+
+function toWord(snap: QueryDocumentSnapshot<DocumentData>): Word {
+  const d = snap.data({ serverTimestamps: 'estimate' });
+  return {
+    id: snap.id,
+    word: String(d.word ?? ''),
+    ...(d.ipa ? { ipa: String(d.ipa) } : {}),
+    ...(d.audio ? { audio: String(d.audio) } : {}),
+    senses: Array.isArray(d.senses) ? (d.senses as Sense[]) : [],
+    ...(d.ko ? { ko: String(d.ko) } : {}),
+    ...(d.src ? { src: String(d.src) } : {}),
+    by: String(d.by ?? ''),
+    day: String(d.day ?? ''),
+    at: toMillis(d.at) || Date.now(),
+    source: (d.source as DictSource) ?? 'manual',
+    ...(d.distractors ? { distractors: d.distractors as Distractors } : {}),
+  };
+}
+
+export function watchWords(cid: string, onData: (words: Word[]) => void, onError: OnError): Unsub {
+  return onSnapshot(collection(db, 'circles', cid, 'words'), (s) => onData(s.docs.map(toWord)), onError);
+}
+
+export function watchMyMenu(cid: string, uid: string, onData: (menu: MenuEntry[]) => void, onError: OnError): Unsub {
+  const q = query(collection(db, 'circles', cid, 'menu'), where('uid', '==', uid));
+  return onSnapshot(
+    q,
+    (s) =>
+      onData(
+        s.docs.map((d) => {
+          const x = d.data({ serverTimestamps: 'estimate' });
+          return {
+            id: d.id,
+            uid: String(x.uid),
+            wid: String(x.wid),
+            studiedDay: String(x.studiedDay ?? ''),
+            studiedAt: toMillis(x.studiedAt) || Date.now(),
+          };
+        }),
+      ),
+    onError,
+  );
+}
+
+export function watchMyAnswers(cid: string, uid: string, onData: (answers: Answer[]) => void, onError: OnError): Unsub {
+  const q = query(collection(db, 'circles', cid, 'answers'), where('uid', '==', uid));
+  return onSnapshot(
+    q,
+    (s) =>
+      onData(
+        s.docs.map((d) => {
+          const x = d.data();
+          return {
+            id: d.id,
+            uid: String(x.uid),
+            wid: String(x.wid),
+            level: Number(x.level ?? 1),
+            mastered: !!x.mastered,
+            rightCount: Number(x.rightCount ?? 0),
+            wrongCount: Number(x.wrongCount ?? 0),
+            lastDay: String(x.lastDay ?? ''),
+            ...(x.nextReview ? { nextReview: String(x.nextReview) } : {}),
+          };
+        }),
+      ),
+    onError,
+  );
+}
+
+function toPlayer(d: DocumentData): Player {
+  return {
+    coins: Number(d.coins ?? 0),
+    streak: Number(d.streak ?? 0),
+    ...(d.lastFullDay ? { lastFullDay: String(d.lastFullDay) } : {}),
+    ...(d.animal ? { animal: String(d.animal) } : {}),
+    ...(d.look ? { look: d.look as Player['look'] } : {}),
+    ...(Array.isArray(d.owned) ? { owned: d.owned as string[] } : {}),
+  };
+}
+
+/** Every member's player doc, keyed by uid. */
+export function watchPlayers(cid: string, onData: (players: Record<string, Player>) => void, onError: OnError): Unsub {
+  return onSnapshot(
+    collection(db, 'circles', cid, 'players'),
+    (s) => onData(Object.fromEntries(s.docs.map((d) => [d.id, toPlayer(d.data())]))),
+    onError,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Posting and studying
+
+export interface NewWord {
+  word: string;
+  ipa?: string;
+  audio?: string;
+  senses: Sense[];
+  ko?: string;
+  src?: string;
+  source: DictSource;
+  distractors: Distractors;
+}
+
+/**
+ * Save a word in one batch: the word, +1 brick for the street, +10 coins
+ * (plus any 7-day streak bonus), the streak, and the word on the poster's
+ * own menu. Validation happens before this (game/today.ts postProblem).
+ */
+export async function postWord(
+  cid: string,
+  uid: string,
+  day: string,
+  w: NewWord,
+  streak: StreakUpdate | null,
+): Promise<string> {
+  const batch = writeBatch(db);
+  const wordRef = doc(collection(db, 'circles', cid, 'words'));
+  const clean = Object.fromEntries(Object.entries(w).filter(([, v]) => v !== undefined && v !== ''));
+  batch.set(wordRef, { ...clean, by: uid, day, at: serverTimestamp() });
+  batch.update(doc(db, 'circles', cid), { bricks: increment(1) });
+  batch.set(
+    doc(db, 'circles', cid, 'players', uid),
+    {
+      coins: increment(COINS.wordPosted + (streak?.bonus ?? 0)),
+      ...(streak ? { streak: streak.streak, lastFullDay: streak.lastFullDay } : {}),
+    },
+    { merge: true },
+  );
+  batch.set(doc(db, 'circles', cid, 'menu', `${uid}__${wordRef.id}`), {
+    uid,
+    wid: wordRef.id,
+    studiedDay: day,
+    studiedAt: serverTimestamp(),
+  });
+  await batch.commit();
+  return wordRef.id;
+}
+
+/** "Got it": put another member's word on this user's menu, with the study coins. */
+export async function studyWord(cid: string, uid: string, wid: string, day: string, coins: number): Promise<void> {
+  const batch = writeBatch(db);
+  batch.set(doc(db, 'circles', cid, 'menu', `${uid}__${wid}`), {
+    uid,
+    wid,
+    studiedDay: day,
+    studiedAt: serverTimestamp(),
+  });
+  if (coins > 0) {
+    batch.set(doc(db, 'circles', cid, 'players', uid), { coins: increment(coins) }, { merge: true });
+  }
+  await batch.commit();
 }

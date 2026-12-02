@@ -1,0 +1,105 @@
+// Dev-only: the real screens with sample data, to compare with design/.
+// /preview?screen=today | lookup | done | recipes | book | practice
+import type { CircleData } from '../hooks/useCircleData';
+import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
+import { TabBar } from '../components/TabBar';
+import { bookEntries } from '../game/today';
+import { parseMw } from '../lib/dictionary';
+import learnersSet from '../lib/__fixtures__/learners-set.json';
+import type { Answer, MenuEntry, Word } from '../lib/types';
+
+const TODAY = '2026-12-02';
+const YESTERDAY = '2026-12-01';
+
+let t = 1_000;
+const w = (word: string, by: string, day: string, pos: string, def: string, ex: string, extra: Partial<Word> = {}): Word => ({
+  id: word,
+  word,
+  senses: [{ pos, def, ex: [ex] }],
+  by,
+  day,
+  at: ++t,
+  source: 'mw-learners',
+  audio: 'https://media.merriam-webster.com/audio/prons/en/us/mp3/u/ubiqui03.mp3',
+  ...extra,
+});
+
+const WORDS: Word[] = [
+  w('candid', 'sis', '2026-11-20', 'adjective', 'honest and direct', 'She gave a candid answer.'),
+  w('resilient', 'sis', '2026-11-22', 'adjective', 'able to become strong again after a hard time', 'Kids are resilient.'),
+  w('ephemeral', 'min', '2026-11-24', 'adjective', 'lasting a very short time', 'Fame can be ephemeral.'),
+  w('meticulous', 'sis', '2026-11-26', 'adjective', 'very careful and paying attention to every detail', 'She kept meticulous notes in class.', { ko: '꼼꼼한', src: 'a novel' }),
+  w('ubiquitous', 'min', TODAY, 'adjective', 'seeming to be seen everywhere', 'Coffee shops are ubiquitous in this city.', { ipa: 'juːˈbɪkwətəs', ko: '어디에나 있는', src: 'NYT article' }),
+  w('serendipity', 'sis', TODAY, 'noun', 'luck that makes you find something good when you are not looking for it', 'Meeting my best friend on the bus was pure serendipity.', { ipa: 'ˌserənˈdɪpəti', ko: '뜻밖의 행운', src: 'a podcast' }),
+  w('wistful', 'sis', TODAY, 'adjective', 'full of sad longing for something', 'He gave a wistful smile.'),
+];
+
+const menu = (wid: string, day: string): MenuEntry => ({ id: `min__${wid}`, uid: 'min', wid, studiedDay: day, studiedAt: 0 });
+const MENU = [menu('candid', '2026-11-21'), menu('resilient', YESTERDAY), menu('ephemeral', '2026-11-24'), menu('meticulous', YESTERDAY), menu('ubiquitous', TODAY)];
+const ans = (wid: string, level: number, extra: Partial<Answer> = {}): Answer => ({
+  id: `min__${wid}`, uid: 'min', wid, level, mastered: false, rightCount: 0, wrongCount: 0, lastDay: YESTERDAY, ...extra,
+});
+const ANSWERS = [ans('candid', 1, { wrongCount: 1 }), ans('ephemeral', 5, { mastered: true })];
+
+const DATA: CircleData = {
+  status: 'ready',
+  words: WORDS,
+  menu: MENU,
+  answers: ANSWERS,
+  player: { coins: 240, streak: 12, lastFullDay: YESTERDAY },
+  players: {
+    min: { coins: 240, streak: 12 },
+    sis: { coins: 180, streak: 9, animal: 'cat', look: { hat: 'basic-beanie' } },
+  },
+  members: [
+    { uid: 'min', name: 'Min Son', shortName: 'Min', photoURL: null },
+    { uid: 'sis', name: 'Sis', shortName: 'Sis', photoURL: null },
+  ],
+};
+
+export default function Preview() {
+  const params = new URLSearchParams(window.location.search);
+  // ?frame=390 shows the page inside a phone-width frame (headless browsers
+  // won't lay out narrower than ~500px).
+  const frame = params.get('frame');
+  if (frame) {
+    params.delete('frame');
+    return (
+      <iframe
+        title="preview"
+        src={`/preview?${params}`}
+        style={{ width: Number(frame), height: '100vh', border: 0, display: 'block' }}
+      />
+    );
+  }
+  const screen = params.get('screen') ?? 'today';
+  const data: CircleData =
+    screen === 'done'
+      ? { ...DATA, words: [...WORDS, w('candor', 'min', TODAY, 'noun', 'honesty', 'I like her candor.')] }
+      : DATA;
+  const views: Record<string, TodayView> = {
+    recipes: { kind: 'recipes' },
+    book: { kind: 'book' },
+    practice: { kind: 'practice', entries: bookEntries(DATA.words, DATA.menu, DATA.answers) },
+  };
+  const noop = async () => {};
+  return (
+    <>
+      <main className="page stack">
+        <TodayScreen
+          circleName="Min & Sis"
+          uid="min"
+          today={TODAY}
+          data={data}
+          onOpenCircle={() => {}}
+          onOpenTab={() => {}}
+          onPost={noop}
+          onStudy={async () => 2}
+          initialView={views[screen]}
+          previewLookup={screen === 'lookup' ? { query: 'set', entries: parseMw(learnersSet, 'set', 'mw-learners').slice(0, 1).map((e) => ({ ...e, senses: e.senses.slice(0, 3) })) } : undefined}
+        />
+      </main>
+      <TabBar tab="today" onChange={() => {}} />
+    </>
+  );
+}

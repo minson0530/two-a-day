@@ -1,78 +1,131 @@
 import { useState } from 'react';
 import type { User } from 'firebase/auth';
 import { useCircles } from '../hooks/useCircles';
-import { CircleHeader } from './CircleHeader';
+import { useCircleData } from '../hooks/useCircleData';
+import { useToday } from '../hooks/useToday';
+import type { Circle } from '../lib/types';
 import { CircleSetup } from './CircleSetup';
-import { CircleSwitcher } from './CircleSwitcher';
+import { CirclePanel } from './CirclePanel';
 import { TabBar, type Tab } from './TabBar';
 import { UserMenu } from './UserMenu';
+import { Spinner } from './ui';
+import { TodayTab } from '../screens/today/TodayTab';
+import { ComingSoon } from '../screens/ComingSoon';
 
 export function AppShell({ user, profileError }: { user: User; profileError?: string }) {
-  const [tab, setTab] = useState<Tab>('today');
   const [adding, setAdding] = useState(false);
   const circles = useCircles(user.uid);
   const { current } = circles;
 
-  const handleAdded = (id: string) => {
-    circles.select(id);
-    setAdding(false);
-  };
-
-  let body;
-  if (circles.status === 'loading') {
-    body = (
-      <p className="muted" aria-busy="true">
-        Loading your circles…
-      </p>
-    );
-  } else if (circles.status === 'error') {
-    body = (
-      <p className="error" role="alert">
-        {circles.error}
-      </p>
-    );
-  } else if (!current || adding) {
-    body = (
-      <CircleSetup
-        uid={user.uid}
-        onDone={handleAdded}
-        onCancel={current ? () => setAdding(false) : undefined}
-      />
-    );
-  } else {
-    body = (
+  if (circles.status !== 'ready' || !current || adding) {
+    return (
       <>
-        <CircleHeader circle={current} uid={user.uid} />
-        <div className="empty">Coming soon: {tab}.</div>
+        <header className="topbar">
+          <div className="topbar-inner row">
+            <span className="brand">Two a Day</span>
+            <span className="spacer" />
+            <UserMenu user={user} />
+          </div>
+        </header>
+        <main className="page stack">
+          {profileError && <p className="error">{profileError}</p>}
+          {circles.status === 'loading' ? (
+            <Spinner label="Loading your circles…" />
+          ) : circles.status === 'error' ? (
+            <p className="error" role="alert">
+              {circles.error}
+            </p>
+          ) : (
+            <CircleSetup
+              uid={user.uid}
+              onDone={(id) => {
+                circles.select(id);
+                setAdding(false);
+              }}
+              onCancel={current ? () => setAdding(false) : undefined}
+            />
+          )}
+        </main>
       </>
     );
   }
 
-  const showCircleUi = circles.status === 'ready' && current && !adding;
+  return (
+    <CircleApp
+      key={current.id}
+      user={user}
+      circle={current}
+      circles={circles.circles}
+      onSelect={circles.select}
+      onAdd={() => setAdding(true)}
+      profileError={profileError}
+    />
+  );
+}
+
+function CircleApp({
+  user,
+  circle,
+  circles,
+  onSelect,
+  onAdd,
+  profileError,
+}: {
+  user: User;
+  circle: Circle;
+  circles: Circle[];
+  onSelect: (id: string) => void;
+  onAdd: () => void;
+  profileError?: string;
+}) {
+  const [tab, setTab] = useState<Tab>('today');
+  const [panel, setPanel] = useState(false);
+  const data = useCircleData(circle, user.uid);
+  const today = useToday();
+
+  let body;
+  if (data.status === 'loading') body = <Spinner label="Opening your café…" />;
+  else if (data.status === 'error') {
+    body = (
+      <p className="error" role="alert">
+        {data.error}
+      </p>
+    );
+  } else if (tab === 'today') {
+    body = (
+      <TodayTab
+        circle={circle}
+        uid={user.uid}
+        today={today}
+        data={data}
+        onOpenCircle={() => setPanel(true)}
+        onOpenTab={setTab}
+      />
+    );
+  } else {
+    body = <ComingSoon tab={tab} coins={data.player.coins} />;
+  }
 
   return (
     <>
-      <header className="topbar">
-        <div className="topbar-inner row">
-          {showCircleUi ? (
-            <CircleSwitcher
-              circles={circles.circles}
-              currentId={current.id}
-              onSelect={circles.select}
-              onAdd={() => setAdding(true)}
-            />
-          ) : (
-            <span className="brand">Two a Day</span>
-          )}
-          <span className="spacer" />
-          <UserMenu user={user} />
-        </div>
-      </header>
-      {showCircleUi && <TabBar tab={tab} onChange={setTab} />}
       <main className="page stack">
         {profileError && <p className="error">{profileError}</p>}
         {body}
       </main>
+      <TabBar tab={tab} onChange={setTab} />
+      {panel && (
+        <CirclePanel
+          user={user}
+          circles={circles}
+          current={circle}
+          onSelect={onSelect}
+          onAdd={() => {
+            setPanel(false);
+            onAdd();
+          }}
+          onClose={() => setPanel(false)}
+        />
+      )}
     </>
   );
 }
