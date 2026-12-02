@@ -18,6 +18,7 @@ export interface WardrobeGuest {
 }
 
 export interface WardrobePlayer {
+  /** Always the starter animal, so you can switch back from a guest. */
   animal?: string;
   /** Set when playing as an unlocked guest. */
   playAs?: string;
@@ -89,9 +90,15 @@ export function playOptions(
     .sort((a, b) => rank[a.status] - rank[b.status] || b.affinity - a.affinity);
 }
 
-/** What to save when switching to an unlocked guest: its animal and signature outfit. */
-export function playAsGuest(g: WardrobeGuest): Required<Pick<WardrobePlayer, 'animal' | 'playAs' | 'look'>> {
-  return { animal: g.animal, playAs: g.id, look: { ...g.outfit } };
+/** What to save when switching to an unlocked guest: it, and its signature outfit. */
+export function playAsGuest(g: WardrobeGuest): Required<Pick<WardrobePlayer, 'playAs' | 'look'>> {
+  return { playAs: g.id, look: { ...g.outfit } };
+}
+
+/** The animal on screen: the guest's when playing as one, else the starter (bear by default). */
+export function shownAnimal(p: WardrobePlayer, guests: readonly WardrobeGuest[]): string {
+  const g = p.playAs ? guests.find((x) => x.id === p.playAs) : undefined;
+  return g?.animal ?? (isStarterAnimal(p.animal) ? p.animal : 'bear');
 }
 
 /** The current outfit with one slot changed; null takes the item off. Unowned items are refused. */

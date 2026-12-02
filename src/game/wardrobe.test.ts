@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colorCost, isStarterAnimal, ownedItems, playAsGuest, playOptions, STARTER_OUTFIT, unlockedGuestIds, wear } from './wardrobe';
+import { shownAnimal, colorCost, isStarterAnimal, ownedItems, playAsGuest, playOptions, STARTER_OUTFIT, unlockedGuestIds, wear } from './wardrobe';
 
 const GUESTS = [
   { id: 'bruno', animal: 'bear', outfit: { hat: 'basic-beret', clothes: 'basic-apron', color: '#7BC8A4' } },
@@ -40,8 +40,12 @@ describe('wardrobe', () => {
     expect(opts[0]!.affinity).toBe(100);
   });
 
-  it('playing as a guest takes its animal and signature outfit', () => {
-    expect(playAsGuest(GUESTS[1]!)).toEqual({ animal: 'giraffe', playAs: 'gigi', look: GUESTS[1]!.outfit });
+  it('playing as a guest takes its animal and signature outfit; the starter is kept', () => {
+    expect(playAsGuest(GUESTS[1]!)).toEqual({ playAs: 'gigi', look: GUESTS[1]!.outfit });
+    expect(shownAnimal({ animal: 'cat', playAs: 'gigi' }, GUESTS)).toBe('giraffe');
+    expect(shownAnimal({ animal: 'cat' }, GUESTS)).toBe('cat');
+    expect(shownAnimal({ animal: 'cat', playAs: 'gone' }, GUESTS)).toBe('cat');
+    expect(shownAnimal({}, GUESTS)).toBe('bear');
   });
 
   it('wear: swaps or removes an owned item, refuses unowned', () => {

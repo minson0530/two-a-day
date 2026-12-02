@@ -1,8 +1,8 @@
 // Turn catalog items (by id) into <Character> parts.
-import { getItem, itemPalette } from '../content/catalog';
+import { catalog, getItem, itemPalette } from '../content/catalog';
 import type { Guest, Item } from '../content/schema';
 import type { CharacterProps, Part } from './Character';
-import { STARTER_OUTFIT } from '../game/wardrobe';
+import { shownAnimal, STARTER_OUTFIT } from '../game/wardrobe';
 import { ANIMALS, type Animal, type ClothesShape, type ExtraShape, type HatShape } from './registry';
 
 export interface Look {
@@ -36,8 +36,9 @@ export function guestCharacterProps(guest: Guest): CharacterProps {
 /** The barista look before the player picks one on the Me screen (step 7). */
 export const STARTER_LOOK: Look = STARTER_OUTFIT;
 
-/** <Character> props for a player doc (animal + look), with starter defaults. */
-export function playerCharacterProps(player: { animal?: string; look?: Look }): CharacterProps {
-  const animal = (ANIMALS as readonly string[]).includes(player.animal ?? '') ? (player.animal as Animal) : 'bear';
+/** <Character> props for a player doc (animal or play-as guest, + look), with starter defaults. */
+export function playerCharacterProps(player: { animal?: string; playAs?: string; look?: Look }): CharacterProps {
+  const shown = shownAnimal(player, catalog.guests);
+  const animal = (ANIMALS as readonly string[]).includes(shown) ? (shown as Animal) : 'bear';
   return characterProps(animal, player.look ?? STARTER_LOOK);
 }
