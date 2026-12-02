@@ -70,7 +70,7 @@ export function CafeScreen(props: CafeScreenProps) {
 
   const up = data.player.upgrades ?? {};
   const jarState = !up.hintJar ? 'locked' : day?.hintUsed || helps.jar ? 'used' : 'ready';
-  const retryState = !up.tryAgain ? 'locked' : day?.retryUsed ? 'used' : 'ready';
+  const retryState = !up.tryAgain ? 'locked' : day?.retryUsed || helps.retried ? 'used' : 'ready';
   const title = `${nameOf(data.members, uid)}’s Café`;
   const tips = seats.filter((s) => s.served).length;
   const position = current ? seats.findIndex((s) => s.index === current.index) + 1 : seats.length;
@@ -90,7 +90,7 @@ export function CafeScreen(props: CafeScreenProps) {
   }
 
   function answer(picked: string, ok: boolean) {
-    if (!ok && retryState === 'ready' && !helps.retried) setHelps((h) => ({ ...h, offer: picked }));
+    if (!ok && retryState === 'ready') setHelps((h) => ({ ...h, offer: picked }));
     else void serve(picked, ok);
   }
 

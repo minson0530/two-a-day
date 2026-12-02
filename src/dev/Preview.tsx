@@ -1,6 +1,7 @@
 // Dev-only: the real screens with sample data, to compare with design/.
 // /preview?screen=today | lookup | done | recipes | book | practice
 //   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done
+import { useState } from 'react';
 import type { CircleData } from '../hooks/useCircleData';
 import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
 import { TabBar } from '../components/TabBar';
@@ -119,7 +120,7 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
     { guestId: 'hana', wid: 'wistful', kind: 'new' },
     { guestId: 'pip', wid: 'serendipity', kind: 'new' },
   ];
-  const day: CafeDay | null =
+  const [day, setDay] = useState<CafeDay | null>(() =>
     screen === 'cafe-quiet'
       ? null
       : {
@@ -127,10 +128,11 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
           uid: 'min',
           day: TODAY,
           guests,
-          served: screen === 'cafe-done' ? { 0: true, 1: false, 2: true, 3: true, 4: true } : { 0: true, 1: true },
+          served: (screen === 'cafe-done' ? { 0: true, 1: false, 2: true, 3: true, 4: true } : { 0: true, 1: true }) as CafeDay['served'],
           hintUsed: false,
           retryUsed: false,
-        };
+        },
+  );
   const data: CircleData = {
     ...DATA,
     menu: [...MENU, menu('wistful', YESTERDAY), menu('serendipity', YESTERDAY)],
@@ -147,8 +149,12 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
           today={TODAY}
           data={data}
           day={day}
-          onServe={async (seat, ok) => computeServe(data, seatsOf(day!, data.words), seat, ok, TODAY)}
-          onUseUpgrade={async () => {}}
+          onServe={async (seat, ok) => {
+            const r = computeServe(data, seatsOf(day!, data.words), seat, ok, TODAY);
+            setDay((d) => d && { ...d, served: { ...d.served, [seat.index]: ok } });
+            return r;
+          }}
+          onUseUpgrade={async (which) => setDay((d) => d && { ...d, [which]: true })}
           onBuy={async () => {}}
           onGoToday={() => {}}
         />
