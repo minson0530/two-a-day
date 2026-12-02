@@ -248,6 +248,7 @@ function toPlayer(d: DocumentData): Player {
     streak: Number(d.streak ?? 0),
     ...(d.lastFullDay ? { lastFullDay: String(d.lastFullDay) } : {}),
     ...(d.animal ? { animal: String(d.animal) } : {}),
+    ...(d.playAs ? { playAs: String(d.playAs) } : {}),
     ...(d.look ? { look: d.look as Player['look'] } : {}),
     ...(Array.isArray(d.owned) ? { owned: d.owned as string[] } : {}),
     ...(Array.isArray(d.unlockedAnimals) ? { unlockedAnimals: d.unlockedAnimals as string[] } : {}),
@@ -462,5 +463,38 @@ export async function buyUpgrade(cid: string, uid: string, key: UpgradeKey): Pro
     if (p.upgrades?.[key]) return;
     if (p.coins < price) throw new Error(`You need ${price - p.coins} more coins.`);
     tx.set(ref, { coins: p.coins - price, upgrades: { [key]: true } }, { merge: true });
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Me: character and outfit
+
+export interface CharacterChange {
+  animal?: string;
+  /** A guest id, or null to play as your own animal again. */
+  playAs?: string | null;
+  /** The whole outfit; replaces the old one. */
+  look?: NonNullable<Player['look']>;
+  /** Coins this change costs (a new outfit color). */
+  cost?: number;
+}
+
+/** Save the player's character. Fails kindly if a paid change can't be afforded. */
+export async function saveCharacter(cid: string, uid: string, c: CharacterChange): Promise<void> {
+  const ref = doc(db, 'circles', cid, 'players', uid);
+  await runTransaction(db, async (tx) => {
+    const snap = await tx.get(ref);
+    const coins = toPlayer(snap.data() ?? {}).coins;
+    const cost = c.cost ?? 0;
+    if (cost > coins) throw new Error(`You need ${cost - coins} more coins.`);
+    const data: DocumentData = { coins: coins - cost };
+    if (!snap.exists()) data.streak = 0;
+    if (c.animal !== undefined) data.animal = c.animal;
+    if (c.playAs !== undefined) data.playAs = c.playAs ?? deleteField();
+    if (c.look !== undefined) {
+      data.look = Object.fromEntries(Object.entries(c.look).filter(([, v]) => v !== undefined));
+    }
+    // mergeFields replaces `look` whole, so a removed hat stays removed.
+    tx.set(ref, data, { mergeFields: Object.keys(data) });
   });
 }
