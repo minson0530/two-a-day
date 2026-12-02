@@ -2,6 +2,7 @@
 import { getItem, itemPalette } from '../content/catalog';
 import type { Guest, Item } from '../content/schema';
 import type { CharacterProps, Part } from './Character';
+import { STARTER_OUTFIT } from '../game/wardrobe';
 import { ANIMALS, type Animal, type ClothesShape, type ExtraShape, type HatShape } from './registry';
 
 export interface Look {
@@ -33,12 +34,7 @@ export function guestCharacterProps(guest: Guest): CharacterProps {
 }
 
 /** The barista look before the player picks one on the Me screen (step 7). */
-export const STARTER_LOOK: Look = {
-  hat: 'basic-beret',
-  clothes: 'basic-apron',
-  extra: 'basic-red-scarf',
-  color: '#7BC8A4',
-};
+export const STARTER_LOOK: Look = STARTER_OUTFIT;
 
 /** <Character> props for a player doc (animal + look), with starter defaults. */
 export function playerCharacterProps(player: { animal?: string; look?: Look }): CharacterProps {
