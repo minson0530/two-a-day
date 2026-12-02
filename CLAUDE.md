@@ -19,3 +19,4 @@ Vite, React and TypeScript, with Firebase Auth (Google), Cloud Firestore and Fir
 - Ask before adding a dependency the spec doesn't mention.
 - Keep components small. Put Firestore access in `src/lib/db.ts` and dictionary access in `src/lib/dictionary.ts`, not inside components.
 - Write UI text in plain, friendly English with sentence-case labels.
+- Don't add `Co-Authored-By` lines or any other Claude/AI attribution to commit messages or pull requests.
