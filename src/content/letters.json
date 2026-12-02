@@ -1,0 +1,5 @@
+[
+  { "id": "hello", "text": "Dear {name},\nYour café is so {adj} today! I saw a {noun} by the window and smiled.\n— {guest}" },
+  { "id": "thanks", "text": "Dear {name},\nThank you for the drink. You {verb} every cup with care. I will come back soon.\n— {guest}" },
+  { "id": "weather", "text": "Dear {name},\nIt was {adj} outside, but your café was warm. Can I have a {noun} next time?\n— {guest}" }
+]

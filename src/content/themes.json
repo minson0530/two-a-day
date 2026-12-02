@@ -1,0 +1,4 @@
+[
+  { "id": "basic", "name": "Basic", "colors": { "a": "#C98B5A", "b": "#7BC8A4", "c": "#FF7A59", "d": "#F6E7D4" } },
+  { "id": "kenya", "name": "Kenya Safari", "colors": { "a": "#D9963A", "b": "#2E7D5B", "c": "#C4502B", "d": "#F3D9A4" } }
+]

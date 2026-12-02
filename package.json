@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && npm run check:content && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
     "emulators": "firebase emulators:start --only auth,firestore --project demo-two-a-day",
-    "deploy": "npm run build && firebase deploy"
+    "deploy": "npm run build && firebase deploy",
+    "check:content": "vitest run src/content --reporter=dot",
+    "build:wordbank": "node scripts/build-wordbank.ts"
   },
   "dependencies": {
     "firebase": "^13.4.0",

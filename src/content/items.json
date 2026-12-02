@@ -1,0 +1,29 @@
+[
+  { "id": "basic-wood-chair", "name": "Wood chair", "kind": "furniture", "slot": "floor-left", "theme": "basic", "rarity": "common", "price": 40, "art": { "shape": "chair" } },
+  { "id": "basic-round-table", "name": "Round table", "kind": "furniture", "slot": "floor-right", "theme": "basic", "rarity": "common", "price": 50, "art": { "shape": "table" } },
+  { "id": "basic-plant-pot", "name": "Plant pot", "kind": "furniture", "slot": "floor-left", "theme": "basic", "rarity": "common", "price": 35, "art": { "shape": "pot" }, "brings": "hana" },
+  { "id": "basic-wall-clock", "name": "Wall clock", "kind": "furniture", "slot": "wall-left", "theme": "basic", "rarity": "common", "price": 60, "art": { "shape": "clock" }, "brings": "olive" },
+  { "id": "basic-picture-frame", "name": "Little picture", "kind": "furniture", "slot": "wall-right", "theme": "basic", "rarity": "common", "price": 40, "art": { "shape": "frame" } },
+  { "id": "basic-string-lights", "name": "String lights", "kind": "furniture", "slot": "ceiling", "theme": "basic", "rarity": "common", "price": 45, "art": { "shape": "lights" }, "brings": "pip" },
+  { "id": "basic-pendant-lamp", "name": "Hanging lamp", "kind": "furniture", "slot": "ceiling", "theme": "basic", "rarity": "common", "price": 70, "art": { "shape": "lamp" } },
+  { "id": "basic-jar-shelf", "name": "Jar shelf", "kind": "furniture", "slot": "shelf", "theme": "basic", "rarity": "common", "price": 55, "art": { "shape": "shelf" }, "brings": "mochi" },
+  { "id": "basic-cake-stand", "name": "Cake stand", "kind": "furniture", "slot": "counter", "theme": "basic", "rarity": "common", "price": 65, "art": { "shape": "cakestand" }, "brings": "bruno" },
+  { "id": "basic-lace-curtain", "name": "Lace curtain", "kind": "furniture", "slot": "window", "theme": "basic", "rarity": "common", "price": 50, "art": { "shape": "curtain" } },
+
+  { "id": "basic-beret", "name": "Beret", "kind": "hat", "theme": "basic", "rarity": "common", "price": 40, "art": { "shape": "beret", "palette": { "a": "#D9473B" } } },
+  { "id": "basic-beanie", "name": "Beanie", "kind": "hat", "theme": "basic", "rarity": "common", "price": 50, "art": { "shape": "beanie", "palette": { "a": "#2F3E6B", "c": "#B8283A" } } },
+  { "id": "basic-chef-hat", "name": "Chef hat", "kind": "hat", "theme": "basic", "rarity": "rare", "price": 150, "art": { "shape": "chef" } },
+  { "id": "basic-apron", "name": "Apron", "kind": "clothes", "theme": "basic", "rarity": "common", "price": 30, "art": { "shape": "apron" } },
+  { "id": "basic-striped-shirt", "name": "Striped shirt", "kind": "clothes", "theme": "basic", "rarity": "common", "price": 60, "art": { "shape": "stripes", "palette": { "a": "#2F3E6B", "d": "#FFFFFF" } } },
+  { "id": "basic-round-glasses", "name": "Round glasses", "kind": "extra", "theme": "basic", "rarity": "common", "price": 45, "art": { "shape": "glasses", "palette": { "a": "#3A2C26" } } },
+  { "id": "basic-red-scarf", "name": "Red scarf", "kind": "extra", "theme": "basic", "rarity": "common", "price": 50, "art": { "shape": "scarf", "palette": { "a": "#B8283A", "d": "#FFFFFF" } } },
+
+  { "id": "kenya-baobab-pot", "name": "Baobab pot", "kind": "furniture", "slot": "floor-left", "theme": "kenya", "rarity": "rare", "price": 180, "art": { "shape": "baobab" }, "brings": "gigi" },
+  { "id": "kenya-woven-basket", "name": "Woven basket", "kind": "furniture", "slot": "floor-right", "theme": "kenya", "rarity": "common", "price": 55, "art": { "shape": "basket" }, "brings": "ella" },
+  { "id": "kenya-savanna-print", "name": "Savanna print", "kind": "furniture", "slot": "wall-right", "theme": "kenya", "rarity": "common", "price": 70, "art": { "shape": "frame" } },
+  { "id": "kenya-kikoy-rug", "name": "Kikoy rug", "kind": "furniture", "slot": "floor-right", "theme": "kenya", "rarity": "common", "price": 50, "art": { "shape": "rug" } },
+  { "id": "kenya-acacia-lamp", "name": "Acacia lamp", "kind": "furniture", "slot": "ceiling", "theme": "kenya", "rarity": "rare", "price": 160, "art": { "shape": "lamp" } },
+  { "id": "kenya-pride-drum", "name": "Pride drum", "kind": "furniture", "slot": "counter", "theme": "kenya", "rarity": "unique", "price": 480, "art": { "shape": "drum" }, "brings": "leo" },
+  { "id": "kenya-safari-hat", "name": "Safari hat", "kind": "hat", "theme": "kenya", "rarity": "common", "price": 60, "art": { "shape": "safari", "palette": { "a": "#D4B477", "c": "#8A5A3C" } }, "brings": "ziggy" },
+  { "id": "kenya-bead-necklace", "name": "Bead necklace", "kind": "extra", "theme": "kenya", "rarity": "common", "price": 45, "art": { "shape": "beads" } }
+]
