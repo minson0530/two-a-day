@@ -81,6 +81,8 @@ export interface Player {
   /** The unlocked guest being played as, if any. */
   playAs?: string;
   look?: { hat?: string; clothes?: string; extra?: string; color?: string };
+  /** Your own outfit, kept while playing as a guest. */
+  ownLook?: { hat?: string; clothes?: string; extra?: string; color?: string };
   owned?: string[];
   /** Guest ids unlocked by passing their Best friend test. */
   unlockedAnimals?: string[];

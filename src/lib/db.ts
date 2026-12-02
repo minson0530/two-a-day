@@ -250,6 +250,7 @@ function toPlayer(d: DocumentData): Player {
     ...(d.animal ? { animal: String(d.animal) } : {}),
     ...(d.playAs ? { playAs: String(d.playAs) } : {}),
     ...(d.look ? { look: d.look as Player['look'] } : {}),
+    ...(d.ownLook ? { ownLook: d.ownLook as Player['ownLook'] } : {}),
     ...(Array.isArray(d.owned) ? { owned: d.owned as string[] } : {}),
     ...(Array.isArray(d.unlockedAnimals) ? { unlockedAnimals: d.unlockedAnimals as string[] } : {}),
     ...(d.cafe && typeof d.cafe === 'object' ? { cafe: d.cafe as Record<string, string> } : {}),
@@ -475,6 +476,8 @@ export interface CharacterChange {
   playAs?: string | null;
   /** The whole outfit; replaces the old one. */
   look?: NonNullable<Player['look']>;
+  /** Your own outfit, saved while playing as a guest. */
+  ownLook?: NonNullable<Player['ownLook']>;
   /** Coins this change costs (a new outfit color). */
   cost?: number;
 }
@@ -491,9 +494,9 @@ export async function saveCharacter(cid: string, uid: string, c: CharacterChange
     if (!snap.exists()) data.streak = 0;
     if (c.animal !== undefined) data.animal = c.animal;
     if (c.playAs !== undefined) data.playAs = c.playAs ?? deleteField();
-    if (c.look !== undefined) {
-      data.look = Object.fromEntries(Object.entries(c.look).filter(([, v]) => v !== undefined));
-    }
+    const clean = (o: object) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+    if (c.look !== undefined) data.look = clean(c.look);
+    if (c.ownLook !== undefined) data.ownLook = clean(c.ownLook);
     // mergeFields replaces `look` whole, so a removed hat stays removed.
     tx.set(ref, data, { mergeFields: Object.keys(data) });
   });

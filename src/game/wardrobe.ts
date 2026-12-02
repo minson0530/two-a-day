@@ -23,6 +23,8 @@ export interface WardrobePlayer {
   /** Set when playing as an unlocked guest. */
   playAs?: string;
   look?: Outfit;
+  /** Your own outfit, kept while playing as a guest. */
+  ownLook?: Outfit;
   owned?: string[];
   unlockedAnimals?: string[];
 }
@@ -90,9 +92,16 @@ export function playOptions(
     .sort((a, b) => rank[a.status] - rank[b.status] || b.affinity - a.affinity);
 }
 
-/** What to save when switching to an unlocked guest: it, and its signature outfit. */
-export function playAsGuest(g: WardrobeGuest): Required<Pick<WardrobePlayer, 'playAs' | 'look'>> {
-  return { playAs: g.id, look: { ...g.outfit } };
+/**
+ * What to save when switching who you play as. A guest wears its signature
+ * outfit; your own outfit is kept aside and comes back when you switch back.
+ */
+export function switchPlayAs(
+  p: WardrobePlayer,
+  g: WardrobeGuest | null,
+): { playAs: string | null; look: Outfit; ownLook?: Outfit } {
+  if (!g) return { playAs: null, look: { ...(p.ownLook ?? p.look ?? STARTER_OUTFIT) } };
+  return { playAs: g.id, look: { ...g.outfit }, ...(p.playAs ? {} : { ownLook: { ...(p.look ?? STARTER_OUTFIT) } }) };
 }
 
 /** The animal on screen: the guest's when playing as one, else the starter (bear by default). */

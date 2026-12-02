@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { shownAnimal, colorCost, isStarterAnimal, ownedItems, playAsGuest, playOptions, STARTER_OUTFIT, unlockedGuestIds, wear } from './wardrobe';
+import { shownAnimal, colorCost, isStarterAnimal, ownedItems, switchPlayAs, playOptions, STARTER_OUTFIT, unlockedGuestIds, wear } from './wardrobe';
 
 const GUESTS = [
   { id: 'bruno', animal: 'bear', outfit: { hat: 'basic-beret', clothes: 'basic-apron', color: '#7BC8A4' } },
@@ -41,7 +41,17 @@ describe('wardrobe', () => {
   });
 
   it('playing as a guest takes its animal and signature outfit; the starter is kept', () => {
-    expect(playAsGuest(GUESTS[1]!)).toEqual({ playAs: 'gigi', look: GUESTS[1]!.outfit });
+    const mine = { hat: 'basic-beanie', color: '#9C7BE0' };
+    const toGigi = switchPlayAs({ animal: 'cat', look: mine }, GUESTS[1]!);
+    expect(toGigi).toEqual({ playAs: 'gigi', look: GUESTS[1]!.outfit, ownLook: mine });
+    // Guest to guest keeps the saved outfit as it was.
+    expect(switchPlayAs({ animal: 'cat', playAs: 'gigi', look: GUESTS[1]!.outfit, ownLook: mine }, GUESTS[2]!)).toEqual({
+      playAs: 'pip',
+      look: GUESTS[2]!.outfit,
+    });
+    // Back to your own animal: your outfit (and paid color) returns.
+    expect(switchPlayAs({ animal: 'cat', playAs: 'gigi', ownLook: mine }, null)).toEqual({ playAs: null, look: mine });
+    expect(switchPlayAs({ animal: 'cat' }, null)).toEqual({ playAs: null, look: STARTER_OUTFIT });
     expect(shownAnimal({ animal: 'cat', playAs: 'gigi' }, GUESTS)).toBe('giraffe');
     expect(shownAnimal({ animal: 'cat' }, GUESTS)).toBe('cat');
     expect(shownAnimal({ animal: 'cat', playAs: 'gone' }, GUESTS)).toBe('cat');
