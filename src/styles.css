@@ -3094,3 +3094,129 @@ button.street-person:active {
   font-weight: 800;
   text-decoration: underline;
 }
+
+/* Theme sets */
+
+.btn-gold {
+  background: var(--gold);
+  color: #5c3b00;
+  box-shadow: 0 4px 0 #d99a1c;
+}
+
+.set-card.claimable {
+  border: 2.5px solid var(--gold);
+  box-shadow: 0 5px 0 #ecd9b6;
+}
+
+.set-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.set-head .card-title {
+  margin: 0;
+  font-size: 22px;
+}
+
+.set-swatches {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.set-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #ede5dc;
+  box-shadow: 0 2px 0 rgb(58 44 38 / 12%);
+}
+
+.set-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.set-bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: #f1e9e0;
+  overflow: hidden;
+}
+
+.set-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--coral);
+}
+
+.set-bar.done span {
+  background: var(--mint);
+}
+
+.set-count {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.set-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.set-see {
+  color: var(--coral-dark);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.shop-theme-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.toast-btn {
+  border: 0;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-soft {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 16px;
+}
+
+.set-head .tag {
+  flex: none;
+  white-space: nowrap;
+}
+
+.shop .me-head {
+  gap: 8px;
+}
+
+.shop .me-head .h1 {
+  white-space: nowrap;
+  font-size: 28px;
+}
+
+.shop .me-head .btn-soft {
+  padding: 0 14px;
+}

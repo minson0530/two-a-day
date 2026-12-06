@@ -2,9 +2,10 @@
 import { useMemo, useState } from 'react';
 import { Character } from '../../art/Character';
 import { guestCharacterProps } from '../../art/look';
-import { catalog, getGuest } from '../../content/catalog';
+import { catalog, getGuest, getTheme } from '../../content/catalog';
 import type { Item } from '../../content/schema';
 import { cardState, dailyShop, untilMidnight } from '../../game/shop';
+import { completesSet, SET_BONUS } from '../../game/sets';
 import { ownedItems, unlockedGuestIds } from '../../game/wardrobe';
 import type { CircleData } from '../../hooks/useCircleData';
 import { nameOf } from '../../hooks/useCircleData';
@@ -29,22 +30,30 @@ export interface ShopScreenProps {
   onBuy: (item: Item) => Promise<boolean>;
   /** For the countdown; the preview passes a fixed time. */
   now?: Date;
+  onOpenSets: () => void;
+  /** Show only this theme's items ("See items" on a set). */
+  theme?: string;
+  onClearTheme: () => void;
 }
 
-export function ShopScreen({ cid, uid, today, data, uniqueOwners, onBuy, now }: ShopScreenProps) {
+export function ShopScreen({ cid, uid, today, data, uniqueOwners, onBuy, now, onOpenSets, theme, onClearTheme }: ShopScreenProps) {
   const { player } = data;
   const [filter, setFilter] = useState<Filter>('all');
   const [selectedId, setSelectedId] = useState<string>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string>();
   const [error, setError] = useState<string>();
+  const [setDone, setSetDone] = useState<string>();
 
   const items = useMemo(() => dailyShop(catalog.items, cid, today, uid), [cid, today, uid]);
   const owned = useMemo(
     () => ownedItems(player, unlockedGuestIds(player, data.guests), catalog.guests, data.guests),
     [player, data.guests],
   );
-  const shown = items.filter((i) => filter === 'all' || (filter === 'furniture') === (i.kind === 'furniture'));
+  const shown = items.filter(
+    (i) => (filter === 'all' || (filter === 'furniture') === (i.kind === 'furniture')) && (!theme || i.theme === theme),
+  );
+  const themeName = theme ? (getTheme(theme)?.name ?? theme) : undefined;
   const selected = items.find((i) => i.id === selectedId);
   const stateOf = (i: Item) => cardState(i, uid, owned, player.coins, uniqueOwners);
 
@@ -52,8 +61,11 @@ export function ShopScreen({ cid, uid, today, data, uniqueOwners, onBuy, now }: 
     setBusy(true);
     setError(undefined);
     setMessage(undefined);
+    setSetDone(undefined);
+    const finishes = completesSet(catalog.themes, catalog.items, new Set(owned), item.id, player.claimedSets);
     try {
       const placed = await onBuy(item);
+      if (finishes) setSetDone(`${finishes.name} set complete! Claim ${SET_BONUS} coins in Sets.`);
       setMessage(
         item.kind !== 'furniture'
           ? `You got the ${item.name}! Put it on in Me.`
@@ -75,13 +87,29 @@ export function ShopScreen({ cid, uid, today, data, uniqueOwners, onBuy, now }: 
           <p className="sub">New items in {untilMidnight(now ?? new Date())}</p>
           <h1 className="h1">Today’s shop</h1>
         </div>
+        <button type="button" className="btn btn-small btn-soft" onClick={onOpenSets}>
+          Sets
+        </button>
         <CoinPill coins={player.coins} />
       </header>
 
       <Chips options={FILTERS} value={filter} onChange={setFilter} label="Show" />
 
+      {themeName && (
+        <p className="shop-theme-filter">
+          <span className="tag tag-gold">{themeName} items</span>
+          <button type="button" className="link-btn" onClick={onClearTheme}>
+            Show all themes
+          </button>
+        </p>
+      )}
+
       {shown.length === 0 ? (
-        <p className="empty">No {filter} in the shop today. Check back tomorrow!</p>
+        <p className="empty">
+          {themeName
+            ? `No ${themeName} ${filter === 'all' ? 'items' : filter} in the shop today. Check back tomorrow!`
+            : `No ${filter} in the shop today. Check back tomorrow!`}
+        </p>
       ) : (
         <div className="shop-grid">
           {shown.map((item) => {
@@ -108,6 +136,11 @@ export function ShopScreen({ cid, uid, today, data, uniqueOwners, onBuy, now }: 
         <p className="toast" role="status">
           {message}
         </p>
+      )}
+      {setDone && (
+        <button type="button" className="toast toast-btn" onClick={onOpenSets}>
+          {setDone}
+        </button>
       )}
 
       {selected ? (

@@ -1,7 +1,7 @@
 // Dev-only: the real screens with sample data, to compare with design/.
 // /preview?screen=today | lookup | done | recipes | book | practice
 //   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done | me | me-new | shop (&taken=1) | cafe-book
-//   | street (&bricks=86, &members=2-6, &banner=1) | cafe-mail | cafe-letter
+//   | street (&bricks=86, &members=2-6, &banner=1) | cafe-mail | cafe-letter | sets (&claimed=1)
 import { useState } from 'react';
 import type { CircleData } from '../hooks/useCircleData';
 import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
@@ -12,6 +12,7 @@ import { ShopScreen } from '../screens/shop/ShopScreen';
 import { GuestBook } from '../screens/guests/GuestBook';
 import { StreetScreen } from '../screens/street/StreetScreen';
 import { NudgeBanner } from '../components/NudgeBanner';
+import { SetsScreen } from '../screens/shop/SetsScreen';
 import { Mailbox } from '../screens/letters/Mailbox';
 import { LetterView } from '../screens/letters/LetterView';
 import type { LetterDoc } from '../game/letters';
@@ -91,7 +92,7 @@ export default function Preview() {
   }
   const screen = params.get('screen') ?? 'today';
   if (screen.startsWith('cafe')) return <CafePreview screen={screen} params={params} />;
-  if (screen === 'shop') return <ShopPreview taken={!!params.get('taken')} />;
+  if (screen === 'shop' || screen === 'sets') return <ShopPreview taken={!!params.get('taken')} sets={screen === 'sets'} claimed={!!params.get('claimed')} />;
   if (screen === 'street') return <StreetPreview params={params} />;
   if (screen.startsWith('me')) return <MePreview fresh={screen === 'me-new'} />;
   const data: CircleData =
@@ -293,8 +294,42 @@ function MePreview({ fresh }: { fresh: boolean }) {
   );
 }
 
-function ShopPreview({ taken }: { taken: boolean }) {
-  const [player, setPlayer] = useState<Player>({ coins: 240, streak: 12, animal: 'bear' });
+/** Owns all of Paris and the first 12 / 7 / 3 items of Kenya, Toronto and Korean, like design 11-sets. */
+const SETS_OWNED = [
+  ...catalog.items.filter((i) => i.theme === 'paris').map((i) => i.id),
+  ...catalog.items.filter((i) => i.theme === 'kenya').slice(0, 12).map((i) => i.id),
+  ...catalog.items.filter((i) => i.theme === 'toronto').slice(0, 7).map((i) => i.id),
+  ...catalog.items.filter((i) => i.theme === 'korean').slice(0, 3).map((i) => i.id),
+];
+
+function ShopPreview({ taken, sets: openSets, claimed }: { taken: boolean; sets: boolean; claimed: boolean }) {
+  const [player, setPlayer] = useState<Player>({
+    coins: 240,
+    streak: 12,
+    animal: 'bear',
+    owned: SETS_OWNED.filter((id) => id !== 'paris-croissant-case'),
+    ...(claimed ? { claimedSets: ['paris'] } : {}),
+  });
+  const [sets, setSets] = useState(openSets);
+  const [theme, setTheme] = useState<string>();
+  if (sets) {
+    return (
+      <>
+        <main className="page stack">
+          <SetsScreen
+            data={{ ...DATA, player: { ...player, owned: [...(player.owned ?? []), 'paris-croissant-case'] } }}
+            onBack={() => setSets(false)}
+            onSeeItems={(t) => {
+              setTheme(t);
+              setSets(false);
+            }}
+            onClaim={async (t) => setPlayer((p) => ({ ...p, coins: p.coins + 100, claimedSets: [...(p.claimedSets ?? []), t] }))}
+          />
+        </main>
+        <TabBar tab="shop" onChange={() => {}} />
+      </>
+    );
+  }
   const owners = taken ? Object.fromEntries(catalog.items.filter((i) => i.rarity === 'unique').map((i) => [i.id, 'sis'])) : {};
   return (
     <>
@@ -306,6 +341,9 @@ function ShopPreview({ taken }: { taken: boolean }) {
           data={{ ...DATA, player }}
           uniqueOwners={owners}
           now={new Date(2026, 11, 2, 18, 48)}
+          onOpenSets={() => setSets(true)}
+          theme={theme}
+          onClearTheme={() => setTheme(undefined)}
           onBuy={async (item) => {
             if (item.price > player.coins) throw new Error('You need more coins.');
             const place = !!item.slot && !player.cafe?.[item.slot];
