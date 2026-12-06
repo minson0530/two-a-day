@@ -1,4 +1,5 @@
 // Café street: everyone's cafés side by side, bricks and milestones, today's rings.
+import { GuideLink } from '../guide/GuideLink';
 import { useState } from 'react';
 import { playerCharacterProps } from '../../art/look';
 import { STREET_COLORS } from '../../art/Street';
@@ -116,6 +117,10 @@ export function StreetScreen({ circle, uid, today, data, onNudge, onOpenMyCafe }
           {error}
         </p>
       )}
+
+      <p className="center">
+        <GuideLink to="street" />
+      </p>
 
       {inviting && <InviteSheet code={circle.code} onClose={() => setInviting(false)} />}
     </div>

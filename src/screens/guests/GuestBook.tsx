@@ -1,4 +1,5 @@
 // Guest book: every guest in the catalog, met or not, with theme filters.
+import { GuideLink } from '../guide/GuideLink';
 import { useMemo, useState } from 'react';
 import { catalog } from '../../content/catalog';
 import { bookCounts, guestBook } from '../../game/guestbook';
@@ -61,6 +62,10 @@ export function GuestBook({ cafeName, today, data, onBack }: Props) {
           ))}
         </div>
       )}
+
+      <p className="center">
+        <GuideLink to="friends" label="How friendship works" />
+      </p>
 
       {open && <GuestSheet entry={open} onClose={() => setOpenId(undefined)} />}
     </div>

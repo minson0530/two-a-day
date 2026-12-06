@@ -17,6 +17,10 @@ import { MeTab } from '../screens/me/MeTab';
 import { ShopTab } from '../screens/shop/ShopTab';
 import { StreetTab } from '../screens/street/StreetTab';
 import { NudgeBanner } from './NudgeBanner';
+import { GuideContext } from '../screens/guide/GuideLink';
+import { GuideScreen } from '../screens/guide/GuideScreen';
+import { WelcomeCard } from '../screens/guide/WelcomeCard';
+import type { GuideId } from '../screens/guide/sections';
 
 export function AppShell({ user, profileError }: { user: User; profileError?: string }) {
   const [adding, setAdding] = useState(false);
@@ -87,8 +91,11 @@ function CircleApp({
   const [tab, setTabState] = useState<Tab>('today');
   // Set when another tab sends you to a Today view (a letter's "Open in recipe book").
   const [todayView, setTodayView] = useState<TodayView>();
+  // The rule book, open over the current tab: null when closed, else the section to show.
+  const [guide, setGuide] = useState<{ section?: GuideId } | null>(null);
   const setTab = (t: Tab) => {
     setTodayView(undefined);
+    setGuide(null);
     setTabState(t);
   };
   const [panel, setPanel] = useState(false);
@@ -97,7 +104,8 @@ function CircleApp({
   useLetterDelivery(circle.id, user.uid, today, data);
 
   let body;
-  if (data.status === 'loading') body = <Spinner label="Opening your café…" />;
+  if (guide) body = <GuideScreen section={guide.section} onBack={() => setGuide(null)} />;
+  else if (data.status === 'loading') body = <Spinner label="Opening your café…" />;
   else if (data.status === 'error') {
     body = (
       <p className="error" role="alert">
@@ -106,6 +114,8 @@ function CircleApp({
     );
   } else if (tab === 'today') {
     body = (
+      <>
+      <WelcomeCard />
       <TodayTab
         circle={circle}
         uid={user.uid}
@@ -115,6 +125,7 @@ function CircleApp({
         onOpenTab={setTab}
         initialView={todayView}
       />
+      </>
     );
   } else if (tab === 'cafe') {
     body = (
@@ -139,7 +150,7 @@ function CircleApp({
   }
 
   return (
-    <>
+    <GuideContext.Provider value={(section) => setGuide({ section })}>
       <main className="page stack">
         {profileError && <p className="error">{profileError}</p>}
         {data.status === 'ready' && (
@@ -159,8 +170,12 @@ function CircleApp({
             onAdd();
           }}
           onClose={() => setPanel(false)}
+          onHowToPlay={() => {
+            setPanel(false);
+            setGuide({});
+          }}
         />
       )}
-    </>
+    </GuideContext.Provider>
   );
 }

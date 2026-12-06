@@ -13,9 +13,10 @@ interface Props {
   onSelect: (id: string) => void;
   onAdd: () => void;
   onClose: () => void;
+  onHowToPlay: () => void;
 }
 
-export function CirclePanel({ user, circles, current, onSelect, onAdd, onClose }: Props) {
+export function CirclePanel({ user, circles, current, onSelect, onAdd, onClose, onHowToPlay }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -72,6 +73,9 @@ export function CirclePanel({ user, circles, current, onSelect, onAdd, onClose }
 
         <button type="button" className="btn btn-block" onClick={onAdd}>
           Start or join another circle
+        </button>
+        <button type="button" className="btn btn-ghost btn-block" onClick={onHowToPlay}>
+          How to play
         </button>
         <div className="row">
           <span className="muted small">Signed in as {user.displayName ?? user.email}</span>

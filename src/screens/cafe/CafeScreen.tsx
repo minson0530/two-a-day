@@ -1,4 +1,5 @@
 // My café: today's guests come in one at a time and order a word.
+import { GuideLink } from '../guide/GuideLink';
 import { useMemo, useState } from 'react';
 import type { CircleData } from '../../hooks/useCircleData';
 import { nameOf } from '../../hooks/useCircleData';
@@ -157,6 +158,7 @@ export function CafeScreen(props: CafeScreenProps) {
       <button type="button" className="link-btn" onClick={() => setSheet(true)}>
         Café upgrades
       </button>
+      <GuideLink to="cafe" />
     </div>
   );
 

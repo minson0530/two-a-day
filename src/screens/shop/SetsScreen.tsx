@@ -1,4 +1,5 @@
 // Theme sets (design 11-sets): progress on each theme, and the 100-coin bonus.
+import { GuideLink } from '../guide/GuideLink';
 import { useState } from 'react';
 import { shade } from '../../art/color';
 import { catalog, getTheme } from '../../content/catalog';
@@ -66,6 +67,10 @@ export function SetsScreen({ data, onBack, onSeeItems, onClaim }: Props) {
       {sets.map((p) => (
         <SetCard key={p.theme} p={p} busy={busy === p.theme} onClaim={() => claim(p)} onSeeItems={() => onSeeItems(p.theme)} />
       ))}
+
+      <p className="center">
+        <GuideLink to="sets" />
+      </p>
     </div>
   );
 }

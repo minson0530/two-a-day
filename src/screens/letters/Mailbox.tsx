@@ -1,4 +1,5 @@
 // The mailbox: letters from guests, newest first (design 9-mailbox).
+import { GuideLink } from '../guide/GuideLink';
 import { Character } from '../../art/Character';
 import { guestCharacterProps } from '../../art/look';
 import { getGuest } from '../../content/catalog';
@@ -69,6 +70,9 @@ export function Mailbox({ name, today, data, onOpen, onBack }: Props) {
         </ul>
       )}
       <p className="muted center small">Guests write to you at 50% affinity, then about once a week. Their letters use words you learned.</p>
+      <p className="center">
+        <GuideLink to="letters" />
+      </p>
     </div>
   );
 }

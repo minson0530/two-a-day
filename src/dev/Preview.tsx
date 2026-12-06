@@ -1,7 +1,7 @@
 // Dev-only: the real screens with sample data, to compare with design/.
 // /preview?screen=today | lookup | done | recipes | book | practice
 //   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done | me | me-new | shop (&taken=1) | cafe-book
-//   | street (&bricks=86, &members=2-6, &banner=1) | cafe-mail | cafe-letter | sets (&claimed=1)
+//   | street (&bricks=86, &members=2-6, &banner=1) | cafe-mail | cafe-letter | sets (&claimed=1) | guide (&section=friends) | welcome
 import { useState } from 'react';
 import type { CircleData } from '../hooks/useCircleData';
 import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
@@ -13,6 +13,9 @@ import { GuestBook } from '../screens/guests/GuestBook';
 import { StreetScreen } from '../screens/street/StreetScreen';
 import { NudgeBanner } from '../components/NudgeBanner';
 import { SetsScreen } from '../screens/shop/SetsScreen';
+import { GuideScreen } from '../screens/guide/GuideScreen';
+import { WelcomeCard } from '../screens/guide/WelcomeCard';
+import type { GuideId } from '../screens/guide/sections';
 import { Mailbox } from '../screens/letters/Mailbox';
 import { LetterView } from '../screens/letters/LetterView';
 import type { LetterDoc } from '../game/letters';
@@ -94,6 +97,20 @@ export default function Preview() {
   if (screen.startsWith('cafe')) return <CafePreview screen={screen} params={params} />;
   if (screen === 'shop' || screen === 'sets') return <ShopPreview taken={!!params.get('taken')} sets={screen === 'sets'} claimed={!!params.get('claimed')} />;
   if (screen === 'street') return <StreetPreview params={params} />;
+  if (screen === 'guide' || screen === 'welcome') {
+    return (
+      <>
+        <main className="page stack">
+          {screen === 'welcome' ? (
+            <WelcomeCard />
+          ) : (
+            <GuideScreen section={(params.get('section') as GuideId | null) ?? undefined} onBack={() => {}} />
+          )}
+        </main>
+        <TabBar tab="today" onChange={() => {}} />
+      </>
+    );
+  }
   if (screen.startsWith('me')) return <MePreview fresh={screen === 'me-new'} />;
   const data: CircleData =
     screen === 'done'
