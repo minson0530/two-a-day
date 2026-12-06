@@ -89,6 +89,8 @@ export interface Player {
   /** Café slot → item id (step 8). */
   cafe?: Record<string, string>;
   upgrades?: Upgrades;
+  /** Themes whose set bonus was claimed (SPEC 7b). */
+  claimedSets?: string[];
 }
 
 export interface Upgrades {

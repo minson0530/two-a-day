@@ -38,6 +38,16 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
 
+    function keepsClaimedSets() {
+      return request.resource.data.get('claimedSets', []) is list
+        && request.resource.data.get('claimedSets', []).hasAll(resource.data.get('claimedSets', []));
+    }
+
+    function claimsOneSet() {
+      return request.resource.data.get('claimedSets', []).size()
+        == resource.data.get('claimedSets', []).size() + 1;
+    }
+
     function validName(name) {
       return name is string && name.size() >= 1 && name.size() <= 40;
     }
@@ -112,11 +122,15 @@ service cloud.firestore {
           && request.resource.data.coins is int
           && request.resource.data.coins >= 0
           && request.resource.data.coins <= 60;
+        // Claiming a theme set's 100-coin bonus adds exactly one theme to
+        // claimedSets, which never shrinks, so each set pays out once.
         allow update: if isMember(cid)
           && me() == uid
           && request.resource.data.coins is int
           && request.resource.data.coins >= 0
-          && request.resource.data.coins - resource.data.coins <= 60;
+          && keepsClaimedSets()
+          && (request.resource.data.coins - resource.data.coins <= 60
+            || (request.resource.data.coins - resource.data.coins <= 100 && claimsOneSet()));
       }
 
       // ---- per-user docs: menu, guests, letters (<uid>__<id>) and days (<uid>__<day>)

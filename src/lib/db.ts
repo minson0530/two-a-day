@@ -257,6 +257,7 @@ function toPlayer(d: DocumentData): Player {
     ...(Array.isArray(d.unlockedAnimals) ? { unlockedAnimals: d.unlockedAnimals as string[] } : {}),
     ...(d.cafe && typeof d.cafe === 'object' ? { cafe: d.cafe as Record<string, string> } : {}),
     ...(d.upgrades && typeof d.upgrades === 'object' ? { upgrades: d.upgrades as Player['upgrades'] } : {}),
+    ...(Array.isArray(d.claimedSets) ? { claimedSets: d.claimedSets as string[] } : {}),
   };
 }
 
@@ -466,6 +467,19 @@ export async function buyUpgrade(cid: string, uid: string, key: UpgradeKey): Pro
     if (p.upgrades?.[key]) return;
     if (p.coins < price) throw new Error(`You need ${price - p.coins} more coins.`);
     tx.set(ref, { coins: p.coins - price, upgrades: { [key]: true } }, { merge: true });
+  });
+}
+
+/**
+ * Claim a complete theme set's bonus, once. The caller checks the set is
+ * complete; the rules only allow +100 with one new theme in claimedSets.
+ */
+export async function claimSet(cid: string, uid: string, theme: string): Promise<void> {
+  const ref = doc(db, 'circles', cid, 'players', uid);
+  await runTransaction(db, async (tx) => {
+    const p = toPlayer((await tx.get(ref)).data() ?? {});
+    if (p.claimedSets?.includes(theme)) return;
+    tx.set(ref, { coins: p.coins + COINS.themeSetBonus, claimedSets: arrayUnion(theme) }, { merge: true });
   });
 }
 

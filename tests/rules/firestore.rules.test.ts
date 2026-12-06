@@ -254,6 +254,23 @@ describe('circles/{cid}/players', () => {
   it("cannot edit someone else's player doc", async () => {
     await assertFails(updateDoc(doc(alice(), 'circles/c1/players/bob'), { coins: 0 }));
   });
+  it('a theme set bonus: +100 coins while adding one theme to claimedSets', async () => {
+    await assertSucceeds(
+      updateDoc(doc(bob(), 'circles/c1/players/bob'), { coins: increment(100), claimedSets: arrayUnion('paris') }),
+    );
+  });
+  it('a set bonus pays once, and claimedSets never shrinks', async () => {
+    await assertSucceeds(updateDoc(doc(bob(), 'circles/c1/players/bob'), { coins: increment(100), claimedSets: arrayUnion('paris') }));
+    // claiming paris again adds nothing, so +100 is too much
+    await assertFails(updateDoc(doc(bob(), 'circles/c1/players/bob'), { coins: increment(100), claimedSets: arrayUnion('paris') }));
+    await assertFails(updateDoc(doc(bob(), 'circles/c1/players/bob'), { claimedSets: [] }));
+  });
+  it('cannot claim more than 100, or two sets at once for 200', async () => {
+    await assertFails(updateDoc(doc(bob(), 'circles/c1/players/bob'), { coins: increment(101), claimedSets: arrayUnion('kenya') }));
+    await assertFails(
+      updateDoc(doc(bob(), 'circles/c1/players/bob'), { coins: increment(200), claimedSets: arrayUnion('kenya', 'korean') }),
+    );
+  });
 });
 
 // ---------------------------------------------------------------------------
