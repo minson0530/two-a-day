@@ -16,7 +16,7 @@ const TABS: { id: Tab; label: string; icon: ReactNode }[] = [
   { id: 'street', label: 'Street', icon: icon(<><path d="M3 20V10l5-5 5 5v10M13 20v-7l4-4 4 4v7M3 20h18" /></>) },
 ];
 
-export function TabBar({ tab, onChange }: { tab: Tab; onChange: (t: Tab) => void }) {
+export function TabBar({ tab, onChange, dots }: { tab: Tab; onChange: (t: Tab) => void; dots?: Partial<Record<Tab, boolean>> }) {
   return (
     <nav className="tabbar" aria-label="Sections">
       <div className="tabbar-inner" role="tablist">
@@ -28,7 +28,10 @@ export function TabBar({ tab, onChange }: { tab: Tab; onChange: (t: Tab) => void
             className="tab"
             onClick={() => onChange(t.id)}
           >
-            {t.icon}
+            <span className="tab-icon-wrap">
+              {t.icon}
+              {dots?.[t.id] && <span className="tab-dot" aria-label="new" />}
+            </span>
             <span>{t.label}</span>
           </button>
         ))}

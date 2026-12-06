@@ -1,7 +1,7 @@
 // Dev-only: the real screens with sample data, to compare with design/.
 // /preview?screen=today | lookup | done | recipes | book | practice
 //   | cafe (&level=1-5, &test=1) | cafe-quiet | cafe-done | me | me-new | shop (&taken=1) | cafe-book
-//   | street (&bricks=86, &members=2-6, &banner=1)
+//   | street (&bricks=86, &members=2-6, &banner=1) | cafe-mail | cafe-letter
 import { useState } from 'react';
 import type { CircleData } from '../hooks/useCircleData';
 import { TodayScreen, type TodayView } from '../screens/today/TodayScreen';
@@ -12,6 +12,9 @@ import { ShopScreen } from '../screens/shop/ShopScreen';
 import { GuestBook } from '../screens/guests/GuestBook';
 import { StreetScreen } from '../screens/street/StreetScreen';
 import { NudgeBanner } from '../components/NudgeBanner';
+import { Mailbox } from '../screens/letters/Mailbox';
+import { LetterView } from '../screens/letters/LetterView';
+import type { LetterDoc } from '../game/letters';
 import { catalog } from '../content/catalog';
 import { computeServe, seatsOf } from '../screens/cafe/context';
 import { bookEntries } from '../game/today';
@@ -133,6 +136,19 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
       : {}) as Record<string, string>,
   }));
   const [book, setBook] = useState(screen === 'cafe-book');
+  const L = (letterId: string, guestId: string, templateId: string, words: LetterDoc['words'], day: string, read: boolean): LetterDoc => ({
+    letterId, uid: 'min', guestId, templateId, words, day, read,
+  });
+  const [letters, setLetters] = useState<LetterDoc[]>(() => [
+    L('gigi-' + TODAY, 'gigi', 'secret-recipe', { adj: 'ubiquitous', noun: 'serendipity', verb: 'strum' }, TODAY, false),
+    L('bruno-best', 'bruno', 'best-friend', { adj: 'meticulous', noun: 'candor', verb: 'strum' }, TODAY, false),
+    L('pip-2026-11-30', 'pip', 'first-snow', { adj: 'wistful', adv: 'ruefully' }, '2026-11-30', true),
+    L('olive-2026-11-29', 'olive', 'book-club', { noun: 'serendipity', adj: 'ephemeral' }, '2026-11-29', true),
+    L('bruno-2026-11-26', 'bruno', 'warm-cup', { adj: 'resilient', noun: 'candor' }, '2026-11-26', true),
+  ]);
+  const [mail, setMail] = useState<{ letterId?: string } | null>(() =>
+    screen === 'cafe-mail' ? {} : screen === 'cafe-letter' ? { letterId: 'gigi-' + TODAY } : null,
+  );
   const level = Number(params.get('level') ?? 2);
   const guests: CafeDay['guests'] = [
     { guestId: 'bruno', wid: 'candid', kind: 'review' },
@@ -170,7 +186,38 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
           { id: 'min__ella', uid: 'min', guestId: 'ella', visits: 1, affinity: 4, stage: 'stranger', lastVisitDay: TODAY },
         ],
     player,
+    words: [
+      ...DATA.words,
+      w('strum', 'sis', '2026-11-28', 'verb', 'to play a guitar by moving your fingers across the strings', 'He strummed a song.'),
+      w('candor', 'sis', '2026-11-28', 'noun', 'the quality of being open and honest', 'I like her candor.'),
+      w('ruefully', 'sis', '2026-11-28', 'adverb', 'in a way that shows you feel sorry', 'He smiled ruefully.'),
+    ],
+    letters,
   };
+  if (mail) {
+    const letter = mail.letterId ? letters.find((l) => l.letterId === mail.letterId) : undefined;
+    return (
+      <>
+        <main className="page stack">
+          {letter ? (
+            <LetterView letter={letter} name="Min" today={TODAY} data={data} onBack={() => setMail({})} onOpenInBook={() => {}} />
+          ) : (
+            <Mailbox
+              name="Min"
+              today={TODAY}
+              data={data}
+              onBack={() => setMail(null)}
+              onOpen={(l) => {
+                setMail({ letterId: l.letterId });
+                setLetters((ls) => ls.map((x) => (x.letterId === l.letterId ? { ...x, read: true } : x)));
+              }}
+            />
+          )}
+        </main>
+        <TabBar tab="cafe" onChange={() => {}} dots={{ cafe: letters.some((l) => !l.read) }} />
+      </>
+    );
+  }
   if (book) {
     return (
       <>
@@ -207,9 +254,10 @@ function CafePreview({ screen, params }: { screen: string; params: URLSearchPara
           }
  onGoToday={() => {}}
           onOpenGuestBook={() => setBook(true)}
+          onOpenMailbox={() => setMail({})}
         />
       </main>
-      <TabBar tab="cafe" onChange={() => {}} />
+      <TabBar tab="cafe" onChange={() => {}} dots={{ cafe: letters.some((l) => !l.read) }} />
     </>
   );
 }

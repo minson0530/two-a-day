@@ -9,7 +9,7 @@ import { seededRng } from '../../game/random';
 import { myWordsOn, streakAfterPost, studyReward } from '../../game/today';
 import { deleteWord, postWord, studyWord } from '../../lib/db';
 import { friendlyError } from '../../lib/errors';
-import { TodayScreen } from './TodayScreen';
+import { TodayScreen, type TodayView } from './TodayScreen';
 import type { WordDraft } from './AddWord';
 
 interface Props {
@@ -19,9 +19,10 @@ interface Props {
   data: CircleData;
   onOpenCircle: () => void;
   onOpenTab: (t: Tab) => void;
+  initialView?: TodayView;
 }
 
-export function TodayTab({ circle, uid, today, data, onOpenCircle, onOpenTab }: Props) {
+export function TodayTab({ circle, uid, today, data, onOpenCircle, onOpenTab, initialView }: Props) {
   async function onPost(draft: WordDraft) {
     try {
       const bank = await loadWordBank();
@@ -56,6 +57,7 @@ export function TodayTab({ circle, uid, today, data, onOpenCircle, onOpenTab }: 
       onPost={onPost}
       onStudy={onStudy}
       onDelete={(wid) => deleteWord(circle.id, uid, wid)}
+      initialView={initialView}
     />
   );
 }

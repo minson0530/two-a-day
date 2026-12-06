@@ -13,11 +13,13 @@ interface Props {
   uid: string;
   onBack: () => void;
   onPractice: (entries: BookEntry[]) => void;
+  /** Start with this search (from "Open in recipe book" on a letter). */
+  initialQuery?: string;
 }
 
-export function RecipeBook({ data, uid, onBack, onPractice }: Props) {
+export function RecipeBook({ data, uid, onBack, onPractice, initialQuery }: Props) {
   const [filterId, setFilterId] = useState<string>('all');
-  const [q, setQ] = useState('');
+  const [q, setQ] = useState(initialQuery ?? '');
 
   const all = bookEntries(data.words, data.menu, data.answers);
   const mastered = all.filter((e) => e.mastered).length;

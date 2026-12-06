@@ -2816,3 +2816,281 @@ button.street-person:active {
   line-height: 1;
   cursor: pointer;
 }
+
+/* Header icon buttons (café: mailbox, guest book) and the Café tab dot */
+
+.icon-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--coral-dark);
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 2px solid var(--page);
+  border-radius: 999px;
+  background: #e0613f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+
+.tab-icon-wrap {
+  position: relative;
+  line-height: 0;
+}
+
+.tab-dot {
+  position: absolute;
+  top: -3px;
+  right: -6px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  background: #e0613f;
+}
+
+/* Mailbox */
+
+.mailbox-art {
+  width: 46px;
+  height: 46px;
+  flex: none;
+}
+
+.letter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.letter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px 12px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.letter-row.unread {
+  border-color: #fbcfc2;
+  background: #fffaf3;
+  box-shadow: 0 4px 0 #f6cbbd;
+}
+
+.letter-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.letter-row.unread .letter-dot {
+  background: #e0613f;
+}
+
+.letter-face {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fdeedd;
+  overflow: hidden;
+}
+
+.letter-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.letter-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.letter-from {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.letter-date {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.letter-preview {
+  overflow: hidden;
+  font-family: var(--font-letter);
+  font-size: 18px;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+}
+
+.letter-stage {
+  color: #c2416b;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* Reading a letter */
+
+.letter-heart {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fde2e8;
+  color: #c2416b;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.letter-paper {
+  position: relative;
+  padding: 26px 22px 22px;
+  border-radius: 24px;
+  background: #fffdf8;
+  box-shadow: 0 5px 0 #ead6c2;
+  border: 1px solid #f1e6d8;
+  font-family: var(--font-letter);
+  font-size: 21px;
+  /* ruled lines, one per text line */
+  --rule: 34px;
+  line-height: var(--rule);
+}
+
+.letter-line {
+  margin: 0;
+  padding-right: 4px;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--rule) - 1px), #ece3d6 calc(var(--rule) - 1px), #ece3d6 var(--rule));
+}
+
+.letter-line:first-of-type {
+  padding-right: 76px;
+}
+
+.letter-line.sign {
+  text-align: right;
+}
+
+.letter-stamp {
+  position: absolute;
+  top: -14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 74px;
+  border: 3px dashed #f0a830;
+  border-radius: 8px;
+  background: #fffaf0;
+  transform: rotate(6deg);
+  overflow: hidden;
+}
+
+.letter-word {
+  display: inline;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-color: #ff7a59;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: none;
+  cursor: pointer;
+}
+
+.letter-word.picked {
+  background: #ffe3da;
+}
+
+.letter-meaning {
+  position: relative;
+  padding: 16px 18px;
+  border: 2px solid #fbcfc2;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 4px 0 #f6cbbd;
+}
+
+.letter-meaning::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-top: 2px solid #fbcfc2;
+  border-left: 2px solid #fbcfc2;
+  background: var(--card);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.letter-meaning p {
+  margin: 6px 0 8px;
+}
+
+.letter-meaning-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.letter-meaning-word {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 24px;
+}
+
+.letter-open-book {
+  color: #e0613f;
+  font-weight: 800;
+  text-decoration: underline;
+}

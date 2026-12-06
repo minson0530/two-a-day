@@ -16,7 +16,11 @@ import { RecipeBook } from '../book/RecipeBook';
 import { Practice } from '../book/Practice';
 import type { Entry } from '../../lib/dictionary';
 
-export type TodayView = { kind: 'home' } | { kind: 'recipes' } | { kind: 'book' } | { kind: 'practice'; entries: BookEntry[] };
+export type TodayView =
+  | { kind: 'home' }
+  | { kind: 'recipes' }
+  | { kind: 'book'; q?: string }
+  | { kind: 'practice'; entries: BookEntry[] };
 
 export interface TodayProps {
   circleName: string;
@@ -30,7 +34,7 @@ export interface TodayProps {
   onStudy: (wid: string) => Promise<number>;
   /** Delete one of your own words. */
   onDelete: (wid: string) => Promise<void>;
-  /** Dev preview only. */
+  /** Where to start: the dev preview, or the recipe book from a letter. */
   initialView?: TodayView;
   previewLookup?: { query: string; entries: Entry[] };
 }
@@ -45,7 +49,13 @@ export function TodayScreen(props: TodayProps) {
   }
   if (view.kind === 'book') {
     return (
-      <RecipeBook data={data} uid={uid} onBack={home} onPractice={(entries) => setView({ kind: 'practice', entries })} />
+      <RecipeBook
+        data={data}
+        uid={uid}
+        onBack={home}
+        onPractice={(entries) => setView({ kind: 'practice', entries })}
+        initialQuery={view.q}
+      />
     );
   }
   if (view.kind === 'practice') {

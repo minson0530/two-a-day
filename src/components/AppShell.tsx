@@ -8,6 +8,7 @@ import type { Circle } from '../lib/types';
 import { CircleSetup } from './CircleSetup';
 import { CirclePanel } from './CirclePanel';
 import { TabBar, type Tab } from './TabBar';
+import type { TodayView } from '../screens/today/TodayScreen';
 import { UserMenu } from './UserMenu';
 import { Spinner } from './ui';
 import { TodayTab } from '../screens/today/TodayTab';
@@ -83,7 +84,13 @@ function CircleApp({
   onAdd: () => void;
   profileError?: string;
 }) {
-  const [tab, setTab] = useState<Tab>('today');
+  const [tab, setTabState] = useState<Tab>('today');
+  // Set when another tab sends you to a Today view (a letter's "Open in recipe book").
+  const [todayView, setTodayView] = useState<TodayView>();
+  const setTab = (t: Tab) => {
+    setTodayView(undefined);
+    setTabState(t);
+  };
   const [panel, setPanel] = useState(false);
   const data = useCircleData(circle, user.uid);
   const today = useToday();
@@ -106,10 +113,23 @@ function CircleApp({
         data={data}
         onOpenCircle={() => setPanel(true)}
         onOpenTab={setTab}
+        initialView={todayView}
       />
     );
   } else if (tab === 'cafe') {
-    body = <CafeTab circle={circle} uid={user.uid} today={today} data={data} onGoToday={() => setTab('today')} />;
+    body = (
+      <CafeTab
+        circle={circle}
+        uid={user.uid}
+        today={today}
+        data={data}
+        onGoToday={() => setTab('today')}
+        onOpenInBook={(word) => {
+          setTabState('today');
+          setTodayView({ kind: 'book', q: word });
+        }}
+      />
+    );
   } else if (tab === 'shop') {
     body = <ShopTab circle={circle} uid={user.uid} today={today} data={data} />;
   } else if (tab === 'me') {
@@ -127,7 +147,7 @@ function CircleApp({
         )}
         {body}
       </main>
-      <TabBar tab={tab} onChange={setTab} />
+      <TabBar tab={tab} onChange={setTab} dots={{ cafe: data.letters.some((l) => !l.read) }} />
       {panel && (
         <CirclePanel
           user={user}

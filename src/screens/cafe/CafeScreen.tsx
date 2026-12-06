@@ -34,6 +34,7 @@ export interface CafeScreenProps {
   onPlace: (slot: Slot, itemId: string | null) => Promise<void>;
   onGoToday: () => void;
   onOpenGuestBook: () => void;
+  onOpenMailbox: () => void;
 }
 
 /** One guest's turn: the question as asked, and the result once saved. */
@@ -59,7 +60,8 @@ interface Helps {
 const NO_HELP: Helps = { example: false, jar: false, retried: false, ruledOut: [] };
 
 export function CafeScreen(props: CafeScreenProps) {
-  const { uid, seed, today, data, day, onServe, onUseUpgrade, onBuy, onPlace, onGoToday, onOpenGuestBook } = props;
+  const { uid, seed, today, data, day, onServe, onUseUpgrade, onBuy, onPlace, onGoToday, onOpenGuestBook, onOpenMailbox } = props;
+  const unread = data.letters.filter((l) => !l.read).length;
   const [decorating, setDecorating] = useState(false);
   const [turn, setTurn] = useState<Turn | null>(null);
   const [helps, setHelps] = useState<Helps>(NO_HELP);
@@ -121,9 +123,26 @@ export function CafeScreen(props: CafeScreenProps) {
       </div>
       <div className="pills">
         {!decorating && (
-          <button type="button" className="btn btn-small" onClick={onOpenGuestBook}>
-            Guest book
-          </button>
+          <>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={onOpenMailbox}
+              aria-label={unread ? `Mailbox, ${unread} new ${unread === 1 ? 'letter' : 'letters'}` : 'Mailbox'}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
+                <path d="m4 7.5 8 6 8-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
+              </svg>
+              {unread > 0 && <span className="icon-badge">{unread}</span>}
+            </button>
+            <button type="button" className="icon-btn" onClick={onOpenGuestBook} aria-label="Guest book">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
+                <path d="M9 9h6M9 13h6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+              </svg>
+            </button>
+          </>
         )}
         <CoinPill coins={data.player.coins} />
       </div>

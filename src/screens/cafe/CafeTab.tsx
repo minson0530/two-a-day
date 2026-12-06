@@ -4,12 +4,14 @@ import { useEffect, useMemo, useState } from 'react';
 import type { CircleData } from '../../hooks/useCircleData';
 import { useCafeDay } from '../../hooks/useCafeDay';
 import { buildGuestList } from '../../game/guests';
-import { buyUpgrade, markDayUpgrade, placeItem, saveServe, startCafeDay } from '../../lib/db';
+import { buyUpgrade, markDayUpgrade, markLetterRead, placeItem, saveServe, startCafeDay } from '../../lib/db';
 import { friendlyError } from '../../lib/errors';
 import type { Circle } from '../../lib/types';
 import { Spinner } from '../../components/ui';
 import { CafeScreen } from './CafeScreen';
 import { GuestBook } from '../guests/GuestBook';
+import { Mailbox } from '../letters/Mailbox';
+import { LetterView } from '../letters/LetterView';
 import { nameOf } from '../../hooks/useCircleData';
 import { computeServe, poolFor, seatsOf, type Seat } from './context';
 
@@ -19,13 +21,16 @@ interface Props {
   today: string;
   data: CircleData;
   onGoToday: () => void;
+  /** Open the recipe book searched for this word. */
+  onOpenInBook: (word: string) => void;
 }
 
-export function CafeTab({ circle, uid, today, data, onGoToday }: Props) {
+export function CafeTab({ circle, uid, today, data, onGoToday, onOpenInBook }: Props) {
   const cid = circle.id;
   const dayState = useCafeDay(cid, uid, today);
   const [error, setError] = useState<string>();
   const [book, setBook] = useState(false);
+  const [mail, setMail] = useState<{ letterId?: string } | null>(null);
   const ready = dayState.status === 'ready';
   const saved = ready ? dayState.day : null;
 
@@ -53,6 +58,35 @@ export function CafeTab({ circle, uid, today, data, onGoToday }: Props) {
       setError(friendlyError(err, 'We couldn’t open your café. Please try again.')),
     );
   }, [plan, cid, uid, today]);
+
+  if (mail) {
+    const myName = nameOf(data.members, uid);
+    const letter = mail.letterId ? data.letters.find((l) => l.letterId === mail.letterId) : undefined;
+    if (letter) {
+      return (
+        <LetterView
+          letter={letter}
+          name={myName}
+          today={today}
+          data={data}
+          onBack={() => setMail({})}
+          onOpenInBook={onOpenInBook}
+        />
+      );
+    }
+    return (
+      <Mailbox
+        name={myName}
+        today={today}
+        data={data}
+        onBack={() => setMail(null)}
+        onOpen={(l) => {
+          setMail({ letterId: l.letterId });
+          if (!l.read) markLetterRead(cid, uid, l.letterId).catch(() => {});
+        }}
+      />
+    );
+  }
 
   if (book) {
     return <GuestBook cafeName={`${nameOf(data.members, uid)}’s Café`} today={today} data={data} onBack={() => setBook(false)} />;
@@ -109,6 +143,7 @@ export function CafeTab({ circle, uid, today, data, onGoToday }: Props) {
       }}
       onGoToday={onGoToday}
       onOpenGuestBook={() => setBook(true)}
+      onOpenMailbox={() => setMail({})}
     />
   );
 }
