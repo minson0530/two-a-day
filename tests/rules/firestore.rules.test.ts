@@ -323,6 +323,21 @@ describe('circles/{cid}/unique (One of a kind)', () => {
   });
 });
 
+describe('circles/{cid}/letters', () => {
+  const letter = (uid: string) => ({ uid, guestId: 'gigi', templateId: 'warm-cup', words: { adj: 'w1' }, day: '2026-12-06', read: false });
+  it('a member writes and reads their own letters, and marks them read', async () => {
+    await assertSucceeds(setDoc(doc(bob(), 'circles/c1/letters/bob__gigi-2026-12-06'), letter('bob')));
+    await assertSucceeds(updateDoc(doc(bob(), 'circles/c1/letters/bob__gigi-2026-12-06'), { read: true }));
+    await assertSucceeds(getDocs(query(collection(bob(), 'circles/c1/letters'), where('uid', '==', 'bob'))));
+  });
+  it('cannot write letters for someone else; non-members cannot read', async () => {
+    await assertFails(setDoc(doc(bob(), 'circles/c1/letters/alice__gigi-2026-12-06'), letter('alice')));
+    await assertFails(setDoc(doc(bob(), 'circles/c1/letters/bob__gigi-2026-12-06'), letter('alice')));
+    await assertFails(setDoc(doc(carol(), 'circles/c1/letters/carol__gigi-2026-12-06'), letter('carol')));
+    await assertFails(getDocs(collection(carol(), 'circles/c1/letters')));
+  });
+});
+
 describe('circles/{cid}/nudges (café street)', () => {
   const nudge = (from: string, to: string, extra = {}) => ({ from, to, day: '2026-12-02', at: serverTimestamp(), ...extra });
   it('a member can nudge another member, and again on a later day', async () => {

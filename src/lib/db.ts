@@ -25,6 +25,7 @@ import { db } from './firebase';
 import { generateInviteCode, isValidInviteCode, normalizeInviteCode } from './code';
 import { COINS, UPGRADES } from '../game/config';
 import type { StreakUpdate } from '../game/today';
+import type { LetterDoc } from '../game/letters';
 import type { DictSource, Sense } from './dictionary';
 import type {
   Answer,
@@ -597,4 +598,45 @@ export async function clearNudges(cid: string, nudges: readonly Nudge[]): Promis
   const batch = writeBatch(db);
   for (const n of nudges) batch.delete(doc(db, 'circles', cid, 'nudges', `${n.from}__${n.to}`));
   await batch.commit();
+}
+
+// ---------------------------------------------------------------------------
+// Guest letters: circles/{cid}/letters/{uid}__{letterId}
+
+export function watchMyLetters(cid: string, uid: string, onData: (letters: LetterDoc[]) => void, onError: OnError): Unsub {
+  const q = query(collection(db, 'circles', cid, 'letters'), where('uid', '==', uid));
+  return onSnapshot(
+    q,
+    (s) =>
+      onData(
+        s.docs.map((d) => {
+          const x = d.data();
+          return {
+            letterId: d.id.split('__')[1] ?? d.id,
+            uid: String(x.uid ?? ''),
+            guestId: String(x.guestId ?? ''),
+            templateId: String(x.templateId ?? ''),
+            words: (x.words ?? {}) as LetterDoc['words'],
+            day: String(x.day ?? ''),
+            read: x.read === true,
+          };
+        }),
+      ),
+    onError,
+  );
+}
+
+/** Deliver new letters. Ids are deterministic, so a repeat write (two tabs) changes nothing. */
+export async function deliverLetters(cid: string, letters: readonly LetterDoc[]): Promise<void> {
+  if (letters.length === 0) return;
+  const batch = writeBatch(db);
+  for (const l of letters) {
+    const { letterId, ...data } = l;
+    batch.set(doc(db, 'circles', cid, 'letters', `${l.uid}__${letterId}`), data);
+  }
+  await batch.commit();
+}
+
+export async function markLetterRead(cid: string, uid: string, letterId: string): Promise<void> {
+  await updateDoc(doc(db, 'circles', cid, 'letters', `${uid}__${letterId}`), { read: true });
 }

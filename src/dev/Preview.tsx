@@ -68,6 +68,7 @@ const DATA: CircleData = {
     { uid: 'sis', name: 'Sis', shortName: 'Sis', photoURL: null },
   ],
   nudges: [{ from: 'sis', to: 'min', day: TODAY }],
+  letters: [],
 };
 
 export default function Preview() {

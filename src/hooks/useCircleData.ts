@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { getMembers, watchMyAnswers, watchMyGuests, watchMyMenu, watchNudges, watchPlayers, watchWords } from '../lib/db';
+import { getMembers, watchMyAnswers, watchMyGuests, watchMyLetters, watchMyMenu, watchNudges, watchPlayers, watchWords } from '../lib/db';
+import type { LetterDoc } from '../game/letters';
 import { friendlyError } from '../lib/errors';
 import {
   EMPTY_PLAYER,
@@ -29,6 +30,8 @@ export interface CircleData {
   members: Member[];
   /** Every nudge in the circle (the street shows sent ones, the banner received ones). */
   nudges: Nudge[];
+  /** This user's letters from guests. */
+  letters: LetterDoc[];
 }
 
 export const EMPTY_CIRCLE_DATA: CircleData = {
@@ -41,6 +44,7 @@ export const EMPTY_CIRCLE_DATA: CircleData = {
   players: {},
   members: [],
   nudges: [],
+  letters: [],
 };
 
 export function useCircleData(circle: Circle, uid: string): CircleData {
@@ -51,6 +55,7 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
   const [players, setPlayers] = useState<Record<string, Player> | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
   const [nudges, setNudges] = useState<Nudge[]>([]);
+  const [letters, setLetters] = useState<LetterDoc[] | null>(null);
   const [error, setError] = useState<string>();
 
   const cid = circle.id;
@@ -62,6 +67,7 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
     setAnswers(null);
     setGuests(null);
     setPlayers(null);
+    setLetters(null);
     setError(undefined);
     const fail = (err: unknown) => setError(friendlyError(err, 'We couldn’t load your circle. Please try again.'));
     const subs = [
@@ -72,6 +78,7 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
       watchPlayers(cid, setPlayers, fail),
       // Nudges are a nice-to-have: an error here shouldn't block the app.
       watchNudges(cid, setNudges, () => setNudges([])),
+      watchMyLetters(cid, uid, setLetters, fail),
     ];
     return () => subs.forEach((u) => u());
   }, [cid, uid]);
@@ -88,7 +95,8 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
     };
   }, [memberKey]);
 
-  const loading = words === null || menu === null || answers === null || guests === null || players === null;
+  const loading =
+    words === null || menu === null || answers === null || guests === null || players === null || letters === null;
   return {
     status: error ? 'error' : loading ? 'loading' : 'ready',
     error,
@@ -100,6 +108,7 @@ export function useCircleData(circle: Circle, uid: string): CircleData {
     players: players ?? {},
     members,
     nudges,
+    letters: letters ?? [],
   };
 }
 

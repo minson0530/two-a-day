@@ -3,6 +3,7 @@ import type { User } from 'firebase/auth';
 import { useCircles } from '../hooks/useCircles';
 import { useCircleData } from '../hooks/useCircleData';
 import { useToday } from '../hooks/useToday';
+import { useLetterDelivery } from '../hooks/useLetterDelivery';
 import type { Circle } from '../lib/types';
 import { CircleSetup } from './CircleSetup';
 import { CirclePanel } from './CirclePanel';
@@ -86,6 +87,7 @@ function CircleApp({
   const [panel, setPanel] = useState(false);
   const data = useCircleData(circle, user.uid);
   const today = useToday();
+  useLetterDelivery(circle.id, user.uid, today, data);
 
   let body;
   if (data.status === 'loading') body = <Spinner label="Opening your café…" />;

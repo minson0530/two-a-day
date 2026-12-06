@@ -119,7 +119,7 @@ service cloud.firestore {
           && request.resource.data.coins - resource.data.coins <= 60;
       }
 
-      // ---- per-user docs: menu, guests (<uid>__<id>) and days (<uid>__<day>)
+      // ---- per-user docs: menu, guests, letters (<uid>__<id>) and days (<uid>__<day>)
 
       match /menu/{mid} {
         allow read: if isMember(cid);
@@ -131,6 +131,12 @@ service cloud.firestore {
         allow read: if isMember(cid);
         allow create, update: if isMember(cid) && ownsId(gid) && request.resource.data.uid == me();
         allow delete: if isMember(cid) && ownsId(gid);
+      }
+
+      match /letters/{lid} {
+        allow read: if isMember(cid);
+        allow create, update: if isMember(cid) && ownsId(lid) && request.resource.data.uid == me();
+        allow delete: if isMember(cid) && ownsId(lid);
       }
 
       match /days/{did} {
