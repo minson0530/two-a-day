@@ -53,7 +53,15 @@ export const GuestSchema = z
   })
   .strict();
 
-export const LetterSchema = z.object({ id, text: z.string().min(1) }).strict();
+export const LETTER_SLOTS = ['noun', 'verb', 'adj', 'adv'] as const;
+export const LetterSchema = z
+  .object({
+    id,
+    slots: z.array(z.enum(LETTER_SLOTS)).min(1),
+    text: z.string().min(1),
+    trigger: z.literal('bestFriend').optional(),
+  })
+  .strict();
 
 const SHAPES_BY_KIND = {
   furniture: FURNITURE_SHAPES as readonly string[],
@@ -84,6 +92,17 @@ export const CatalogSchema = z
     dupes(cat.items, 'items');
     dupes(cat.guests, 'guests');
     dupes(cat.letters, 'letters');
+
+    // Each template uses exactly its listed slots, once each, plus {name} and {guest}.
+    cat.letters.forEach((l, i) => {
+      const used = [...l.text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!);
+      const word = used.filter((u) => u !== 'name' && u !== 'guest');
+      if (!used.includes('name') || !used.includes('guest')) issue(['letters', i, 'text'], 'needs {name} and {guest}');
+      const unknown = used.filter((u) => !['name', 'guest', ...LETTER_SLOTS].includes(u));
+      if (unknown.length) issue(['letters', i, 'text'], `unknown slot {${unknown[0]}}`);
+      if (new Set(word).size !== word.length) issue(['letters', i, 'text'], 'a word slot is used twice');
+      if ([...word].sort().join() !== [...l.slots].sort().join()) issue(['letters', i, 'slots'], 'slots do not match the text');
+    });
 
     const themes = new Set(cat.themes.map((t) => t.id));
     const items = new Map(cat.items.map((i) => [i.id, i]));

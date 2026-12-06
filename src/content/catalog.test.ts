@@ -61,3 +61,18 @@ describe('catalog helpers', () => {
     expect(guestLikes(leo, getItem('basic-beret')!)).toBe(false);
   });
 });
+
+describe('letter templates', () => {
+  it('has the provided templates, one of them for best friends', () => {
+    expect(catalog.letters.length).toBeGreaterThanOrEqual(20);
+    expect(catalog.letters.filter((l) => l.trigger === 'bestFriend').map((l) => l.id)).toEqual(['best-friend']);
+  });
+
+  it('catches a template whose slots do not match its text', () => {
+    const bad = structuredClone(catalog);
+    bad.letters[0]!.slots = ['verb'];
+    bad.letters[1]!.text = 'Dear {name}, {adj} {adj}. {guest}';
+    const issues = CatalogSchema.safeParse(bad).error?.issues.map((i) => i.message) ?? [];
+    expect(issues).toEqual(expect.arrayContaining(['slots do not match the text', 'a word slot is used twice']));
+  });
+});

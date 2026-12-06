@@ -1,5 +1,111 @@
-[
-  { "id": "hello", "text": "Dear {name},\nYour café is so {adj} today! I saw a {noun} by the window and smiled.\n— {guest}" },
-  { "id": "thanks", "text": "Dear {name},\nThank you for the drink. You {verb} every cup with care. I will come back soon.\n— {guest}" },
-  { "id": "weather", "text": "Dear {name},\nIt was {adj} outside, but your café was warm. Can I have a {noun} next time?\n— {guest}" }
-]
+{
+  "_rules": {
+    "slots": "{name} = the player. {guest} = the guest's name. {noun}, {verb}, {adj}, {adv} = words from the player's recipe book with that part of speech, studied by the player, preferring Learning words over Mastered ones.",
+    "grammar": "{verb} is always the base form (after 'to', 'can', 'will' or 'let's'). {adj} never follows 'a' or 'an'. {noun} sits where an abstract or a plural-free noun reads fine. {adv} ends a clause.",
+    "fill": "Fill every slot in one letter with different words. If the player has no word for a slot's part of speech, pick another template. Underline each filled word; tapping it shows its meaning.",
+    "repeat": "Do not send the same template to the same player twice within 30 days."
+  },
+  "templates": [
+    {
+      "id": "warm-cup",
+      "slots": ["adj", "noun"],
+      "text": "Dear {name},\nThank you for the warm cup today. Your café always feels so {adj} when I walk in. I sat by the window and thought about {noun} for a long time.\nSee you soon,\n{guest}"
+    },
+    {
+      "id": "long-walk",
+      "slots": ["adv", "verb", "adj"],
+      "text": "Dear {name},\nI walked to your café {adv} this morning. I wanted to {verb} a little before work. The cake was so {adj} that I ate it in two bites!\nYour friend,\n{guest}"
+    },
+    {
+      "id": "rainy-day",
+      "slots": ["noun", "adj"],
+      "text": "Dear {name},\nIt rained all day here, but I did not mind. Your café was full of {noun}, and the music was soft. Everything felt {adj} and calm.\nWith love,\n{guest}"
+    },
+    {
+      "id": "new-word",
+      "slots": ["noun", "verb"],
+      "text": "Dear {name},\nToday I learned the word \"{noun}\" from a friend. I want to use it every day! Maybe next time we can {verb} together after your café closes.\nHugs,\n{guest}"
+    },
+    {
+      "id": "best-seat",
+      "slots": ["adj", "adv", "noun"],
+      "text": "Dear {name},\nI love the seat in the corner. It is quiet and {adj}. I drank my tea {adv} and watched the street. You give me so much {noun}.\nThank you,\n{guest}"
+    },
+    {
+      "id": "busy-week",
+      "slots": ["adj", "verb"],
+      "text": "Dear {name},\nThis week was busy, and I felt a little {adj}. Your café helped me slow down. Next week, I will {verb} more and worry less.\nTake care,\n{guest}"
+    },
+    {
+      "id": "travel-story",
+      "slots": ["noun", "adj", "adv"],
+      "text": "Dear {name},\nI went on a short trip, but I missed your café. Everywhere I went, people talked about {noun}. The trip was {adj}, but I came home {adv}.\nSee you tomorrow,\n{guest}"
+    },
+    {
+      "id": "birthday",
+      "slots": ["adj", "verb"],
+      "text": "Dear {name},\nYesterday was my birthday! My friends made it so {adj}. Can we {verb} at your café next week to celebrate again?\nYour happy friend,\n{guest}"
+    },
+    {
+      "id": "garden-note",
+      "slots": ["noun", "adv"],
+      "text": "Dear {name},\nI picked some flowers on my way to you. They reminded me of {noun}. I put them on your counter {adv}, so I hope you found them.\nLove,\n{guest}"
+    },
+    {
+      "id": "secret-recipe",
+      "slots": ["adj", "noun", "verb"],
+      "text": "Dear {name},\nWhat is in your secret recipe? It tastes so {adj}. My grandma says the secret is always {noun}. Maybe one day you can {verb} it for me.\nCurious,\n{guest}"
+    },
+    {
+      "id": "first-snow",
+      "slots": ["adj", "adv"],
+      "text": "Dear {name},\nThe first snow fell today. The whole street looked {adj} and white. I walked to your café {adv}, so I would not slip.\nStay warm,\n{guest}"
+    },
+    {
+      "id": "thank-you-help",
+      "slots": ["verb", "noun"],
+      "text": "Dear {name},\nThank you for listening to me last time. You helped me {verb} again. Now there is more {noun} in my life, and I wanted you to know.\nGratefully,\n{guest}"
+    },
+    {
+      "id": "music-night",
+      "slots": ["adj", "verb", "adv"],
+      "text": "Dear {name},\nSomeone played the piano at your café tonight. It sounded so {adj}. Everyone stopped to {verb} and listen. I clapped {adv} at the end.\nYour music friend,\n{guest}"
+    },
+    {
+      "id": "book-club",
+      "slots": ["noun", "adj"],
+      "text": "Dear {name},\nI finished a book about {noun}. The ending was so {adj} that I read it twice. I will bring it next time so you can read it too.\nHappy reading,\n{guest}"
+    },
+    {
+      "id": "morning-sun",
+      "slots": ["adv", "noun"],
+      "text": "Dear {name},\nThe sun came up {adv} today, and I thought of your bright café. Your smile is like a little bit of {noun} every morning.\nWarmly,\n{guest}"
+    },
+    {
+      "id": "small-gift",
+      "slots": ["adj", "noun"],
+      "text": "Dear {name},\nI left a small gift under your counter. It is not big, but it is {adj}. I hope it brings you {noun}.\nWith a smile,\n{guest}"
+    },
+    {
+      "id": "lost-hat",
+      "slots": ["adj", "adv", "verb"],
+      "text": "Dear {name},\nI think I left my hat at your café! It is old but very {adj}. I looked for it {adv} all evening. Can you {verb} it for me until tomorrow?\nThank you,\n{guest}"
+    },
+    {
+      "id": "promise",
+      "slots": ["verb", "adj"],
+      "text": "Dear {name},\nI made a promise to myself. Every day, I will {verb} something new, like you do with your words. It makes life feel {adj}.\nYour friend always,\n{guest}"
+    },
+    {
+      "id": "goodbye-for-now",
+      "slots": ["noun", "adv", "adj"],
+      "text": "Dear {name},\nI am going home for a few days. I will miss your café and all the {noun} inside it. I will come back {adv}. I hope the café stays {adj} while I am gone!\nBye for now,\n{guest}"
+    },
+    {
+      "id": "best-friend",
+      "slots": ["adj", "noun", "verb"],
+      "text": "Dear {name},\nYou are my best friend in this town. Your café is the most {adj} place I know. Thank you for all the {noun}. Let's {verb} together for a long time.\nForever yours,\n{guest}",
+      "trigger": "bestFriend"
+    }
+  ]
+}

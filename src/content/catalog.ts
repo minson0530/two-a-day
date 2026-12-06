@@ -11,7 +11,7 @@ export const catalog = {
   themes: themesJson,
   items: itemsJson,
   guests: guestsJson,
-  letters: lettersJson,
+  letters: lettersJson.templates,
 } as Catalog;
 
 const themeById = new Map(catalog.themes.map((t) => [t.id, t]));

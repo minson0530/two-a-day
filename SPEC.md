@@ -6,7 +6,7 @@ It is for two sisters first and maybe more family later, so it has to work well 
 
 **Status:** step 1 (project setup) is done. Start at step 2.
 
-**Design reference:** the mockups in `design/` (1-today, 2-new-recipes, 3-cafe, 4-recipe-book, 5-shop, 6-me, 7-guests, 8-street). Match their layout, colors, type and tone.
+**Design reference:** the mockups in `design/` (1-today, 2-new-recipes, 3-cafe, 4-recipe-book, 5-shop, 6-me, 7-guests, 8-street, 9-mailbox, 10-letter, 11-sets). Match their layout, colors, type and tone.
 
 ---
 
@@ -172,9 +172,17 @@ Early on the circle has few words, so wrong choices come from a bundled word ban
 - Theme filter chips: All, Kenya, Toronto, Korean, Paris.
 - **How guests appear:** a guest joins the user's guest pool when the user's café has at least one item the guest likes (base guests are always in the pool). Rare guests need a specific One of a kind item, so they only visit that owner's café; other members can raise a rare guest's affinity by visiting that café (v1.1, half gain).
 
-### 7. Letters (v1.1)
-- When a guest reaches 50% affinity, and then every 7 days, it sends a short letter (3–4 sentences) that uses 2–3 of the user's learned words, underlined.
-- v1.1 uses **letter templates** with word slots (by part of speech) in `src/content/letters.json`. No AI needed.
+### 7. Letters and mailbox (v1.1)
+- When a guest reaches 50% affinity, and then about every 7 days, it sends a short letter (3–4 sentences) that uses 2–3 of the user's learned words.
+- **Templates:** `src/content/letters.json` (provided). Slots: `{name}`, `{guest}`, `{noun}`, `{verb}`, `{adj}`, `{adv}`. Follow the `_rules` block in that file (base-form verbs, no slot word reused in one letter, skip a template if a part of speech is missing, no repeat within 30 days). The `best-friend` template is sent once, when a guest reaches 100%.
+- Store each sent letter as `circles/{cid}/letters/{uid}__{letterId}`: `{ uid, guestId, templateId, words: { noun?: wid, verb?: wid, adj?: wid, adv?: wid }, day, read }` so it renders the same every time.
+- **Mailbox** (design 9-mailbox): opened from an envelope button in the café header with an unread count, and a red dot on the Café tab while letters are unread. Rows: guest face, name, date, first line in Patrick Hand, friendship stage, unread dot. Newest first.
+- **Reading a letter** (design 10-letter): paper card with ruled lines, Patrick Hand 21px, guest stamp top right, signed by the guest. Learned words are underlined in coral and are buttons; tapping one opens a small card under the letter with the word, part of speech, play sound, first definition and "Open in recipe book". Opening a letter marks it read.
+
+### 7b. Theme sets
+- A set = every catalog item (furniture and clothes) with that `theme`. Progress = owned / total.
+- **Theme sets screen** (design 11-sets): opened from a "Sets" button in the shop header. One card per theme: name, 5 palette swatches (filled in proportion to progress), progress bar, "12 of 22 owned", "10 more to get", "See items" (opens the shop filtered to that theme). A complete set shows "Complete" and a **Claim 100 coins** button (once per set, store `claimedSets: [theme]` on the player doc).
+- When a purchase completes a set, show a toast: "Paris Bakery set complete! Claim 100 coins in Sets." 
 
 ### 8. Café street (v1.1)
 - All circle members' cafés side by side, each with its owner's character in front. Empty lots with an "Invite" sign (shows the invite code).
@@ -192,7 +200,7 @@ All content lives in `src/content/` as JSON, validated at build time with zod.
 themes.json      [{ id, name, colors: { a, b, c, d } }]
 items.json       [{ id, name, kind: "furniture"|"hat"|"clothes"|"extra", slot?, theme, rarity, price, art: { shape, palette? }, brings?: guestId }]
 guests.json      [{ id, name, animal, theme, rare: bool, likes: [itemId|tag], hint, outfit: { hat?, clothes?, extra?, color } }]
-letters.json     [{ id, text: "Dear {name}, your café is {adj} ..." }]
+letters.json     provided: { _rules, templates: [{ id, slots: [pos], text, trigger? }] }
 ```
 
 **v1 content targets** (start with fewer while building, then fill in):
@@ -228,7 +236,7 @@ circles/{cid}
 circles/{cid}/players/{uid}
   coins, streak, lastFullDay, animal, unlockedAnimals: [id],
   look: { hat, clothes, extra, colors }, owned: [itemId], cafe: { <slot>: itemId },
-  upgrades: { hintJar, tryAgain, extraSeat }
+  upgrades: { hintJar, tryAgain, extraSeat }, claimedSets: [theme]
 
 circles/{cid}/words/{wid}
   word, ipa?, audio?, senses: [{ pos, def, ex: [] }], ko?, src?, by, day, at, source,
@@ -243,6 +251,9 @@ circles/{cid}/answers/{uid}__{wid}
 circles/{cid}/guests/{uid}__{guestId}
   uid, guestId, visits, affinity (0–100), stage, lastVisitDay, bestFriendAt?
 
+circles/{cid}/letters/{uid}__{letterId}
+  uid, guestId, templateId, words: { noun?, verb?, adj?, adv? } (word ids), day, read
+
 circles/{cid}/unique/{itemId}
   owner, at
 
@@ -254,7 +265,7 @@ circles/{cid}/days/{uid}__{day}
 
 - Keep v1 rules for users, circles and words. `answers/{uid}__{wid}`: members read; only that user creates **and updates** it (levels change over time).
 - `players/{uid}`: members read; only that user writes their own doc. Coins can only go **up by at most 60 per write** or **down** (spending). This is a family app, so light checks are enough; note it in a comment.
-- `guests`, `days`, `menu`: members read; only the owning user (`uid` prefix) writes.
+- `guests`, `days`, `menu`, `letters`: members read; only the owning user (`uid` prefix) writes.
 - `unique/{itemId}`: members read; **create only**, with `owner == request.auth.uid`; no update or delete.
 - Emulator tests: at least one allow and one deny per rule.
 
@@ -323,7 +334,7 @@ Work one step at a time. After each step run the tests and the type check, commi
 10. **Rules + emulator tests**, then fill the v1 catalog to the target counts for all 4 themes.
 11. **Deploy** (only when asked): `npm run deploy`.
 
-**v1.1:** letters, café street (bricks, milestones, visiting, nudge), theme set bonus.
+**v1.1:** letters and mailbox, theme sets screen and bonus, café street (bricks, milestones, visiting, nudge).
 
 **Later:** "Sentence of the day" with an AI coach on Cloudflare Workers AI (free tier), gifting One of a kind items, more themes (Hawaiian Beach, Cozy Library, Space Diner, Forest Treehouse, Retro Arcade, Rainy Day) and seasonal sets, Android app with Capacitor.
 
