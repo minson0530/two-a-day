@@ -67,3 +67,15 @@ export const STREET_MILESTONES = [
 export const DISTRACTORS = { precompute: 6, perQuestion: 3, circleWordsFrom: 8 } as const;
 
 export const STARTER_ANIMALS = ['bear', 'cat', 'rabbit'] as const;
+
+/** Guest letters (SPEC 7). */
+export const LETTERS = {
+  /** A guest starts writing at this affinity (Good friend). */
+  fromAffinity: 50,
+  /** Then writes again after this many days. */
+  everyDays: 7,
+  /** The same template isn't sent to the same player again within this many days. */
+  noRepeatDays: 30,
+  /** At most this many new letters arrive on one day; the rest come on later days. */
+  maxNewPerDay: 2,
+} as const;
